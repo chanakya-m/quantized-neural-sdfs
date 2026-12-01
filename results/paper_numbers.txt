@@ -1,0 +1,245 @@
+main models: 90; failed >3x 18, >5x 12, >10x 7
+failed >5x: heatsdf/dragon_10k 5.3, igr/cow_10k 8.0, igr/sn_table_50k 12.9, igr/armadillo_10k 13.7, igr/sn_display_50k 51.7, igr/dragon_50k 64.7, igr/sn_phone_50k 73.4, igr/dragon_10k 94.8, neatsdf/sn_lamp_50k 11.6, nsh/bunny_50k 8.4, nsh/teapot_50k 9.4, steik/teapot_50k 5.7
+FP32 xfl of passing models: median 1.57, range 1.06-4.22
+
+cutoff 3x: median rel Chamfer, 50k
+config   int4 per_channel  int4 per_tensor  int6 per_channel  int6 per_tensor  int8 per_channel  int8 per_tensor
+method                                                                                                          
+heatsdf              6.75            21.06              1.55             1.98              1.02             1.08
+hotspot             12.12           122.91              1.37             8.39              1.11             1.26
+igr                 42.11           265.38              5.66            10.72              1.55             2.90
+neatsdf              2.40             3.48              1.16             1.31              1.01             1.03
+nsh                  2.29             4.11              1.14             1.37              1.00             1.02
+steik                5.94           103.83              1.73             5.08              1.07             1.29
+
+cutoff 5x: median rel Chamfer, 50k
+config   int4 per_channel  int4 per_tensor  int6 per_channel  int6 per_tensor  int8 per_channel  int8 per_tensor
+method                                                                                                          
+heatsdf              7.13            21.87              1.55             2.14              1.02             1.09
+hotspot             12.12           122.91              1.37             8.39              1.11             1.26
+igr                 39.57           222.97              5.25            10.13              1.48             2.84
+neatsdf              2.34             3.45              1.16             1.31              1.02             1.03
+nsh                  2.29             4.11              1.14             1.37              1.00             1.02
+steik                5.94           103.83              1.73             5.08              1.07             1.29
+
+cutoff 10x: median rel Chamfer, 50k
+config   int4 per_channel  int4 per_tensor  int6 per_channel  int6 per_tensor  int8 per_channel  int8 per_tensor
+method                                                                                                          
+heatsdf              7.13            21.87              1.55             2.14              1.02             1.09
+hotspot             12.12           122.91              1.37             8.39              1.11             1.26
+igr                 39.57           222.97              5.25            10.13              1.48             2.84
+neatsdf              2.34             3.45              1.16             1.31              1.02             1.03
+nsh                  2.18             4.11              1.10             1.36              1.00             1.01
+steik                5.79           100.42              1.60             4.92              1.07             1.29
+
+Spearman rel_cd vs field metrics (all passing models, both densities):
+  igr      n= 48 eik_band0.01_mean=0.90 eik_volume_mean=0.86 dist_band0.01_mean=0.92 dist_volume_mean=0.91
+  steik    n= 84 eik_band0.01_mean=0.83 eik_volume_mean=0.89 dist_band0.01_mean=0.96 dist_volume_mean=0.64
+  nsh      n= 78 eik_band0.01_mean=0.26 eik_volume_mean=-0.80 dist_band0.01_mean=0.87 dist_volume_mean=0.83
+  hotspot  n= 90 eik_band0.01_mean=0.82 eik_volume_mean=0.85 dist_band0.01_mean=0.94 dist_volume_mean=0.77
+  neatsdf  n= 84 eik_band0.01_mean=0.63 eik_volume_mean=0.94 dist_band0.01_mean=0.70 dist_volume_mean=-0.45
+  heatsdf  n= 84 eik_band0.01_mean=0.87 eik_volume_mean=0.94 dist_band0.01_mean=0.98 dist_volume_mean=0.84
+  all      n=468 eik_band0.01_mean=0.82 eik_volume_mean=0.74 dist_band0.01_mean=0.92 dist_volume_mean=0.66
+
+surface intact (rel_cd<1.5): 210 configs; eikB>1.5: 2, distB>2: 8, eikV>1.5: 17, distV>1.5: 2
+
+overestimation fraction near surface (band 0.01), median, 50k:
+config   int4 per_channel  int4 per_tensor  int6 per_channel  int6 per_tensor  int8 per_channel  int8 per_tensor
+method                                                                                                          
+heatsdf             0.545            0.839             0.073            0.173             0.029            0.033
+hotspot             0.626            0.826             0.018            0.362             0.009            0.018
+igr                 0.964            0.988             0.451            0.633             0.013            0.156
+neatsdf             0.059            0.149             0.004            0.005             0.004            0.004
+nsh                 0.210            0.280             0.140            0.146             0.135            0.136
+steik               0.449            0.633             0.051            0.322             0.024            0.055
+method
+heatsdf    0.029
+hotspot    0.008
+igr        0.003
+neatsdf    0.004
+nsh        0.134
+steik      0.020
+
+absolute Eikonal residual near surface, median, 50k (fp32 then configs):
+method
+heatsdf    0.126
+hotspot    0.084
+igr        0.026
+neatsdf    0.070
+nsh        0.397
+steik      0.091
+config   int4 per_channel  int4 per_tensor  int6 per_channel  int6 per_tensor  int8 per_channel  int8 per_tensor
+method                                                                                                          
+heatsdf             0.233            0.343             0.137            0.157             0.126            0.130
+hotspot             0.276            0.391             0.098            0.429             0.085            0.093
+igr                 0.226            0.881             0.056            0.156             0.028            0.048
+neatsdf             0.096            0.125             0.075            0.077             0.069            0.070
+nsh                 0.425            0.445             0.401            0.391             0.398            0.399
+steik               0.225            0.449             0.099            0.317             0.094            0.100
+
+density: 138 paired configs; median 10k/50k ratio 0.97; 10k less degraded in 61%
+  int4 per_channel   pairs=23 median ratio 0.88 wilcoxon p=0.038
+  int4 per_tensor    pairs=23 median ratio 0.88 wilcoxon p=0.042
+  int6 per_channel   pairs=23 median ratio 0.99 wilcoxon p=0.823
+  int6 per_tensor    pairs=23 median ratio 0.93 wilcoxon p=0.360
+  int8 per_channel   pairs=23 median ratio 0.99 wilcoxon p=0.345
+  int8 per_tensor    pairs=23 median ratio 1.00 wilcoxon p=0.482
+method
+heatsdf    1.00 (24)
+hotspot    0.96 (30)
+igr        0.78 (12)
+neatsdf    0.99 (30)
+nsh        1.00 (18)
+steik      0.87 (24)
+
+ablation FP32 xfl by shape x weight:
+w            0    1    3    10
+shape                         
+armadillo  19.9  1.4  1.5  3.5
+bunny      12.7  1.5  1.3  1.5
+cow        24.7  1.4  1.4  2.0
+dragon      6.0  1.9  1.7  3.5
+teapot      5.4  1.6  2.5  2.0
+ablation median xfl:
+w                      0        1        3        10
+config                                              
+fp32               12.709    1.486    1.488    2.025
+int4 per_channel   17.556   22.585   26.259   17.373
+int4 per_tensor   223.888  197.590  223.805  154.242
+int6 per_channel   13.370    2.502    2.123    3.939
+int6 per_tensor    26.310   10.750   16.980   14.052
+int8 per_channel    9.596    2.053    1.644    3.551
+int8 per_tensor     8.709    2.097    2.001    3.810
+ablation median eik_band0.01_mean:
+w                    0      1      3      10
+config                                      
+fp32              0.831  0.164  0.083  0.060
+int4 per_channel  0.772  0.299  0.284  0.208
+int4 per_tensor   0.548  0.650  0.512  0.559
+int6 per_channel  0.824  0.174  0.098  0.078
+int6 per_tensor   0.812  0.527  0.481  0.257
+int8 per_channel  0.830  0.165  0.085  0.061
+int8 per_tensor   0.828  0.174  0.095  0.081
+ablation median rel_cd_l1:
+w                     0        1        3       10
+config                                            
+fp32               1.000    1.000    1.000   1.000
+int4 per_channel   1.728   11.837   18.069   6.092
+int4 per_tensor   12.615  120.259  125.486  90.407
+int6 per_channel   1.532    1.393    1.317   1.196
+int6 per_tensor    2.173    6.635   11.892   5.230
+int8 per_channel   1.320    1.125    1.152   1.045
+int8 per_tensor    1.213    1.233    1.195   1.123
+ablation median rel_eik_band0.01_mean:
+w                    0      1      3      10
+config                                      
+fp32              1.000  1.000  1.000  1.000
+int4 per_channel  0.923  1.830  3.298  3.221
+int4 per_tensor   0.663  5.199  6.023  8.662
+int6 per_channel  0.992  1.069  1.180  1.231
+int6 per_tensor   1.019  3.194  5.660  3.571
+int8 per_channel  1.000  0.999  1.023  1.025
+int8 per_tensor   0.996  1.039  1.209  1.272
+ablation median rel_dist_band0.01_mean:
+w                    0       1       3       10
+config                                         
+fp32              1.000   1.000   1.000   1.000
+int4 per_channel  0.903   5.853  10.170  10.300
+int4 per_tensor   1.817  25.127  37.992  41.652
+int6 per_channel  0.976   1.370   1.468   1.473
+int6 per_tensor   2.451  16.101  19.336  12.616
+int8 per_channel  0.986   1.069   1.229   1.161
+int8 per_tensor   0.988   1.227   1.331   1.420
+
+seeds FP32 xfl:
+variant               seed1  seed2
+method  shape                     
+heatsdf bunny    1.7    1.7    1.7
+        sn_sofa  1.9    2.1    1.9
+hotspot bunny    1.3    1.3    1.3
+        sn_sofa  1.4    1.3    1.3
+igr     bunny    1.3    1.3    1.3
+        sn_sofa  3.0    1.1    1.1
+neatsdf bunny    1.1   20.1   34.5
+        sn_sofa  1.1    1.1    1.1
+nsh     bunny    8.4    1.2    1.3
+        sn_sofa  1.3    1.3    1.2
+steik   bunny    1.5    1.5    2.9
+        sn_sofa  1.3    1.2    1.3
+
+median training minutes per model:
+method
+heatsdf     58.9
+hotspot     11.6
+igr        115.2
+neatsdf     66.1
+nsh         29.1
+steik       15.3
+total GPU hours: training 330.5 (243 trained models), QAT 218.0 (1379 fine-tunes incl. 197 controls), evaluation 105.5; rows 5444
+trained models by variant group: g; ablation    65; main        90; other       16; seeds       72
+
+=== review additions ===
+models per 50k median (passing): {'heatsdf': 10, 'hotspot': 10, 'igr': 6, 'neatsdf': 9, 'nsh': 8, 'steik': 9}
+FP32 overestimation fraction, median 50k: volume {'heatsdf': 0.136, 'hotspot': 0.649, 'igr': 0.264, 'neatsdf': 0.905, 'nsh': 0.056, 'steik': 0.567}; band0.05 {'heatsdf': 0.128, 'hotspot': 0.111, 'igr': 0.01, 'neatsdf': 0.1, 'nsh': 0.553, 'steik': 0.182}
+volume overestimation fraction by config, median 50k:
+config   int4 per_channel  int4 per_tensor  int6 per_channel  int6 per_tensor  int8 per_channel  int8 per_tensor
+method                                                                                                          
+heatsdf             0.172            0.206             0.142            0.148             0.135            0.134
+hotspot             0.778            0.051             0.704            0.833             0.624            0.614
+igr                 0.631            0.106             0.287            0.347             0.266            0.269
+neatsdf             0.904            0.794             0.909            0.906             0.905            0.904
+nsh                 0.053            0.048             0.055            0.054             0.056            0.056
+steik               0.392            0.015             0.562            0.520             0.561            0.590
+matched shapes (pass for all six at 50k): ['armadillo', 'cow', 'sn_sofa']
+config   int4 per_channel  int4 per_tensor  int6 per_channel  int6 per_tensor  int8 per_channel  int8 per_tensor
+method                                                                                                          
+heatsdf              8.54            22.49              1.55             2.44              1.02             1.08
+hotspot             19.12           168.34              1.32            11.89              1.10             1.19
+igr                 36.74           164.88              3.56             9.54              1.26             2.74
+neatsdf              2.47             3.51              1.16             1.31              1.02             1.04
+nsh                  2.05             3.55              1.10             1.36              1.01             1.03
+steik                8.09            97.02              1.73             5.08              1.07             1.29
+pooled Spearman rel_cd vs rel_dist_band0.0: 0.97
+within-config Spearman with rel_cd (all passing models, both densities):
+  int4 per_channel   n= 78 dist_band0.01_mean=0.90 eik_band0.01_mean=0.73 dist_volume_mean=0.62 eik_volume_mean=0.56
+  int4 per_tensor    n= 78 dist_band0.01_mean=0.78 eik_band0.01_mean=0.76 dist_volume_mean=0.89 eik_volume_mean=0.73
+  int6 per_channel   n= 78 dist_band0.01_mean=0.88 eik_band0.01_mean=0.70 dist_volume_mean=0.55 eik_volume_mean=0.61
+  int6 per_tensor    n= 78 dist_band0.01_mean=0.90 eik_band0.01_mean=0.85 dist_volume_mean=0.84 eik_volume_mean=0.79
+  int8 per_channel   n= 78 dist_band0.01_mean=0.85 eik_band0.01_mean=0.45 dist_volume_mean=0.38 eik_volume_mean=0.50
+  int8 per_tensor    n= 78 dist_band0.01_mean=0.90 eik_band0.01_mean=0.71 dist_volume_mean=0.50 eik_volume_mean=0.76
+density Wilcoxon p (raw -> Holm): int4 per_channel 0.038->0.230; int4 per_tensor 0.042->0.230; int8 per_channel 0.345->1.000; int6 per_tensor 0.360->1.000; int8 per_tensor 0.482->1.000; int6 per_channel 0.823->1.000
+cutoff 3x vs 5x, max relative change of medians: {'rel_cd_l1': 0.19, 'rel_eik_band0.01_mean': 0.119, 'rel_dist_band0.01_mean': 0.221, 'rel_eik_volume_mean': 0.128, 'rel_dist_volume_mean': 0.175}
+cutoff 10x vs 5x, max relative change of medians: {'rel_cd_l1': 0.072, 'rel_eik_band0.01_mean': 0.096, 'rel_dist_band0.01_mean': 0.156, 'rel_eik_volume_mean': 0.188, 'rel_dist_volume_mean': 0.173}
+marching-cubes floor / sampling floor: {'bunny': 1.01, 'armadillo': 1.04, 'cow': 1.09, 'dragon': 1.17, 'sn_display': 1.03, 'sn_lamp': 1.22, 'sn_phone': 1.01, 'sn_sofa': 1.03, 'sn_table': 1.04, 'teapot': 1.49}
+failures against the MC floor (>5x): 10 of 90; changed: heatsdf/dragon_10k 5.3->4.5, steik/teapot_50k 5.7->3.8
+igr 8-bit per-channel rel_cd_l1 per shape: {'armadillo': 1.93, 'bunny': 2.77, 'cow': 1.26, 'sn_lamp': 1.55, 'sn_sofa': 1.08, 'teapot': 1.41} (median 1.48, max 2.77)
+hotspot 8-bit per-channel rel_dist_band0.01_mean per shape: {'armadillo': 1.15, 'bunny': 6.88, 'cow': 1.23, 'dragon': 0.92, 'sn_display': 1.21, 'sn_lamp': 1.04, 'sn_phone': 1.1, 'sn_sofa': 0.85, 'sn_table': 1.26, 'teapot': 4.84} (median 1.18, max 6.88)
+hotspot 8-bit per-channel rel_cd_l1 per shape: {'armadillo': 1.1, 'bunny': 4.37, 'cow': 1.15, 'dragon': 0.94, 'sn_display': 1.12, 'sn_lamp': 1.05, 'sn_phone': 1.0, 'sn_sofa': 0.93, 'sn_table': 1.12, 'teapot': 2.37} (median 1.11, max 4.37)
+8-bit per-channel medians, 50k (cd, eikB, distB, eikV, distV):
+         rel_cd_l1  rel_eik_band0.01_mean  rel_dist_band0.01_mean  rel_eik_volume_mean  rel_dist_volume_mean
+method                                                                                                      
+heatsdf      1.020                  1.008                   1.033                1.006                 1.001
+hotspot      1.108                  1.010                   1.182                1.050                 1.000
+igr          1.476                  1.087                   2.233                1.029                 1.070
+neatsdf      1.015                  1.001                   1.008                1.012                 0.998
+nsh          1.003                  1.001                   1.002                1.000                 1.000
+steik        1.073                  0.993                   1.090                1.009                 1.001
+detection AUC (rows: detectors; damage definitions in columns):
+  damage = surface (Chamfer ratio > 2): 229 of 468 settings
+  damage = far field (volume overestimation +10 points): 47 of 468 settings
+  Eikonal near, absolute       0.71  0.56
+  Eikonal volume, absolute     0.64  0.47
+  Eikonal near, ratio          0.91  0.84
+  Eikonal volume, ratio        0.85  0.81
+  distance near, ratio         0.96  0.82
+  distance volume, ratio       0.81  0.87
+settings with near-surface Eikonal ratio < 1.2 but near-surface overestimation +20 points: 7; min Chamfer ratio among them 3.92; heatsdf/dragon_50k int4 per_tensor, heatsdf/dragon_50k int4 per_channel, heatsdf/sn_lamp_50k int6 per_tensor, heatsdf/sn_lamp_50k int4 per_channel, hotspot/bunny_50k int8 per_channel, hotspot/dragon_10k int6 per_channel, hotspot/teapot_50k int6 per_channel
+ablation 4-bit per-channel xfl per shape (seed 0):
+w            0     1     3     10
+shape                            
+armadillo  17.6  25.2  28.5  21.2
+bunny      39.6  32.3  23.2   7.6
+cow        28.3  16.0  31.2  17.4
+dragon     11.0  22.6  26.3  27.7
+teapot      9.3   7.3   7.6   5.3
+  w=10 better than w=1 on 3 of 5 shapes; median ratio 0.84

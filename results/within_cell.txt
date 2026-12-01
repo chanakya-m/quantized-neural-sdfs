@@ -1,0 +1,230 @@
+reproduction, runs_1109 only: 30 cells, median rho_dist 0.48, median rho_eik 0.05, rho_eik < 0 in 13 cells (paper: 0.53 / 0.03 over 32 cells, 14 negative)
+data: ['runs_1109/runs', 'runs_dupfix/runs', 'runs_1123/runs', 'runs_1111b/runs', 'runs_1113/runs', 'runs_b1/runs', 'runs_b2/runs', 'runs_b3/runs', 'runs_b4/runs', 'runs_b5/runs', 'runs_b6/runs', 'runs_b7/runs'] (later roots win). Note: load_extra over runs_1111b also returns QAT and fine-tuning-control rows (tags qat*, ft4pc). paper_round3.table_stratified does not filter them, which would mix them into the PTQ cells. They are excluded here.
+
+PTQ, passing 50k models (one per method x shape), cells with >= 6 models: 36 cells, models per cell 6..10 (total 312)
+ method setting  n  rho_dist  lo_dist  hi_dist  rho_eik  lo_eik  hi_eik
+    igr      8c  6      0.60    -0.78     0.98     0.37   -0.85    0.97
+    igr      6c  6      0.43    -0.84     0.97    -0.14   -0.94    0.90
+    igr      4c  6      0.94    -0.16     1.00     0.31   -0.87    0.96
+    igr      8t  6      0.60    -0.78     0.98     0.03   -0.92    0.93
+    igr      6t  6      0.43    -0.84     0.97     0.26   -0.88    0.96
+    igr      4t  6     -0.37    -0.97     0.85     0.09   -0.91    0.93
+  steik      8c  9      0.98     0.84     1.00     0.07   -0.72    0.78
+  steik      6c  9      0.95     0.58     1.00     0.18   -0.66    0.82
+  steik      4c  9      0.88     0.25     0.99    -0.02   -0.75    0.74
+  steik      8t  9      0.97     0.70     1.00     0.45   -0.48    0.90
+  steik      6t  9      0.50    -0.44     0.92     0.02   -0.74    0.75
+  steik      4t  9     -0.17    -0.81     0.67    -0.18   -0.82    0.66
+    nsh      8c  8      0.67    -0.38     0.97     0.07   -0.77    0.82
+    nsh      6c  8      0.14    -0.74     0.85     0.21   -0.71    0.87
+    nsh      4c  8      0.26    -0.69     0.88     0.24   -0.70    0.87
+    nsh      8t  8      0.81    -0.13     0.98     0.12   -0.75    0.84
+    nsh      6t  8      0.24    -0.70     0.87     0.38   -0.62    0.91
+    nsh      4t  8      0.17    -0.73     0.85     0.05   -0.78    0.82
+hotspot      8c 10      0.95     0.66     0.99     0.77    0.03    0.96
+hotspot      6c 10      0.89     0.38     0.99     0.49   -0.37    0.90
+hotspot      4c 10      0.21    -0.58     0.80    -0.10   -0.75    0.65
+hotspot      8t 10      0.60    -0.25     0.93    -0.05   -0.73    0.67
+hotspot      6t 10      0.30    -0.53     0.83    -0.26   -0.82    0.55
+hotspot      4t 10      0.01    -0.70     0.71     0.08   -0.66    0.74
+neatsdf      8c  9     -0.28    -0.86     0.60     0.13   -0.68    0.80
+neatsdf      6c  9     -0.03    -0.76     0.73    -0.28   -0.86    0.60
+neatsdf      4c  9      0.53    -0.41     0.93     0.53   -0.41    0.93
+neatsdf      8t  9      0.00    -0.75     0.75    -0.28   -0.86    0.60
+neatsdf      6t  9     -0.13    -0.80     0.68    -0.10   -0.79    0.70
+neatsdf      4t  9      0.87     0.19     0.99     0.58   -0.36    0.94
+heatsdf      8c 10      0.76     0.00     0.96     0.53   -0.33    0.91
+heatsdf      6c 10      0.77     0.03     0.96    -0.12   -0.76    0.64
+heatsdf      4c 10      0.62    -0.22     0.93    -0.47   -0.89    0.39
+heatsdf      8t 10      0.26    -0.55     0.82    -0.56   -0.92    0.29
+heatsdf      6t 10      0.41    -0.44     0.87    -0.16   -0.78    0.61
+heatsdf      4t 10      0.96     0.74     1.00    -0.10   -0.75    0.65
+  median rho_dist 0.52 (range -0.37..0.98); median rho_eik 0.07 (range -0.56..0.77); rho_eik < 0 in 14 cells
+  median of rho_dist - rho_eik over cells 0.36
+  cells whose 95% interval (Fisher z, Bonett-Wright SE, t(n-2)) excludes 0: dist 10 above, 0 below; eik 1 above, 0 below
+  rho_dist > rho_eik in 29 of 36 cells; median difference 0.36; Wilcoxon signed-rank p = 1.9e-05 (cells share models across settings, so p is optimistic)
+  IGR w/o normals: median rho_dist 0.51, rho_eik 0.17 over 6 cells
+  StEik: median rho_dist 0.92, rho_eik 0.04 over 6 cells
+  NSH: median rho_dist 0.25, rho_eik 0.17 over 6 cells
+  HotSpot: median rho_dist 0.45, rho_eik 0.01 over 6 cells
+  NeatSDF: median rho_dist -0.02, rho_eik 0.02 over 6 cells
+  HeatSDF: median rho_dist 0.69, rho_eik -0.14 over 6 cells
+  shape-cluster bootstrap 95% intervals of the medians over cells: dist [0.36, 0.78], eik [-0.12, 0.33], dist - eik [0.16, 0.49]
+QAT models: 702 on 10 shapes, seeds [np.int64(0), np.int64(1), np.int64(2)]
+
+QAT models available (passing sources): 702; per method x setting:
+method   bits  scheme     
+heatsdf  4     per_channel    22
+               per_tensor     22
+         6     per_channel    22
+               per_tensor     22
+         8     per_channel    22
+               per_tensor     22
+hotspot  4     per_channel    22
+               per_tensor     22
+         6     per_channel    22
+               per_tensor     22
+         8     per_channel    22
+               per_tensor     22
+igr      4     per_channel    15
+               per_tensor     15
+         6     per_channel    15
+               per_tensor     15
+         8     per_channel    15
+               per_tensor     15
+neatsdf  4     per_channel    18
+               per_tensor     18
+         6     per_channel    18
+               per_tensor     18
+         8     per_channel    18
+               per_tensor     18
+nsh      4     per_channel    19
+               per_tensor     19
+         6     per_channel    19
+               per_tensor     19
+         8     per_channel    19
+               per_tensor     19
+steik    4     per_channel    21
+               per_tensor     21
+         6     per_channel    21
+               per_tensor     21
+         8     per_channel    21
+               per_tensor     21
+
+QAT, every fine-tuned model one observation (old Fig. 3, for reference), cells with >= 5 models: 36 cells, models per cell 15..22 (total 702)
+ method setting  n  rho_dist  lo_dist  hi_dist  rho_eik  lo_eik  hi_eik
+    igr      8c 15      0.62     0.05     0.89     0.40   -0.22    0.79
+    igr      6c 15      0.42    -0.19     0.80    -0.21   -0.69    0.40
+    igr      4c 15      0.77     0.31     0.94    -0.02   -0.57    0.54
+    igr      8t 15      0.62     0.05     0.89     0.40   -0.22    0.79
+    igr      6t 15      0.59    -0.00     0.87     0.32   -0.30    0.75
+    igr      4t 15      0.46    -0.15     0.82     0.28   -0.34    0.73
+  steik      8c 21      0.85     0.58     0.95     0.72    0.34    0.90
+  steik      6c 21      0.62     0.19     0.85     0.38   -0.11    0.72
+  steik      4c 21      0.80     0.48     0.93     0.27   -0.22    0.65
+  steik      8t 21      0.95     0.85     0.99     0.30   -0.19    0.67
+  steik      6t 21      0.85     0.60     0.95     0.29   -0.20    0.66
+  steik      4t 21      0.53     0.06     0.81     0.67    0.25    0.87
+    nsh      8c 19      0.07    -0.43     0.54    -0.11   -0.57    0.39
+    nsh      6c 19     -0.05    -0.52     0.45    -0.35   -0.72    0.18
+    nsh      4c 19      0.60     0.12     0.85     0.15   -0.36    0.59
+    nsh      8t 19      0.09    -0.41     0.55    -0.01   -0.49    0.48
+    nsh      6t 19     -0.04    -0.52     0.45    -0.40   -0.75    0.12
+    nsh      4t 19      0.24    -0.29     0.65    -0.23   -0.64    0.29
+hotspot      8c 22      0.66     0.26     0.87     0.02   -0.43    0.46
+hotspot      6c 22      0.87     0.64     0.95     0.44   -0.03    0.75
+hotspot      4c 22      0.56     0.12     0.82     0.18   -0.29    0.58
+hotspot      8t 22      0.81     0.51     0.93     0.27   -0.21    0.64
+hotspot      6t 22      0.64     0.23     0.86     0.24   -0.23    0.62
+hotspot      4t 22      0.39    -0.08     0.72     0.70    0.32    0.89
+neatsdf      8c 18     -0.40    -0.76     0.15    -0.54   -0.83   -0.01
+neatsdf      6c 18     -0.25    -0.67     0.29     0.03   -0.48    0.52
+neatsdf      4c 18     -0.38    -0.75     0.16    -0.14   -0.60    0.39
+neatsdf      8t 18     -0.39    -0.75     0.15    -0.30   -0.70    0.24
+neatsdf      6t 18     -0.60    -0.86    -0.09    -0.33   -0.72    0.22
+neatsdf      4t 18     -0.48    -0.80     0.06    -0.34   -0.73    0.20
+heatsdf      8c 22      0.81     0.52     0.93     0.17   -0.30    0.58
+heatsdf      6c 22      0.72     0.35     0.89    -0.05   -0.49    0.40
+heatsdf      4c 22      0.76     0.43     0.91     0.19   -0.29    0.59
+heatsdf      8t 22      0.80     0.49     0.93     0.15   -0.32    0.56
+heatsdf      6t 22      0.60     0.17     0.84    -0.08   -0.51    0.38
+heatsdf      4t 22      0.59     0.16     0.83     0.08   -0.38    0.50
+  median rho_dist 0.59 (range -0.60..0.95); median rho_eik 0.15 (range -0.54..0.72); rho_eik < 0 in 14 cells
+  median of rho_dist - rho_eik over cells 0.37
+  cells whose 95% interval (Fisher z, Bonett-Wright SE, t(n-2)) excludes 0: dist 21 above, 1 below; eik 3 above, 1 below
+  rho_dist > rho_eik in 29 of 36 cells; median difference 0.37; Wilcoxon signed-rank p = 6.7e-06 (cells share models across settings, so p is optimistic)
+  IGR w/o normals: median rho_dist 0.60, rho_eik 0.30 over 6 cells
+  StEik: median rho_dist 0.82, rho_eik 0.34 over 6 cells
+  NSH: median rho_dist 0.08, rho_eik -0.17 over 6 cells
+  HotSpot: median rho_dist 0.65, rho_eik 0.26 over 6 cells
+  NeatSDF: median rho_dist -0.39, rho_eik -0.31 over 6 cells
+  HeatSDF: median rho_dist 0.74, rho_eik 0.11 over 6 cells
+
+QAT per shape (median over passing seeds): 330 observations; per method x setting:
+method   bits  scheme     
+heatsdf  4     per_channel    10
+               per_tensor     10
+         6     per_channel    10
+               per_tensor     10
+         8     per_channel    10
+               per_tensor     10
+hotspot  4     per_channel    10
+               per_tensor     10
+         6     per_channel    10
+               per_tensor     10
+         8     per_channel    10
+               per_tensor     10
+igr      4     per_channel     6
+               per_tensor      6
+         6     per_channel     6
+               per_tensor      6
+         8     per_channel     6
+               per_tensor      6
+neatsdf  4     per_channel     9
+               per_tensor      9
+         6     per_channel     9
+               per_tensor      9
+         8     per_channel     9
+               per_tensor      9
+nsh      4     per_channel    10
+               per_tensor     10
+         6     per_channel    10
+               per_tensor     10
+         8     per_channel    10
+               per_tensor     10
+steik    4     per_channel    10
+               per_tensor     10
+         6     per_channel    10
+               per_tensor     10
+         8     per_channel    10
+               per_tensor     10
+
+QAT, one observation per shape (median over its passing seeds), ratios to the source FP32 model, cells with >= 5 shapes: 36 cells, models per cell 6..10 (total 330)
+ method setting  n  rho_dist  lo_dist  hi_dist  rho_eik  lo_eik  hi_eik
+    igr      8c  6      0.71    -0.72     0.99     0.60   -0.78    0.98
+    igr      6c  6      0.09    -0.91     0.93    -0.54   -0.98    0.80
+    igr      4c  6      0.77    -0.67     0.99    -0.37   -0.97    0.85
+    igr      8t  6      0.94    -0.16     1.00     0.77   -0.67    0.99
+    igr      6t  6      0.77    -0.67     0.99     0.60   -0.78    0.98
+    igr      4t  6      0.54    -0.80     0.98    -0.14   -0.94    0.90
+  steik      8c 10      0.62    -0.22     0.93     0.73   -0.05    0.96
+  steik      6c 10      0.81     0.11     0.97     0.70   -0.11    0.95
+  steik      4c 10      0.64    -0.20     0.94     0.19   -0.60    0.79
+  steik      8t 10      0.65    -0.18     0.94    -0.08   -0.74    0.66
+  steik      6t 10      0.73    -0.05     0.96    -0.30   -0.83    0.53
+  steik      4t 10      0.49    -0.37     0.90     0.72   -0.07    0.96
+    nsh      8c 10      0.35    -0.49     0.85     0.12   -0.64    0.76
+    nsh      6c 10      0.15    -0.62     0.77    -0.05   -0.73    0.67
+    nsh      4c 10      0.38    -0.46     0.86     0.19   -0.60    0.79
+    nsh      8t 10      0.62    -0.22     0.93     0.48   -0.38    0.89
+    nsh      6t 10      0.43    -0.42     0.88    -0.14   -0.77    0.63
+    nsh      4t 10      0.39    -0.45     0.87     0.07   -0.67    0.73
+hotspot      8c 10      0.37    -0.47     0.86     0.31   -0.52    0.84
+hotspot      6c 10      0.75    -0.02     0.96     0.56   -0.29    0.92
+hotspot      4c 10      0.31    -0.52     0.84     0.08   -0.66    0.74
+hotspot      8t 10      0.94     0.60     0.99     0.32   -0.51    0.84
+hotspot      6t 10      0.38    -0.46     0.86     0.22   -0.57    0.80
+hotspot      4t 10      0.16    -0.61     0.78     0.62   -0.22    0.93
+neatsdf      8c  9     -0.15    -0.81     0.67    -0.48   -0.91    0.46
+neatsdf      6c  9     -0.22    -0.83     0.64     0.03   -0.73    0.76
+neatsdf      4c  9     -0.22    -0.83     0.64     0.03   -0.73    0.76
+neatsdf      8t  9     -0.18    -0.82     0.66    -0.32   -0.87    0.58
+neatsdf      6t  9     -0.43    -0.90     0.50    -0.15   -0.81    0.67
+neatsdf      4t  9     -0.58    -0.94     0.36    -0.37   -0.88    0.55
+heatsdf      8c 10      0.77     0.03     0.96    -0.15   -0.77    0.62
+heatsdf      6c 10      0.72    -0.07     0.96    -0.15   -0.77    0.62
+heatsdf      4c 10      0.82     0.14     0.97     0.32   -0.51    0.84
+heatsdf      8t 10      0.71    -0.09     0.95    -0.03   -0.72    0.69
+heatsdf      6t 10      0.54    -0.32     0.91    -0.37   -0.86    0.47
+heatsdf      4t 10      0.48    -0.38     0.89    -0.16   -0.78    0.61
+  median rho_dist 0.52 (range -0.58..0.94); median rho_eik 0.05 (range -0.54..0.77); rho_eik < 0 in 16 cells
+  median of rho_dist - rho_eik over cells 0.22
+  cells whose 95% interval (Fisher z, Bonett-Wright SE, t(n-2)) excludes 0: dist 4 above, 0 below; eik 0 above, 0 below
+  rho_dist > rho_eik in 29 of 36 cells; median difference 0.22; Wilcoxon signed-rank p = 0.00038 (cells share models across settings, so p is optimistic)
+  IGR w/o normals: median rho_dist 0.74, rho_eik 0.23 over 6 cells
+  StEik: median rho_dist 0.64, rho_eik 0.44 over 6 cells
+  NSH: median rho_dist 0.39, rho_eik 0.09 over 6 cells
+  HotSpot: median rho_dist 0.38, rho_eik 0.32 over 6 cells
+  NeatSDF: median rho_dist -0.22, rho_eik -0.23 over 6 cells
+  HeatSDF: median rho_dist 0.72, rho_eik -0.15 over 6 cells
+  shape-cluster bootstrap 95% intervals of the medians over cells: dist [0.32, 0.72], eik [-0.10, 0.34], dist - eik [0.04, 0.43]

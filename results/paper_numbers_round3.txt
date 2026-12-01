@@ -1,0 +1,93 @@
+
+stratified by setting (passing models, both densities): n, rho_dist, rho_eik, AUC(surface) of 3 checks, AUC(tracing) of the same, damaged counts
+  8 per tensor: n=78 rho_dist=0.90 rho_eik=0.71 surface-damaged=10 AUC=['0.19', '0.91', '1.00'] tracing-damaged=5 AUC=['0.11', '0.94', '0.99']
+  8 per channel: n=78 rho_dist=0.85 rho_eik=0.45 surface-damaged=5 AUC=['0.33', '0.96', '1.00'] tracing-damaged=2 AUC=['0.12', '0.95', '1.00']
+  6 per tensor: n=78 rho_dist=0.90 rho_eik=0.85 surface-damaged=45 AUC=['0.64', '0.97', '0.99'] tracing-damaged=39 AUC=['0.60', '0.94', '0.95']
+  6 per channel: n=78 rho_dist=0.88 rho_eik=0.70 surface-damaged=18 AUC=['0.30', '0.83', '0.98'] tracing-damaged=13 AUC=['0.26', '0.88', '1.00']
+  4 per tensor: n=78 rho_dist=0.78 rho_eik=0.76 surface-damaged=78 AUC=['nan', 'nan', 'nan'] tracing-damaged=63 AUC=['0.64', '0.91', '0.94']
+  4 per channel: n=78 rho_dist=0.90 rho_eik=0.73 surface-damaged=73 AUC=['0.53', '0.80', '0.82'] tracing-damaged=51 AUC=['0.46', '0.96', '0.96']
+  pooled: n=468 rho_dist=0.92 rho_eik=0.82 AUC_s(Eik abs)=0.71 AUC_s(Eik/FP32)=0.91 AUC_s(change from FP32)=0.99
+  within method x setting (n>=6): rho_dist median over cells and range
+     method  bits       scheme   n  rho_dist  rho_eik
+0       igr     8   per_tensor   8      0.55     0.31
+1       igr     8  per_channel   8      0.74     0.21
+2       igr     6   per_tensor   8      0.38    -0.05
+3       igr     6  per_channel   8      0.62     0.02
+4       igr     4   per_tensor   8     -0.21     0.31
+5       igr     4  per_channel   8      0.90     0.40
+6     steik     8   per_tensor  14      0.93     0.19
+7     steik     8  per_channel  14      0.96     0.12
+8     steik     6   per_tensor  14      0.68    -0.12
+9     steik     6  per_channel  14      0.96     0.06
+10    steik     4   per_tensor  14      0.00    -0.26
+11    steik     4  per_channel  14      0.86     0.01
+12      nsh     8   per_tensor  13      0.71     0.18
+13      nsh     8  per_channel  13      0.75    -0.05
+14      nsh     6   per_tensor  13      0.29     0.12
+15      nsh     6  per_channel  13      0.19     0.15
+16      nsh     4   per_tensor  13     -0.07     0.02
+17      nsh     4  per_channel  13      0.26     0.13
+18  hotspot     8   per_tensor  15      0.81    -0.14
+19  hotspot     8  per_channel  15      0.97     0.85
+20  hotspot     6   per_tensor  15      0.45    -0.10
+21  hotspot     6  per_channel  15      0.93     0.20
+22  hotspot     4   per_tensor  15     -0.12    -0.11
+23  hotspot     4  per_channel  15      0.37    -0.13
+24  neatsdf     8   per_tensor  14     -0.17    -0.33
+25  neatsdf     8  per_channel  14     -0.31     0.03
+26  neatsdf     6   per_tensor  14     -0.17    -0.08
+27  neatsdf     6  per_channel  14     -0.08    -0.18
+28  neatsdf     4   per_tensor  14      0.83     0.43
+29  neatsdf     4  per_channel  14      0.42     0.08
+30  heatsdf     8   per_tensor  14      0.27    -0.56
+31  heatsdf     8  per_channel  14      0.67     0.34
+32  heatsdf     6   per_tensor  14      0.51    -0.16
+33  heatsdf     6  per_channel  14      0.73    -0.08
+34  heatsdf     4   per_tensor  14      0.96    -0.35
+35  heatsdf     4  per_channel  14      0.78    -0.56
+  median rho_dist over cells 0.58 (range -0.31..0.97); rho_eik 0.02 (-0.56..0.85)
+  igr: pooled rho_dist=0.92 rho_eik=0.90; 4pc only (n=8) rho_dist=0.90 rho_eik=0.40
+  steik: pooled rho_dist=0.96 rho_eik=0.83; 4pc only (n=14) rho_dist=0.86 rho_eik=0.01
+  nsh: pooled rho_dist=0.87 rho_eik=0.26; 4pc only (n=13) rho_dist=0.26 rho_eik=0.13
+  hotspot: pooled rho_dist=0.94 rho_eik=0.82; 4pc only (n=15) rho_dist=0.37 rho_eik=-0.13
+  neatsdf: pooled rho_dist=0.70 rho_eik=0.63; 4pc only (n=14) rho_dist=0.42 rho_eik=0.08
+  heatsdf: pooled rho_dist=0.98 rho_eik=0.87; 4pc only (n=14) rho_dist=0.78 rho_eik=-0.56
+  AUC of change-from-FP32 for FAR-FIELD damage, per setting: 8t=0.79 8c=0.90 6t=0.89 6c=0.76 4t=0.79 4c=0.76
+
+within-method Spearman(FP32 CD/floor, Chamfer ratio) and (FP32 CD/floor, added CD/floor = quantized - FP32) over passing 50k models, 4 per channel / 6 per channel:
+  igr: 4pc rho=-0.60 added -0.43 (n=6); 6pc rho=-0.89 added -0.60 (n=6)
+  steik: 4pc rho=0.38 added 0.50 (n=9); 6pc rho=0.23 added 0.23 (n=9)
+  nsh: 4pc rho=0.10 added 0.52 (n=8); 6pc rho=-0.07 added 0.21 (n=8)
+  hotspot: 4pc rho=-0.05 added 0.24 (n=10); 6pc rho=-0.28 added 0.14 (n=10)
+  neatsdf: 4pc rho=-0.13 added 0.62 (n=9); 6pc rho=0.68 added 0.83 (n=9)
+  heatsdf: 4pc rho=0.25 added 0.83 (n=10); 6pc rho=-0.22 added 0.20 (n=10)
+  all methods pooled, 4pc: rho=0.14 (n=52)
+  shapes on which every method passes at 50k: ['armadillo', 'cow', 'sn_sofa']
+  common-pass median Chamfer ratio 8 per_tensor: igr=2.74 steik=1.29 nsh=1.03 hotspot=1.19 neatsdf=1.04 heatsdf=1.08
+  common-pass median Chamfer ratio 8 per_channel: igr=1.26 steik=1.07 nsh=1.01 hotspot=1.10 neatsdf=1.02 heatsdf=1.02
+  common-pass median Chamfer ratio 6 per_tensor: igr=9.54 steik=5.08 nsh=1.36 hotspot=11.89 neatsdf=1.31 heatsdf=2.44
+  common-pass median Chamfer ratio 6 per_channel: igr=3.56 steik=1.73 nsh=1.10 hotspot=1.32 neatsdf=1.16 heatsdf=1.55
+  common-pass median Chamfer ratio 4 per_tensor: igr=164.88 steik=97.02 nsh=3.55 hotspot=168.34 neatsdf=3.51 heatsdf=22.49
+  common-pass median Chamfer ratio 4 per_channel: igr=36.74 steik=8.09 nsh=2.05 hotspot=19.12 neatsdf=2.47 heatsdf=8.54
+
+ablation, 4 per channel, per weight: absolute CD/floor (median over shapes of per-shape seed medians, all models) and the Chamfer ratio over passing models, 95% bootstrap over shapes
+  w=0: CD/floor 17.6 [9.3, 39.6] shapes=5 models=5; ratio nan [nan, nan] shapes=0 models=0
+  w=0.3: CD/floor 18.2 [8.4, 64.4] shapes=5 models=15; ratio 11.8 [3.4, 13.2] shapes=5 models=10
+  w=1: CD/floor 22.0 [7.3, 27.8] shapes=5 models=15; ratio 12.9 [4.5, 18.7] shapes=5 models=15
+  w=3: CD/floor 26.3 [7.8, 31.2] shapes=5 models=15; ratio 15.4 [4.5, 21.9] shapes=5 models=15
+  w=10: CD/floor 17.4 [5.8, 27.7] shapes=5 models=15; ratio 7.3 [2.6, 8.6] shapes=5 models=13
+  w=30: CD/floor 17.0 [10.1, 24.0] shapes=5 models=15; ratio 5.0 [2.9, 7.0] shapes=5 models=11
+  w=30 over w=1, 4pc CD/floor, paired by shape: ratio of medians 0.77 [0.61, 1.37] (bootstrap over 5 shapes); per-shape ratios armadillo 0.84, bunny 0.77, cow 0.61, dragon 1.09, teapot 1.37; below 1 on 3 of 5
+
+max Chamfer ratio under FP16 per method: igr=1.058 steik=1.070 nsh=1.026 hotspot=1.206 neatsdf=1.014 heatsdf=1.008
+8 per channel, median ratio of near distance error and NC change per method: igr: dist=2.23 NC=-0.000 steik: dist=1.09 NC=-0.000 nsh: dist=1.00 NC=-0.000 hotspot: dist=1.18 NC=-0.000 neatsdf: dist=1.01 NC=+0.000 heatsdf: dist=1.03 NC=-0.000
+settings with Chamfer ratio <= 1.5: 137; NC down by > 0.02 in 0; Spearman(CD ratio, -NC change) over all = 0.90
+FP32 overestimation fraction, median per method, B_0.01 / B_0.05 / volume: igr=0.00/0.01/0.26 steik=0.02/0.18/0.57 nsh=0.13/0.55/0.06 hotspot=0.01/0.11/0.65 neatsdf=0.00/0.10/0.91 heatsdf=0.03/0.13/0.14
+FP32 median volume distance error (x1e-3) per method: igr=11 steik=33 nsh=352 hotspot=44 neatsdf=33 heatsdf=185
+FP32 median gradient norm in B_0 per method: igr=0.99 steik=1.00 nsh=0.99 hotspot=0.99 neatsdf=0.95 heatsdf=0.92
+8pc medians igr: CD 1.48 dist 2.23 eik 1.09 CD_L2 1.79
+8pc medians steik: CD 1.07 dist 1.09 eik 0.99 CD_L2 1.16
+8pc medians nsh: CD 1.00 dist 1.00 eik 1.00 CD_L2 1.01
+8pc medians hotspot: CD 1.11 dist 1.18 eik 1.01 CD_L2 1.21
+8pc medians neatsdf: CD 1.02 dist 1.01 eik 1.00 CD_L2 1.02
+8pc medians heatsdf: CD 1.02 dist 1.03 eik 1.01 CD_L2 1.00

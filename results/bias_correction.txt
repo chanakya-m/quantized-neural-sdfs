@@ -1,0 +1,39 @@
+Bias correction after PTQ (c = mean(f_q - f) on 100 B_0.01 samples, subtracted at the output).
+Models passing at FP32 (CD <= 5.0 x floor), 50k points, standard + ShapeNet shapes.
+Ratios are to the model's own FP32 value. 'fail' = CD above the cutoff. QAT columns use only models with a
+QAT run at that setting. 'recovered' = median over models of (log PTQ - log BC) / (log PTQ - log QAT) for
+Chamfer, where QAT beats PTQ by more than 5%.
+bias modes: {'bias': 67, 'wrapper': 37}
+
+4 bits per_channel (n=52)
+  method     n   CD PTQ    CD BC   CD QAT  nQ  fail PTQ/BC/QAT  eikB PTQ  eikB BC  dist PTQ  dist BC     diff q->bc  recov
+  igr        6    39.57     8.92     4.04   6      6/6/5          8.32     8.32     69.35    18.71  55.58->14.49e-3   0.56
+  steik      9     5.94     3.10     1.54   9      9/3/0          2.26     2.26      6.61     3.25   8.01-> 4.46e-3   0.53
+  nsh        8     2.29     2.32     1.42   8      1/0/0          1.10     1.10      1.50     1.46   3.66-> 3.52e-3   0.04
+  hotspot   10    12.12     5.21     1.47  10     10/9/0          3.24     3.24     11.74     6.08  14.59-> 6.34e-3   0.35
+  neatsdf    9     2.34     2.01     1.82   9      1/1/1          1.13     1.13      3.72     3.11   2.79-> 2.15e-3   0.42
+  heatsdf   10     7.13     4.81     3.65  10     10/10/10          1.84     1.84      6.05     4.17  13.80-> 8.55e-3   0.63
+  all       52     6.07     3.39     1.57  52     37/29/16          1.92     1.92      6.05     3.95  10.31-> 5.29e-3   0.41
+  BC lowers Chamfer below PTQ on 92% of models; median |c| = 8.13e-03
+
+6 bits per_channel (n=26)
+  method     n   CD PTQ    CD BC   CD QAT  nQ  fail PTQ/BC/QAT  eikB PTQ  eikB BC  dist PTQ  dist BC     diff q->bc  recov
+  igr        4     6.03     2.49     2.36   4      4/0/1          1.87     1.87      9.54     3.90   7.80-> 3.38e-3   0.80
+  steik      4     1.60     1.17     1.04   4      0/0/0          1.14     1.14      1.74     1.29   2.57-> 1.08e-3   0.65
+  nsh        3     1.10     1.11     0.90   3      0/0/0          1.02     1.02      1.09     1.11   0.76-> 0.74e-3  -0.06
+  hotspot    5     1.32     1.28     1.00   5      2/0/0          1.18     1.18      1.47     1.49   1.33-> 1.19e-3   0.01
+  neatsdf    5     1.18     1.13     1.26   5      0/0/1          1.00     1.00      1.17     1.11   0.64-> 0.56e-3   0.51
+  heatsdf    5     1.40     1.27     1.58   5      1/1/1          1.08     1.08      1.42     1.33   2.03-> 1.67e-3   4.17
+  all       26     1.36     1.22     1.12  26      7/1/3          1.12     1.12      1.47     1.31   1.81-> 1.18e-3   0.56
+  BC lowers Chamfer below PTQ on 85% of models; median |c| = 7.34e-04
+
+8 bits per_tensor (n=26)
+  method     n   CD PTQ    CD BC   CD QAT  nQ  fail PTQ/BC/QAT  eikB PTQ  eikB BC  dist PTQ  dist BC     diff q->bc  recov
+  igr        4     3.17     2.25     1.93   4      1/0/0          1.61     1.61      5.35     3.42   4.75-> 2.99e-3   0.57
+  steik      4     1.41     1.20     1.00   4      0/0/0          1.12     1.12      1.56     1.33   1.53-> 1.14e-3   0.46
+  nsh        3     1.02     1.03     0.84   3      0/0/0          1.00     1.00      1.01     1.03   0.30-> 0.29e-3   0.03
+  hotspot    5     1.19     1.14     0.92   5      2/0/0          1.21     1.21      1.33     1.41   0.93-> 0.84e-3   0.26
+  neatsdf    5     1.03     1.01     1.02   5      0/0/1          1.00     1.00      1.01     1.01   0.26-> 0.20e-3    nan
+  heatsdf    5     1.07     1.06     1.29   5      0/0/0          1.03     1.03      1.07     1.07   0.75-> 0.75e-3    nan
+  all       26     1.12     1.09     1.02  26      3/0/1          1.06     1.06      1.20     1.15   0.82-> 0.81e-3   0.46
+  BC lowers Chamfer below PTQ on 77% of models; median |c| = 2.06e-04

@@ -1,0 +1,80 @@
+== 1. control at every setting (all QAT shapes and seeds, 50k, passing sources)
+  4pc models=117 units=55 Chamfer ratio PTQ 5.94 control 6.03 QAT 1.53; control/PTQ median 1.00; QAT below control on 95% of models
+  8pt models=117 units=55 Chamfer ratio PTQ 1.11 control 1.14 QAT 1.02; control/PTQ median 0.96; QAT below control on 69% of models
+  8pc models=117 units=55 Chamfer ratio PTQ 1.03 control 1.00 QAT 0.94; control/PTQ median 0.97; QAT below control on 56% of models
+  6pt models=117 units=55 Chamfer ratio PTQ 2.58 control 2.52 QAT 1.33; control/PTQ median 1.01; QAT below control on 89% of models
+  6pc models=117 units=55 Chamfer ratio PTQ 1.36 control 1.35 QAT 1.10; control/PTQ median 0.97; QAT below control on 73% of models
+  4pt models=117 units=55 Chamfer ratio PTQ 33.33 control 35.76 QAT 3.39; control/PTQ median 1.01; QAT below control on 97% of models
+  near-surface Eikonal ratio to FP32, PTQ / control / QAT (median over shapes):
+  neatsdf: 4pc 1.13/1.17/2.13; 4pt 1.37/1.34/2.58; 6pc 1.03/0.99/1.2; 6pt 1.04/1.01/1.3; 8pc 1.0/0.99/1.02; 8pt 1.0/0.99/1.02
+  heatsdf: 4pc 1.84/1.85/2.45; 4pt 2.72/2.72/2.97; 6pc 1.06/1.08/1.32; 6pt 1.24/1.27/1.81; 8pc 1.01/1.01/1.03; 8pt 1.02/1.02/1.09
+  nsh: 4pc 1.01/1.31/0.84; 4pt 1.05/1.36/0.68; 6pc 1.0/1.3/1.14; 6pt 1.01/1.33/1.07; 8pc 1.0/1.31/1.24; 8pt 1.0/1.3/1.23
+  models where QAT 4pc Chamfer exceeds PTQ 4pc: heatsdf/bunny/seed1 (4.05->4.26), heatsdf/teapot/seed2 (4.65->5.05), neatsdf/dragon/seed0 (2.18->3.25), neatsdf/dragon/seed1 (2.12->3.62), neatsdf/dragon/seed2 (1.96->2.82)
+  NSH 8pc tunnelling rise after ft: median 6.8 points (n=8, default seed, shapes 8)
+  NSH 8pc tunnelling rise after qat: median 5.8 points (n=8, default seed, shapes 8)
+
+== 2. volume Eikonal, PTQ vs QAT (all QAT shapes and seeds, 50k, passing sources; levels over shapes)
+  neatsdf 4pc models=18 shapes=9 FP32 0.026 PTQ 0.055 QAT 0.035; QAT below PTQ on 18/18 models
+  neatsdf 4pt models=18 shapes=9 FP32 0.026 PTQ 0.093 QAT 0.044; QAT below PTQ on 18/18 models
+  neatsdf 6pc models=18 shapes=9 FP32 0.026 PTQ 0.030 QAT 0.027; QAT below PTQ on 18/18 models
+  neatsdf 6pt models=18 shapes=9 FP32 0.026 PTQ 0.036 QAT 0.030; QAT below PTQ on 18/18 models
+  neatsdf 8pc models=18 shapes=9 FP32 0.026 PTQ 0.026 QAT 0.026; QAT below PTQ on 14/18 models
+  neatsdf 8pt models=18 shapes=9 FP32 0.026 PTQ 0.027 QAT 0.026; QAT below PTQ on 16/18 models
+  heatsdf 4pc models=22 shapes=10 FP32 0.211 PTQ 0.314 QAT 0.301; QAT below PTQ on 16/22 models
+  heatsdf 4pt models=22 shapes=10 FP32 0.211 PTQ 0.366 QAT 0.363; QAT below PTQ on 16/22 models
+  heatsdf 6pc models=22 shapes=10 FP32 0.211 PTQ 0.226 QAT 0.227; QAT below PTQ on 2/22 models
+  heatsdf 6pt models=22 shapes=10 FP32 0.211 PTQ 0.253 QAT 0.254; QAT below PTQ on 10/22 models
+  heatsdf 8pc models=22 shapes=10 FP32 0.211 PTQ 0.212 QAT 0.212; QAT below PTQ on 2/22 models
+  heatsdf 8pt models=22 shapes=10 FP32 0.211 PTQ 0.215 QAT 0.216; QAT below PTQ on 0/22 models
+
+== 3. absolute near-surface Eikonal residual (main set, 50k, passing)
+  heatsdf  FP32 0.126  4pc 0.233  added +0.106
+  hotspot  FP32 0.084  4pc 0.276  added +0.193
+  igr      FP32 0.026  4pc 0.226  added +0.200
+  neatsdf  FP32 0.070  4pc 0.096  added +0.026
+  nsh      FP32 0.397  4pc 0.425  added +0.028
+  steik    FP32 0.091  4pc 0.225  added +0.134
+
+== 4. predicted vs observed displacement (main set, 50k, passing)
+  4pc n=52 pred/obs median 0.95 IQR 0.85-1.14 Spearman 0.91
+  4pt n=52 pred/obs median 0.81 IQR 0.12-1.01 Spearman 0.65
+  6pc n=52 pred/obs median 0.64 IQR 0.46-0.82 Spearman 0.95
+  6pt n=52 pred/obs median 0.86 IQR 0.63-1.64 Spearman 0.85
+  8pc n=52 pred/obs median 0.26 IQR 0.13-0.42 Spearman 0.64
+  8pt n=52 pred/obs median 0.44 IQR 0.22-0.59 Spearman 0.86
+  4pt per method (pred, obs, volume change):
+          pred  acc_l1  diff_volume_mean
+method                                  
+heatsdf  0.044   0.030             0.034
+hotspot  0.038   0.275             0.438
+igr      0.107   0.478             0.458
+neatsdf  0.005   0.005             0.015
+nsh      0.006   0.005             0.011
+steik    0.022   0.252             0.337
+
+== 5. variance shares of log10 Chamfer ratio (seed shapes, 50k, passing)
+  8pc n=97 method 0.24 shape 0.50 seed 0.26
+  8pt n=97 method 0.65 shape 0.23 seed 0.12
+  6pc n=97 method 0.47 shape 0.26 seed 0.27
+  6pt n=97 method 0.82 shape 0.08 seed 0.10
+  4pc n=97 method 0.73 shape 0.13 seed 0.14
+  4pt n=97 method 0.95 shape 0.03 seed 0.02
+
+== 6. same-architecture pairs (50k, per shape, seeds combined by median, where both pass)
+  nsh<heatsdf 8pc: 8/10 shapes; added CD 0.0000 vs 0.0001; rel weight error 0.005 vs 0.005
+  nsh<heatsdf 8pt: 10/10 shapes; added CD 0.0000 vs 0.0002; rel weight error 0.008 vs 0.008
+  nsh<heatsdf 6pc: 10/10 shapes; added CD 0.0002 vs 0.0013; rel weight error 0.019 vs 0.020
+  nsh<heatsdf 6pt: 10/10 shapes; added CD 0.0004 vs 0.0026; rel weight error 0.031 vs 0.031
+  nsh<heatsdf 4pc: 10/10 shapes; added CD 0.0021 vs 0.0129; rel weight error 0.081 vs 0.085
+  nsh<heatsdf 4pt: 9/10 shapes; added CD 0.0048 vs 0.0484; rel weight error 0.130 vs 0.129
+  steik<hotspot 8pc: 6/10 shapes; added CD 0.0001 vs 0.0002; rel weight error 0.006 vs 0.005
+  steik<hotspot 8pt: 4/10 shapes; added CD 0.0005 vs 0.0003; rel weight error 0.013 vs 0.013
+  steik<hotspot 6pc: 4/10 shapes; added CD 0.0015 vs 0.0005; rel weight error 0.024 vs 0.022
+  steik<hotspot 6pt: 9/10 shapes; added CD 0.0077 vs 0.0106; rel weight error 0.051 vs 0.052
+  steik<hotspot 4pc: 8/10 shapes; added CD 0.0088 vs 0.0152; rel weight error 0.099 vs 0.087
+  steik<hotspot 4pt: 6/10 shapes; added CD 0.1512 vs 0.1632; rel weight error 0.206 vs 0.206
+
+== 7. HotSpot ablation, added near-surface Eikonal residual (standard shapes, 50k, passing sources)
+  4pc: w=0.3 PTQ -0.049 (n=10) QAT +0.172 (n=10); w=1 PTQ +0.114 (n=15) QAT +0.060 (n=15); w=3 PTQ +0.190 (n=15) QAT +0.025 (n=15); w=10 PTQ +0.129 (n=13) QAT +0.022 (n=13); w=30 PTQ +0.100 (n=11) QAT +0.020 (n=11)
+  4pt: w=0.3 PTQ -0.114 (n=10) QAT +0.328 (n=10); w=1 PTQ +0.525 (n=15) QAT +0.701 (n=15); w=3 PTQ +0.455 (n=15) QAT +0.154 (n=15); w=10 PTQ +0.359 (n=13) QAT +0.071 (n=13); w=30 PTQ +0.431 (n=11) QAT +0.058 (n=11)
+  6pc: w=0.3 PTQ -0.006 (n=10) QAT +0.042 (n=10); w=1 PTQ +0.011 (n=15) QAT -0.006 (n=15); w=3 PTQ +0.016 (n=15) QAT +0.001 (n=15); w=10 PTQ +0.014 (n=13) QAT +0.002 (n=13); w=30 PTQ +0.014 (n=11) QAT +0.002 (n=11)

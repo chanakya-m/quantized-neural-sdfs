@@ -1,0 +1,178 @@
+models passing the cutoff: 78 (both densities); roots: ['runs_1109/runs', 'runs_1110/runs', 'runs_1111/runs', 'runs_1111b/runs']
+
+== surface damage (Chamfer ratio > 2) ==
+setting: n, positives/negatives, then per check: pooled AUC [95% CI] | within-method AUC [95% CI] | methods with both classes
+  8 per_tensor  n=78 pos=10 neg=68
+      Eik abs   pooled 0.19 [0.07, 0.34]      within 0.57 [0.27, 0.96]      per method HotSpot 0.50, IGR 0.83
+      Eik/FP32  pooled 0.91 [0.82, 0.98]      within 0.61 [0.25, 0.89]      per method HotSpot 0.64, IGR 0.50
+      |f_q-f|   pooled 1.00 [0.99, 1.00]      within 0.98 [0.88, 1.00]      per method HotSpot 1.00, IGR 0.92
+  8 per_channel n=78 pos=5 neg=73
+      Eik abs   pooled 0.33 [0.11, 0.59]      within 0.51 [0.16, 0.90]      per method HotSpot 0.50, IGR 0.57
+      Eik/FP32  pooled 0.96 [0.90, 0.99]      within 0.98 [0.87, 1.00]      per method HotSpot 1.00, IGR 0.86
+      |f_q-f|   pooled 1.00 [1.00, 1.00]      (perfect: random-order p = 1/C(78,5) = 4.7e-08) within 1.00 [1.00, 1.00]      per method HotSpot 1.00, IGR 1.00
+  6 per_tensor  n=78 pos=45 neg=33
+      Eik abs   pooled 0.64 [0.50, 0.76]      within 0.60 [0.25, 0.90]      per method HeatSDF 0.60
+      Eik/FP32  pooled 0.97 [0.93, 0.99]      within 0.44 [0.12, 0.80]      per method HeatSDF 0.44
+      |f_q-f|   pooled 0.99 [0.98, 1.00]      within 0.73 [0.39, 1.00]      per method HeatSDF 0.73
+  6 per_channel n=78 pos=18 neg=60
+      Eik abs   pooled 0.30 [0.18, 0.43]      within 0.59 [0.35, 0.83]      per method HeatSDF 0.15, HotSpot 0.68, IGR 0.86, StEik 0.58
+      Eik/FP32  pooled 0.83 [0.71, 0.93]      within 0.56 [0.31, 0.81]      per method HeatSDF 0.31, HotSpot 0.68, IGR 1.00, StEik 0.46
+      |f_q-f|   pooled 0.98 [0.94, 1.00]      within 0.96 [0.83, 1.00]      per method HeatSDF 1.00, HotSpot 1.00, IGR 1.00, StEik 0.90
+  4 per_tensor  n=78 pos=78 neg=0
+      Eik abs   pooled --                     within --                     per method --
+      Eik/FP32  pooled --                     within --                     per method --
+      |f_q-f|   pooled --                     within --                     per method --
+  4 per_channel n=78 pos=73 neg=5
+      Eik abs   pooled 0.53 [0.11, 0.91]      within 0.58 [0.18, 0.96]      per method NeatSDF 0.58, NSH 0.36, StEik 0.92
+      Eik/FP32  pooled 0.80 [0.60, 0.94]      within 0.59 [0.34, 0.81]      per method NeatSDF 0.46, NSH 0.64, StEik 0.77
+      |f_q-f|   pooled 0.82 [0.57, 0.98]      within 0.73 [0.42, 1.00]      per method NeatSDF 0.88, NSH 0.77, StEik 0.38
+
+== tracing damage vs ground truth (wrong pixels +5 points) ==
+setting: n, positives/negatives, then per check: pooled AUC [95% CI] | within-method AUC [95% CI] | methods with both classes
+  8 per_tensor  n=78 pos=5 neg=73
+      Eik abs   pooled 0.11 [0.04, 0.20]      within 0.47 [0.09, 1.00]      per method HotSpot 0.14, IGR 0.75
+      Eik/FP32  pooled 0.94 [0.87, 0.99]      within 0.57 [0.00, 0.94]      per method HotSpot 0.93, IGR 0.25
+      |f_q-f|   pooled 0.99 [0.97, 1.00]      within 1.00 [1.00, 1.00]      per method HotSpot 1.00, IGR 1.00
+  8 per_channel n=78 pos=2 neg=76
+      Eik abs   pooled 0.12 [0.03, 0.23]      within 0.29 [0.00, 0.83]      per method HotSpot 0.14, IGR 0.57
+      Eik/FP32  pooled 0.95 [0.88, 1.00]      within 0.86 [0.61, 1.00]      per method HotSpot 0.86, IGR 0.86
+      |f_q-f|   pooled 1.00 [1.00, 1.00]      (perfect: random-order p = 1/C(78,2) = 3.3e-04) within 1.00 [1.00, 1.00]      per method HotSpot 1.00, IGR 1.00
+  6 per_tensor  n=78 pos=39 neg=39
+      Eik abs   pooled 0.60 [0.47, 0.73]      within 0.30 [0.11, 0.53]      per method HeatSDF 0.36, HotSpot 0.43, IGR 0.00, StEik 0.15
+      Eik/FP32  pooled 0.94 [0.88, 0.99]      within 0.59 [0.31, 0.83]      per method HeatSDF 0.60, HotSpot 0.79, IGR 0.00, StEik 0.69
+      |f_q-f|   pooled 0.95 [0.89, 0.99]      within 0.54 [0.29, 0.80]      per method HeatSDF 0.58, HotSpot 0.21, IGR 0.86, StEik 0.62
+  6 per_channel n=78 pos=13 neg=65
+      Eik abs   pooled 0.26 [0.14, 0.40]      within 0.54 [0.29, 0.81]      per method HotSpot 0.68, IGR 0.50, StEik 0.36
+      Eik/FP32  pooled 0.88 [0.77, 0.98]      within 0.62 [0.30, 0.88]      per method HotSpot 0.68, IGR 0.50, StEik 0.58
+      |f_q-f|   pooled 1.00 [0.98, 1.00]      within 0.97 [0.86, 1.00]      per method HotSpot 1.00, IGR 1.00, StEik 0.91
+  4 per_tensor  n=78 pos=63 neg=15
+      Eik abs   pooled 0.64 [0.45, 0.83]      within 0.48 [0.24, 0.74]      per method NeatSDF 0.39, NSH 0.60
+      Eik/FP32  pooled 0.91 [0.84, 0.97]      within 0.70 [0.44, 0.91]      per method NeatSDF 0.86, NSH 0.50
+      |f_q-f|   pooled 0.94 [0.88, 0.98]      within 0.83 [0.62, 0.99]      per method NeatSDF 0.90, NSH 0.75
+  4 per_channel n=78 pos=51 neg=27
+      Eik abs   pooled 0.46 [0.30, 0.62]      within 0.24 [0.00, 0.55]      per method HotSpot 0.50, NeatSDF 0.21, StEik 0.00
+      Eik/FP32  pooled 0.96 [0.91, 0.99]      within 0.88 [0.64, 1.00]      per method HotSpot 1.00, NeatSDF 0.79, StEik 0.92
+      |f_q-f|   pooled 0.96 [0.91, 0.99]      within 0.90 [0.72, 1.00]      per method HotSpot 0.79, NeatSDF 1.00, StEik 0.85
+
+== tunnelling at full precision (rays through own surface, % of rays with a crossing) ==
+         count    min    50%    max
+method                             
+heatsdf   14.0   0.72   1.29   1.66
+hotspot   15.0   3.33   5.92  11.22
+igr        8.0   0.00   0.01   0.26
+neatsdf   14.0   2.72   4.73   8.65
+nsh       13.0  11.38  31.45  66.89
+steik     14.0   0.15   3.23  16.07
+FP16 minus FP32 tunnelling (a change that is not quantization), points: median 0.01, max |.| 0.41 (n=51)
+
+== tracing damage vs own surface (tunnelling +2 points) ==
+setting: n, positives/negatives, then per check: pooled AUC [95% CI] | within-method AUC [95% CI] | methods with both classes
+  8 per_tensor  n=78 pos=15 neg=63
+      Eik abs   pooled 0.33 [0.20, 0.46]      within 0.40 [0.18, 0.62]      per method HotSpot 0.44, IGR 0.25, StEik 0.39
+      Eik/FP32  pooled 0.84 [0.74, 0.91]      within 0.72 [0.48, 0.91]      per method HotSpot 0.62, IGR 0.83, StEik 0.82
+      |f_q-f|   pooled 0.78 [0.67, 0.89]      within 0.46 [0.23, 0.71]      per method HotSpot 0.30, IGR 0.58, StEik 0.67
+  8 per_channel n=78 pos=0 neg=78
+      Eik abs   pooled --                     within --                     per method --
+      Eik/FP32  pooled --                     within --                     per method --
+      |f_q-f|   pooled --                     within --                     per method --
+  6 per_tensor  n=78 pos=36 neg=42
+      Eik abs   pooled 0.71 [0.58, 0.82]      within 0.67 [0.16, 1.00]      per method IGR 0.86, NeatSDF 0.23, StEik 1.00
+      Eik/FP32  pooled 0.97 [0.92, 1.00]      within 0.76 [0.39, 1.00]      per method IGR 0.57, NeatSDF 0.62, StEik 1.00
+      |f_q-f|   pooled 0.96 [0.89, 1.00]      within 0.48 [0.00, 1.00]      per method IGR 0.14, NeatSDF 0.15, StEik 1.00
+  6 per_channel n=78 pos=6 neg=72
+      Eik abs   pooled 0.41 [0.17, 0.69]      within 0.49 [0.14, 0.87]      per method HotSpot 0.41, NeatSDF 0.23, StEik 1.00
+      Eik/FP32  pooled 0.66 [0.46, 0.83]      within 0.60 [0.31, 0.83]      per method HotSpot 0.57, NeatSDF 0.62, StEik 0.69
+      |f_q-f|   pooled 0.65 [0.29, 0.93]      within 0.59 [0.20, 0.92]      per method HotSpot 0.68, NeatSDF 0.08, StEik 0.77
+  4 per_tensor  n=78 pos=35 neg=43
+      Eik abs   pooled 0.54 [0.41, 0.67]      within 0.51 [0.28, 0.71]      per method HeatSDF 0.92, HotSpot 0.72, IGR 0.33, NeatSDF 0.00, NSH 0.75, StEik 0.40
+      Eik/FP32  pooled 0.68 [0.55, 0.80]      within 0.58 [0.39, 0.74]      per method HeatSDF 0.77, HotSpot 0.72, IGR 0.13, NeatSDF 0.62, NSH 0.50, StEik 0.49
+      |f_q-f|   pooled 0.76 [0.65, 0.86]      within 0.61 [0.40, 0.79]      per method HeatSDF 0.46, HotSpot 0.80, IGR 0.73, NeatSDF 0.62, NSH 0.83, StEik 0.31
+  4 per_channel n=78 pos=42 neg=36
+      Eik abs   pooled 0.47 [0.33, 0.60]      within 0.37 [0.15, 0.61]      per method HeatSDF 0.17, HotSpot 0.78, NeatSDF 0.00, NSH 0.75, StEik 0.36
+      Eik/FP32  pooled 0.87 [0.79, 0.95]      within 0.69 [0.52, 0.86]      per method HeatSDF 0.79, HotSpot 0.61, NeatSDF 0.50, NSH 0.33, StEik 0.91
+      |f_q-f|   pooled 0.79 [0.68, 0.89]      within 0.44 [0.22, 0.67]      per method HeatSDF 0.29, HotSpot 0.25, NeatSDF 0.46, NSH 0.83, StEik 0.70
+
+== tracing damage vs own surface (tunnelling +5 points) ==
+setting: n, positives/negatives, then per check: pooled AUC [95% CI] | within-method AUC [95% CI] | methods with both classes
+  8 per_tensor  n=78 pos=5 neg=73
+      Eik abs   pooled 0.29 [0.11, 0.47]      within 0.45 [0.16, 0.75]      per method HotSpot 0.44, IGR 0.57, StEik 0.38
+      Eik/FP32  pooled 0.86 [0.71, 0.96]      within 0.77 [0.42, 1.00]      per method HotSpot 0.72, IGR 0.71, StEik 0.92
+      |f_q-f|   pooled 0.70 [0.52, 0.88]      within 0.39 [0.06, 0.79]      per method HotSpot 0.22, IGR 0.86, StEik 0.62
+  8 per_channel n=78 pos=0 neg=78
+      Eik abs   pooled --                     within --                     per method --
+      Eik/FP32  pooled --                     within --                     per method --
+      |f_q-f|   pooled --                     within --                     per method --
+  6 per_tensor  n=78 pos=30 neg=48
+      Eik abs   pooled 0.75 [0.63, 0.85]      within 0.73 [0.43, 0.94]      per method IGR 0.67, StEik 0.75
+      Eik/FP32  pooled 0.96 [0.91, 0.99]      within 0.78 [0.52, 0.99]      per method IGR 0.87, StEik 0.75
+      |f_q-f|   pooled 0.95 [0.89, 0.99]      within 0.64 [0.29, 0.89]      per method IGR 0.33, StEik 0.75
+  6 per_channel n=78 pos=1 neg=77
+      Eik abs   pooled 0.77 [0.67, 0.86]      within 1.00 [1.00, 1.00]      per method HotSpot 1.00
+      Eik/FP32  pooled 0.53 [0.43, 0.64]      within 0.07 [0.00, 0.25]      per method HotSpot 0.07
+      |f_q-f|   pooled 0.96 [0.91, 1.00]      within 0.93 [0.78, 1.00]      per method HotSpot 0.93
+  4 per_tensor  n=78 pos=30 neg=48
+      Eik abs   pooled 0.53 [0.39, 0.67]      within 0.52 [0.26, 0.75]      per method HeatSDF 0.92, HotSpot 0.75, IGR 0.33, NeatSDF 0.00, StEik 0.24
+      Eik/FP32  pooled 0.69 [0.56, 0.80]      within 0.57 [0.33, 0.77]      per method HeatSDF 0.77, HotSpot 0.80, IGR 0.13, NeatSDF 0.54, StEik 0.30
+      |f_q-f|   pooled 0.82 [0.71, 0.90]      within 0.71 [0.47, 0.89]      per method HeatSDF 0.46, HotSpot 0.89, IGR 0.73, NeatSDF 1.00, StEik 0.36
+  4 per_channel n=78 pos=25 neg=53
+      Eik abs   pooled 0.54 [0.40, 0.68]      within 0.62 [0.36, 0.86]      per method HeatSDF 0.92, HotSpot 0.72, NeatSDF 0.00, StEik 0.60
+      Eik/FP32  pooled 0.86 [0.77, 0.94]      within 0.57 [0.35, 0.79]      per method HeatSDF 0.08, HotSpot 0.72, NeatSDF 0.38, StEik 0.58
+      |f_q-f|   pooled 0.77 [0.64, 0.88]      within 0.48 [0.24, 0.75]      per method HeatSDF 1.00, HotSpot 0.43, NeatSDF 0.00, StEik 0.54
+
+== tracing damage vs own surface (tunnelling +10 points) ==
+setting: n, positives/negatives, then per check: pooled AUC [95% CI] | within-method AUC [95% CI] | methods with both classes
+  8 per_tensor  n=78 pos=1 neg=77
+      Eik abs   pooled 0.43 [0.32, 0.54]      within 0.64 [0.38, 0.89]      per method HotSpot 0.64
+      Eik/FP32  pooled 0.58 [0.48, 0.69]      within 0.21 [0.00, 0.46]      per method HotSpot 0.21
+      |f_q-f|   pooled 0.65 [0.54, 0.75]      within 0.57 [0.30, 0.82]      per method HotSpot 0.57
+  8 per_channel n=78 pos=0 neg=78
+      Eik abs   pooled --                     within --                     per method --
+      Eik/FP32  pooled --                     within --                     per method --
+      |f_q-f|   pooled --                     within --                     per method --
+  6 per_tensor  n=78 pos=23 neg=55
+      Eik abs   pooled 0.77 [0.65, 0.87]      within 0.79 [0.60, 0.94]      per method HotSpot 0.75, IGR 0.67, StEik 0.85
+      Eik/FP32  pooled 0.94 [0.88, 0.98]      within 0.84 [0.64, 0.96]      per method HotSpot 0.92, IGR 0.80, StEik 0.79
+      |f_q-f|   pooled 0.94 [0.89, 0.98]      within 0.81 [0.63, 0.94]      per method HotSpot 0.81, IGR 0.73, StEik 0.83
+  6 per_channel n=78 pos=0 neg=78
+      Eik abs   pooled --                     within --                     per method --
+      Eik/FP32  pooled --                     within --                     per method --
+      |f_q-f|   pooled --                     within --                     per method --
+  4 per_tensor  n=78 pos=16 neg=62
+      Eik abs   pooled 0.63 [0.48, 0.76]      within 0.59 [0.34, 0.78]      per method HeatSDF 0.69, HotSpot 0.76, IGR 0.47, StEik 0.24
+      Eik/FP32  pooled 0.69 [0.55, 0.82]      within 0.50 [0.29, 0.70]      per method HeatSDF 0.56, HotSpot 0.66, IGR 0.27, StEik 0.30
+      |f_q-f|   pooled 0.79 [0.67, 0.89]      within 0.67 [0.43, 0.87]      per method HeatSDF 0.49, HotSpot 0.98, IGR 0.87, StEik 0.36
+  4 per_channel n=78 pos=10 neg=68
+      Eik abs   pooled 0.53 [0.34, 0.69]      within 0.68 [0.18, 1.00]      per method HotSpot 0.86, IGR 0.00
+      Eik/FP32  pooled 0.93 [0.84, 0.99]      within 0.52 [0.06, 0.86]      per method HotSpot 0.66, IGR 0.00
+      |f_q-f|   pooled 0.91 [0.79, 1.00]      within 0.70 [0.36, 1.00]      per method HotSpot 0.64, IGR 0.92
+
+label overlap over the six settings: wrong-pixels damaged 173, tunnelling damaged 91, both 83; tunnelling damaged with Chamfer ratio <= 1.5: 3
+
+== 8 bits with the output layer in FP32 (50k-point models; only 50k models get this variant) ==
+  8 per_channel: n=52 surface-damaged=3 tracing-damaged=2 tunnelling+5=0
+          n  cd_med  cd_max  wrong_max  tunnel_max
+method                                            
+heatsdf  10   1.020   1.085      0.182       0.206
+hotspot  10   1.108   4.371     22.306       1.481
+igr       6   1.476   2.774      8.643       0.047
+neatsdf   9   1.015   1.109      0.496       0.941
+nsh       8   1.003   1.027      0.103       0.351
+steik     9   1.073   1.397      1.025       0.158
+  8 per_channel_lastfp32: n=52 surface-damaged=0 tracing-damaged=0 tunnelling+5=0
+          n  cd_med  cd_max  wrong_max  tunnel_max
+method                                            
+heatsdf  10   1.024   1.109      0.203       0.186
+hotspot  10   1.024   1.051      0.260       1.198
+igr       6   1.160   1.324      0.602       0.047
+neatsdf   9   1.006   1.019      0.119       0.170
+nsh       8   1.003   1.016      0.106       0.277
+steik     9   1.018   1.054      0.114       0.080
+  8 per_tensor_lastfp32: n=52 surface-damaged=5 tracing-damaged=3 tunnelling+5=4
+          n  cd_med  cd_max  wrong_max  tunnel_max
+method                                            
+heatsdf  10   1.095   1.347      0.648       0.232
+hotspot  10   1.233   1.366      1.991       6.780
+igr       6   2.317   3.845      6.942       5.860
+neatsdf   9   1.011   1.023      0.092       0.180
+nsh       8   1.020   1.032      0.206       0.427
+steik     9   1.271   1.649      2.349       5.770

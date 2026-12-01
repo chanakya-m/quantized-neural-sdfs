@@ -1,0 +1,120 @@
+models passing the cutoff: 52 (50k points); intervals resample shapes; roots: ['runs_1109/runs', 'runs_dupfix/runs', 'runs_1123/runs', 'runs_1111b/runs', 'runs_1113/runs', 'runs_b1/runs', 'runs_b2/runs', 'runs_b3/runs', 'runs_b4/runs', 'runs_b5/runs', 'runs_b6/runs', 'runs_b7/runs']
+
+== target: Chamfer ratio (rel_cd_l1) ==
+  8 per_tensor  n=52  target median 1.12, range 0.95 to 4.38
+      Eik abs   pooled -0.40 [-0.57, -0.23]   within 0.12 [-0.12, 0.30]
+      Eik/FP32  pooled 0.71 [0.51, 0.85]      within -0.07 [-0.32, 0.20]
+      |f_q-f|   pooled 0.91 [0.86, 0.95]      within 0.41 [0.07, 0.63]
+  8 per_channel n=52  target median 1.03, range 0.916 to 4.37
+      Eik abs   pooled -0.39 [-0.58, -0.18]   within 0.00 [-0.23, 0.21]
+      Eik/FP32  pooled 0.46 [0.17, 0.73]      within 0.34 [-0.02, 0.64]
+      |f_q-f|   pooled 0.57 [0.31, 0.82]      within 0.33 [0.04, 0.66]
+  6 per_tensor  n=52  target median 3.38, range 1.19 to 43
+      Eik abs   pooled 0.31 [0.17, 0.48]      within 0.09 [-0.29, 0.45]
+      Eik/FP32  pooled 0.84 [0.76, 0.90]      within -0.01 [-0.25, 0.21]
+      |f_q-f|   pooled 0.92 [0.89, 0.94]      within 0.48 [0.13, 0.71]
+  6 per_channel n=52  target median 1.34, range 1.07 to 24.7
+      Eik abs   pooled -0.33 [-0.56, -0.09]   within 0.06 [-0.35, 0.41]
+      Eik/FP32  pooled 0.72 [0.61, 0.80]      within 0.07 [-0.15, 0.32]
+      |f_q-f|   pooled 0.84 [0.71, 0.92]      within 0.54 [0.19, 0.72]
+  4 per_tensor  n=52  target median 46.8, range 2.51 to 408
+      Eik abs   pooled 0.56 [0.30, 0.79]      within 0.01 [-0.38, 0.39]
+      Eik/FP32  pooled 0.74 [0.53, 0.88]      within 0.08 [-0.13, 0.33]
+      |f_q-f|   pooled 0.74 [0.64, 0.81]      within 0.20 [-0.11, 0.55]
+  4 per_channel n=52  target median 6.07, range 1.67 to 81.7
+      Eik abs   pooled 0.16 [-0.04, 0.40]     within 0.08 [-0.24, 0.41]
+      Eik/FP32  pooled 0.72 [0.60, 0.85]      within 0.05 [-0.33, 0.35]
+      |f_q-f|   pooled 0.90 [0.85, 0.94]      within 0.52 [0.24, 0.71]
+
+== target: wrong pixels (rel_st_wrong_frac) ==
+  8 per_tensor  n=52  target median 0.00349, range -0.000922 to 0.227
+      Eik abs   pooled -0.37 [-0.56, -0.18]   within 0.06 [-0.33, 0.47]
+      Eik/FP32  pooled 0.72 [0.52, 0.86]      within 0.08 [-0.24, 0.37]
+      |f_q-f|   pooled 0.86 [0.78, 0.93]      within 0.36 [0.10, 0.57]
+  8 per_channel n=52  target median 0.00061, range -0.00247 to 0.223
+      Eik abs   pooled -0.36 [-0.55, -0.10]   within -0.14 [-0.46, 0.22]
+      Eik/FP32  pooled 0.40 [0.12, 0.65]      within 0.24 [-0.13, 0.55]
+      |f_q-f|   pooled 0.51 [0.18, 0.80]      within 0.35 [-0.00, 0.69]
+  6 per_tensor  n=52  target median 0.0464, range 0.00122 to 0.377
+      Eik abs   pooled 0.16 [0.04, 0.35]      within -0.01 [-0.25, 0.27]
+      Eik/FP32  pooled 0.83 [0.72, 0.91]      within 0.09 [-0.24, 0.39]
+      |f_q-f|   pooled 0.83 [0.72, 0.92]      within 0.22 [-0.22, 0.63]
+  6 per_channel n=52  target median 0.0091, range -0.00385 to 0.428
+      Eik abs   pooled -0.34 [-0.49, -0.12]   within -0.17 [-0.50, 0.25]
+      Eik/FP32  pooled 0.68 [0.50, 0.82]      within 0.17 [-0.03, 0.37]
+      |f_q-f|   pooled 0.82 [0.63, 0.93]      within 0.41 [0.12, 0.64]
+  4 per_tensor  n=52  target median 0.177, range 0.0164 to 0.998
+      Eik abs   pooled 0.46 [0.19, 0.71]      within 0.02 [-0.26, 0.32]
+      Eik/FP32  pooled 0.87 [0.77, 0.94]      within 0.41 [0.14, 0.57]
+      |f_q-f|   pooled 0.62 [0.49, 0.73]      within 0.11 [-0.13, 0.39]
+  4 per_channel n=52  target median 0.111, range 0.00399 to 0.403
+      Eik abs   pooled -0.06 [-0.18, 0.16]    within -0.24 [-0.43, 0.01]
+      Eik/FP32  pooled 0.76 [0.69, 0.83]      within 0.18 [-0.20, 0.48]
+      |f_q-f|   pooled 0.78 [0.70, 0.88]      within 0.51 [0.28, 0.59]
+
+== target: own tunnelling (rel_st_tunnel_frac) ==
+  8 per_tensor  n=52  target median 0.00195, range -0.0239 to 0.0699
+      Eik abs   pooled -0.03 [-0.34, 0.20]    within 0.05 [-0.33, 0.36]
+      Eik/FP32  pooled 0.43 [0.14, 0.67]      within 0.16 [-0.18, 0.43]
+      |f_q-f|   pooled 0.32 [-0.01, 0.60]     within -0.12 [-0.51, 0.22]
+  8 per_channel n=52  target median 0.000431, range -0.00924 to 0.0148
+      Eik abs   pooled 0.29 [-0.03, 0.54]     within 0.17 [-0.10, 0.47]
+      Eik/FP32  pooled 0.22 [-0.05, 0.46]     within 0.18 [-0.24, 0.47]
+      |f_q-f|   pooled -0.08 [-0.42, 0.31]    within 0.20 [-0.27, 0.59]
+  6 per_tensor  n=52  target median 0.0179, range -0.024 to 0.366
+      Eik abs   pooled 0.28 [0.05, 0.54]      within 0.10 [-0.23, 0.39]
+      Eik/FP32  pooled 0.83 [0.75, 0.90]      within 0.25 [-0.11, 0.57]
+      |f_q-f|   pooled 0.80 [0.74, 0.87]      within 0.08 [-0.18, 0.33]
+  6 per_channel n=52  target median 0.00128, range -0.0491 to 0.0432
+      Eik abs   pooled -0.14 [-0.40, 0.13]    within 0.12 [-0.20, 0.46]
+      Eik/FP32  pooled 0.25 [0.01, 0.47]      within 0.07 [-0.28, 0.37]
+      |f_q-f|   pooled 0.07 [-0.19, 0.40]     within -0.08 [-0.34, 0.24]
+  4 per_tensor  n=52  target median 0.0116, range -0.098 to 0.3
+      Eik abs   pooled 0.02 [-0.33, 0.37]     within 0.01 [-0.28, 0.36]
+      Eik/FP32  pooled 0.34 [0.19, 0.54]      within 0.12 [-0.13, 0.38]
+      |f_q-f|   pooled 0.49 [0.22, 0.71]      within 0.13 [-0.24, 0.44]
+  4 per_channel n=52  target median 0.0224, range -0.0606 to 0.328
+      Eik abs   pooled -0.02 [-0.32, 0.27]    within -0.11 [-0.33, 0.18]
+      Eik/FP32  pooled 0.71 [0.55, 0.83]      within 0.15 [-0.11, 0.39]
+      |f_q-f|   pooled 0.66 [0.49, 0.81]      within 0.17 [-0.19, 0.53]
+
+== paired difference rho(|f_q - f|, target) - rho(Eik/FP, target), 95% shape-cluster bootstrap ==
+  Chamfer ratio 8 per_tensor  n=52 diff 0.20 [0.06, 0.39]  excludes 0
+  Chamfer ratio 8 per_channel n=52 diff 0.11 [-0.13, 0.35]
+  Chamfer ratio 6 per_tensor  n=52 diff 0.08 [0.03, 0.15]  excludes 0
+  Chamfer ratio 6 per_channel n=52 diff 0.12 [0.04, 0.19]  excludes 0
+  Chamfer ratio 4 per_tensor  n=52 diff 0.00 [-0.15, 0.21]
+  Chamfer ratio 4 per_channel n=52 diff 0.18 [0.01, 0.31]  excludes 0
+  wrong pixels  8 per_tensor  n=52 diff 0.14 [0.04, 0.30]  excludes 0
+  wrong pixels  8 per_channel n=52 diff 0.11 [-0.11, 0.32]
+  wrong pixels  6 per_tensor  n=52 diff 0.00 [-0.03, 0.04]
+  wrong pixels  6 per_channel n=52 diff 0.13 [-0.04, 0.32]
+  wrong pixels  4 per_tensor  n=52 diff -0.24 [-0.33, -0.16]  excludes 0
+  wrong pixels  4 per_channel n=52 diff 0.03 [-0.06, 0.15]
+
+== check on 100 against 10,000 near-surface samples (pooled Spearman with the Chamfer ratio; 312 of 312 rows matched) ==
+  4 per_channel n=52 rho 100 = 0.891, 10,000 = 0.901, rho(100, 10,000) = 0.996
+  4 per_tensor  n=52 rho 100 = 0.747, 10,000 = 0.741, rho(100, 10,000) = 0.995
+  6 per_channel n=52 rho 100 = 0.826, 10,000 = 0.834, rho(100, 10,000) = 0.995
+  6 per_tensor  n=52 rho 100 = 0.929, 10,000 = 0.917, rho(100, 10,000) = 0.988
+  8 per_channel n=52 rho 100 = 0.551, 10,000 = 0.570, rho(100, 10,000) = 0.984
+  8 per_tensor  n=52 rho 100 = 0.882, 10,000 = 0.911, rho(100, 10,000) = 0.987
+  largest change of the correlation: 0.029
+
+== surface against field, 312 PTQ configurations ==
+  pooled over all settings (inflated by bit width): Spearman Chamfer ratio vs distance-error ratio 0.92, vs Eikonal ratio 0.82, models 52
+  dist_over_cd: median 1.02, 5th pct 0.30, 95th pct 2.06, share < 1: 43%
+  eik_over_cd: median 0.70, 5th pct 0.07, 95th pct 1.04, share < 1: 89%
+  where Chamfer ratio <= 1.5 (n=137): distance ratio median 1.11, 95th pct 2.03, max 5.17; Eikonal ratio median 1.01, 95th pct 1.16, max 2.09
+
+== own-surface tunnelling rise against the Chamfer ratio (Spearman within each setting) ==
+  8 per_tensor  rho 0.37 (wrong pixels vs Chamfer 0.87)
+  8 per_channel rho -0.17 (wrong pixels vs Chamfer 0.78)
+  6 per_tensor  rho 0.79 (wrong pixels vs Chamfer 0.79)
+  6 per_channel rho 0.12 (wrong pixels vs Chamfer 0.78)
+  4 per_tensor  rho 0.35 (wrong pixels vs Chamfer 0.74)
+  4 per_channel rho 0.66 (wrong pixels vs Chamfer 0.73)
+
+== worst case over the 50k-point models at 8 bits (rises in percentage points) ==
+  8 per_channel: n=52 Chamfer ratio max 4.37 (HotSpot), wrong pixels max +22.3, tunnelling max +1.5
+  8 per_channel_lastfp32: n=52 Chamfer ratio max 1.32 (IGR w/o normals), wrong pixels max +0.6, tunnelling max +1.2

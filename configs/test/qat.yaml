@@ -1,0 +1,10 @@
+# Tiny local rehearsal of configs/qat.yaml, for every method. Needs configs/test/main.yaml first.
+methods: [hotspot, steik, nsh, neatsdf, heatsdf, igr]
+grids:
+  - {shapes: [bunny], densities: [10000]}
+smoke: true
+runs: runs_test
+variants:
+  - tag: qat4pc
+    qat: {bits: 4, scheme: per_channel, steps_frac: 0.1, lr_factor: 0.1}
+eval: {mc_res: 64, n_recon: 50000}

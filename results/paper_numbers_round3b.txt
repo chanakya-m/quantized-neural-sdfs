@@ -1,0 +1,44 @@
+Own-surface band B_0.01 around the model's own zero level set (own) against the band around the true surface (true)
+  per setting: n, median Eikonal true / own, Spearman(true, own) across models, median own/true ratio; FP32 row first
+  FP32: n=52 true=0.092 own=0.092 rho=0.99 own/true=0.98
+  8 per_tensor: n=52 true=0.101 own=0.097 rho=0.99 own/true=0.98
+  8 per_channel: n=52 true=0.095 own=0.095 rho=0.99 own/true=0.98
+  6 per_tensor: n=52 true=0.214 own=0.184 rho=0.90 own/true=0.94
+  6 per_channel: n=52 true=0.103 own=0.112 rho=0.97 own/true=0.98
+  4 per_tensor: n=52 true=0.376 own=0.398 rho=0.95 own/true=0.98
+  4 per_channel: n=52 true=0.234 own=0.235 rho=0.88 own/true=1.01
+  per method at 4 per channel, median Eikonal true / own: igr=0.226/0.244  steik=0.225/0.264  nsh=0.425/0.435  hotspot=0.276/0.322  neatsdf=0.096/0.094  heatsdf=0.233/0.217
+
+Gaussian noise with the per-channel rounding variance against rounding, per-channel. Degradation = value / own FP32;
+  reported: median degradation under noise, under rounding, and the median ratio noise/rounding (n models)
+  8 bits cd_l1: noise=1.02 rounding=1.03 noise/rounding=0.99 (n=156)
+  8 bits eik_band0.01_mean: noise=1.00 rounding=1.00 noise/rounding=1.00 (n=156)
+  8 bits dist_band0.01_mean: noise=1.04 rounding=1.04 noise/rounding=0.99 (n=156)
+  8 bits eik_volume_mean: noise=1.01 rounding=1.01 noise/rounding=1.00 (n=156)
+    per method cd_l1 noise/rounding: igr=0.87  steik=0.94  nsh=1.00  hotspot=1.01  neatsdf=0.99  heatsdf=1.05
+  4 bits cd_l1: noise=4.98 rounding=6.07 noise/rounding=0.91 (n=156)
+  4 bits eik_band0.01_mean: noise=2.02 rounding=1.92 noise/rounding=1.01 (n=156)
+  4 bits dist_band0.01_mean: noise=5.06 rounding=6.05 noise/rounding=0.92 (n=156)
+  4 bits eik_volume_mean: noise=2.18 rounding=2.01 noise/rounding=1.01 (n=156)
+    per method cd_l1 noise/rounding: igr=0.25  steik=0.73  nsh=1.08  hotspot=1.15  neatsdf=0.92  heatsdf=0.96
+
+Marching cubes 512^3 against 256^3: Chamfer over the sampling floor (xfl) and degradation factor rel_cd_l1
+  FP32: n=18 xfl 256=1.48 512=1.48 median 512/256 Chamfer=0.99
+  8 per channel: n=18 degradation median 256=1.02 512=1.03 rho=0.98
+  4 per channel: n=18 degradation median 256=7.07 512=7.24 rho=0.99
+
+PyTorch int8 engine, every layer on the integer path, against 8-bit per-channel fake quantization
+  cd_l1: engine=3.21 fake=1.03 engine/fake=2.49 (n=52)
+  dist_band0.01_mean: engine=4.12 fake=1.04 engine/fake=3.34 (n=52)
+  dist_volume_mean: engine=1.01 fake=1.00 engine/fake=1.01 (n=52)
+  Chamfer over the floor per method (median): igr=8.79  steik=13.01  nsh=2.89  hotspot=11.79  neatsdf=2.08  heatsdf=4.33
+  models above 5.0x the floor: 28 of 52
+    per method cd_l1 degradation (engine / fake): igr=5.61/1.48  steik=8.02/1.07  nsh=1.78/1.00  hotspot=8.07/1.11  neatsdf=1.56/1.02  heatsdf=1.98/1.02
+
+PyTorch int8 engine, input and output layers in FP32, against 8-bit per-channel fake quantization
+  cd_l1: engine=1.05 fake=1.03 engine/fake=1.01 (n=52)
+  dist_band0.01_mean: engine=1.14 fake=1.04 engine/fake=1.08 (n=52)
+  dist_volume_mean: engine=1.00 fake=1.00 engine/fake=1.00 (n=52)
+  Chamfer over the floor per method (median): igr=8.69  steik=1.62  nsh=1.37  hotspot=1.94  neatsdf=1.28  heatsdf=2.41
+  models above 5.0x the floor: 6 of 52
+    per method cd_l1 degradation (engine / fake): igr=5.52/1.48  steik=1.04/1.07  nsh=1.01/1.00  hotspot=1.23/1.11  neatsdf=1.01/1.02  heatsdf=1.06/1.02

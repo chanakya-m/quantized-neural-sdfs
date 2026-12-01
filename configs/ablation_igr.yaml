@@ -1,0 +1,17 @@
+# Eikonal-weight ablation with IGR, whose only regularizer is the Eikonal term (default 0.1 = the untagged
+# main-benchmark run). Same network, sampling, data, seed and schedule. Five standard shapes at 50k points.
+methods: [igr]
+grids:
+  - {shapes: [armadillo, bunny, cow, dragon, teapot], densities: [50000]}
+runs: runs
+variants:
+  - tag: eik0.03
+    overrides: {igr: {eikonal_lambda: 0.03}}
+  - tag: eik0.3
+    overrides: {igr: {eikonal_lambda: 0.3}}
+  - tag: eik1
+    overrides: {igr: {eikonal_lambda: 1.0}}
+eval:
+  bits: [32, 8, 6, 4]
+  schemes: [per_tensor, per_channel]
+  mc_res: 256

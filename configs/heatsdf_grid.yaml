@@ -1,0 +1,15 @@
+# Control for HeatSDF's inside/outside grid size. Thin shapes (sn_phone, sn_lamp, sn_table) need a
+# 128^3 grid (64^3 finds no interior cells). This reruns the bunny, which works at 64^3, with 128^3:
+# compare with runs/heatsdf/bunny_50000. The heat stage does not use the grid, so only the SDF stage
+# differs. If FP32 and quantized results barely move, 128^3 on the thin shapes is not a confound.
+methods: [heatsdf]
+grids:
+  - {shapes: [bunny], densities: [50000]}
+tag: box128
+overrides:
+  heatsdf: {box_count: 128}
+runs: runs
+eval:
+  bits: [32, 8, 6, 4]
+  schemes: [per_tensor, per_channel]
+  mc_res: 256

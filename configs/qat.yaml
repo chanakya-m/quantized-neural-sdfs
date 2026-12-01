@@ -1,0 +1,14 @@
+# QAT: fine-tune trained runs from configs/main.yaml with fake-quantized weights
+# (protocol in nsdfq/qat.py: 10% more steps of the method's final stage, constant lr = 0.1 x initial).
+# Run after configs/main.yaml has finished. Which methods and bit widths is not decided yet;
+# this default is HotSpot and IGR at 4-bit per-channel.
+methods: [hotspot, igr]
+grids:
+  - {shapes: [armadillo, bunny, cow, dragon, teapot], densities: [50000]}
+runs: runs
+variants:
+  - tag: qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+eval:
+  mc_res: 256
+  extra: true   # field checks right after training (scripts/sweep.py)

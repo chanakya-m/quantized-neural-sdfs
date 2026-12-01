@@ -1,0 +1,128 @@
+Part 1: share of the volume set (uniform [-1,1]^3, 100k seeded points) outside each run's uniform training box, canonical frame
+  armadillo  igr             box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/armadillo_50000]
+  armadillo  igr_qat4pc      box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/armadillo_50000_qat4pc]
+  armadillo  steik           box lo=[-1.154 -1.001 -1.1  ] hi=[1.101 1.254 1.155]  outside=0.00%  [runs_1111b/runs/steik/armadillo_50000]
+  armadillo  steik_qat4pc    box lo=[-1.154 -1.001 -1.1  ] hi=[1.101 1.254 1.155]  outside=0.00%  [runs_1111b/runs/steik/armadillo_50000_qat4pc]
+  armadillo  nsh             box lo=[-1.154 -1.001 -1.1  ] hi=[1.101 1.254 1.155]  outside=0.00%  [runs_1111b/runs/nsh/armadillo_50000]
+  armadillo  nsh_qat4pc      box lo=[-1.154 -1.001 -1.1  ] hi=[1.101 1.254 1.155]  outside=0.00%  [runs_1111b/runs/nsh/armadillo_50000_qat4pc]
+  armadillo  hotspot         box lo=[-1.823 -1.671 -1.77 ] hi=[1.771 1.923 1.824]  outside=0.00%  [runs_1111b/runs/hotspot/armadillo_50000]
+  armadillo  hotspot_qat4pc  box lo=[-1.823 -1.671 -1.77 ] hi=[1.771 1.923 1.824]  outside=0.00%  [runs_1111b/runs/hotspot/armadillo_50000_qat4pc]
+  armadillo  neatsdf         box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/armadillo_50000]
+  armadillo  neatsdf_qat4pc  box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/armadillo_50000_qat4pc]
+  armadillo  heatsdf         box lo=[-1.232 -1.079 -1.178] hi=[0.935 1.088 0.989]  outside=3.73%  [runs_1111b/runs/heatsdf/armadillo_50000]
+  armadillo  heatsdf_qat4pc  box lo=[-1.232 -1.079 -1.178] hi=[0.935 1.088 0.989]  outside=3.73%  [runs_1111b/runs/heatsdf/armadillo_50000_qat4pc]
+  bunny      igr             box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/bunny_50000]
+  bunny      igr_qat4pc      box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/bunny_50000_qat4pc]
+  bunny      steik           box lo=[-1.305 -1.394 -1.08 ] hi=[1.084 0.995 1.309]  outside=0.24%  [runs_1111b/runs/steik/bunny_50000]
+  bunny      steik_qat4pc    box lo=[-1.305 -1.394 -1.08 ] hi=[1.084 0.995 1.309]  outside=0.24%  [runs_1111b/runs/steik/bunny_50000_qat4pc]
+  bunny      nsh             box lo=[-1.305 -1.394 -1.08 ] hi=[1.084 0.995 1.309]  outside=0.24%  [runs_1111b/runs/nsh/bunny_50000]
+  bunny      nsh_qat4pc      box lo=[-1.305 -1.394 -1.08 ] hi=[1.084 0.995 1.309]  outside=0.24%  [runs_1111b/runs/nsh/bunny_50000_qat4pc]
+  bunny      hotspot         box lo=[-2.11  -2.199 -1.885] hi=[1.889 1.8   2.114]  outside=0.00%  [runs_1111b/runs/hotspot/bunny_50000]
+  bunny      hotspot_qat4pc  box lo=[-2.11  -2.199 -1.885] hi=[1.889 1.8   2.114]  outside=0.00%  [runs_1111b/runs/hotspot/bunny_50000_qat4pc]
+  bunny      neatsdf         box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/bunny_50000]
+  bunny      neatsdf_qat4pc  box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/bunny_50000_qat4pc]
+  bunny      heatsdf         box lo=[-1.11  -1.2   -0.886] hi=[1.165 1.076 1.39 ]  outside=5.78%  [runs_1111b/runs/heatsdf/bunny_50000]
+  bunny      heatsdf_qat4pc  box lo=[-1.11  -1.2   -0.886] hi=[1.165 1.076 1.39 ]  outside=5.78%  [runs_1111b/runs/heatsdf/bunny_50000_qat4pc]
+  cow        igr             box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/cow_50000]
+  cow        igr_qat4pc      box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/cow_50000_qat4pc]
+  cow        steik           box lo=[-1.229 -1.056 -1.116] hi=[1.001 1.174 1.115]  outside=0.00%  [runs_1111b/runs/steik/cow_50000]
+  cow        steik_qat4pc    box lo=[-1.229 -1.056 -1.116] hi=[1.001 1.174 1.115]  outside=0.00%  [runs_1111b/runs/steik/cow_50000_qat4pc]
+  cow        nsh             box lo=[-1.229 -1.056 -1.116] hi=[1.001 1.174 1.115]  outside=0.00%  [runs_1111b/runs/nsh/cow_50000]
+  cow        nsh_qat4pc      box lo=[-1.229 -1.056 -1.116] hi=[1.001 1.174 1.115]  outside=0.00%  [runs_1111b/runs/nsh/cow_50000_qat4pc]
+  cow        hotspot         box lo=[-1.672 -1.499 -1.559] hi=[1.444 1.618 1.558]  outside=0.00%  [runs_1111b/runs/hotspot/cow_50000]
+  cow        hotspot_qat4pc  box lo=[-1.672 -1.499 -1.559] hi=[1.444 1.618 1.558]  outside=0.00%  [runs_1111b/runs/hotspot/cow_50000_qat4pc]
+  cow        neatsdf         box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/cow_50000]
+  cow        neatsdf_qat4pc  box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/cow_50000_qat4pc]
+  cow        heatsdf         box lo=[-1.079 -0.906 -0.965] hi=[1.08  1.253 1.193]  outside=6.43%  [runs_1111b/runs/heatsdf/cow_50000]
+  cow        heatsdf_qat4pc  box lo=[-1.079 -0.906 -0.965] hi=[1.08  1.253 1.193]  outside=6.43%  [runs_1111b/runs/heatsdf/cow_50000_qat4pc]
+  dragon     igr             box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/dragon_50000]
+  dragon     igr_qat4pc      box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/dragon_50000_qat4pc]
+  dragon     steik           box lo=[-0.999 -1.182 -1.114] hi=[1.194 1.012 1.079]  outside=0.03%  [runs_1111b/runs/steik/dragon_50000]
+  dragon     steik_qat4pc    box lo=[-0.999 -1.182 -1.114] hi=[1.194 1.012 1.079]  outside=0.03%  [runs_1111b/runs/steik/dragon_50000_qat4pc]
+  dragon     nsh             box lo=[-0.999 -1.182 -1.114] hi=[1.194 1.012 1.079]  outside=0.03%  [runs_1111b/runs/nsh/dragon_50000]
+  dragon     nsh_qat4pc      box lo=[-0.999 -1.182 -1.114] hi=[1.194 1.012 1.079]  outside=0.03%  [runs_1111b/runs/nsh/dragon_50000_qat4pc]
+  dragon     hotspot         box lo=[-1.4   -1.582 -1.514] hi=[1.594 1.412 1.479]  outside=0.00%  [runs_1111b/runs/hotspot/dragon_50000]
+  dragon     hotspot_qat4pc  box lo=[-1.4   -1.582 -1.514] hi=[1.594 1.412 1.479]  outside=0.00%  [runs_1111b/runs/hotspot/dragon_50000_qat4pc]
+  dragon     neatsdf         box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/dragon_50000]
+  dragon     neatsdf_qat4pc  box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/dragon_50000_qat4pc]
+  dragon     heatsdf         box lo=[-1.08  -1.262 -1.194] hi=[1.079 0.897 0.964]  outside=6.83%  [runs_1111b/runs/heatsdf/dragon_50000]
+  dragon     heatsdf_qat4pc  box lo=[-1.08  -1.262 -1.194] hi=[1.079 0.897 0.964]  outside=6.83%  [runs_1111b/runs/heatsdf/dragon_50000_qat4pc]
+  sn_display igr             box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/sn_display_50000]
+  sn_display steik           box lo=[-0.972 -1.03  -0.995] hi=[1.012 0.954 0.989]  outside=4.46%  [runs_1111b/runs/steik/sn_display_50000]
+  sn_display nsh             box lo=[-0.972 -1.03  -0.995] hi=[1.012 0.954 0.989]  outside=4.46%  [runs_1111b/runs/nsh/sn_display_50000]
+  sn_display hotspot         box lo=[-1.666 -1.724 -1.689] hi=[1.706 1.648 1.683]  outside=0.00%  [runs_1111b/runs/hotspot/sn_display_50000]
+  sn_display hotspot_qat4pc  box lo=[-1.666 -1.724 -1.689] hi=[1.706 1.648 1.683]  outside=0.00%  [runs_1111b/runs/hotspot/sn_display_50000_qat4pc]
+  sn_display neatsdf         box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/sn_display_50000]
+  sn_display heatsdf         box lo=[-1.057 -1.115 -1.08 ] hi=[1.102 1.043 1.079]  outside=0.00%  [runs_1111b/runs/heatsdf/sn_display_50000]
+  sn_display heatsdf_qat4pc  box lo=[-1.057 -1.115 -1.08 ] hi=[1.102 1.043 1.079]  outside=0.00%  [runs_1111b/runs/heatsdf/sn_display_50000_qat4pc]
+  sn_lamp    igr             box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/sn_lamp_50000]
+  sn_lamp    steik           box lo=[-1.202 -1.009 -1.202] hi=[1.202 1.394 1.202]  outside=0.00%  [runs_1111b/runs/steik/sn_lamp_50000]
+  sn_lamp    nsh             box lo=[-1.202 -1.009 -1.202] hi=[1.202 1.394 1.202]  outside=0.00%  [runs_1111b/runs/nsh/sn_lamp_50000]
+  sn_lamp    hotspot         box lo=[-1.407 -1.215 -1.407] hi=[1.407 1.6   1.407]  outside=0.00%  [runs_1111b/runs/hotspot/sn_lamp_50000]
+  sn_lamp    neatsdf         box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/sn_lamp_50000]
+  sn_lamp    heatsdf         box lo=[-1.272 -1.08  -1.272] hi=[0.887 1.08  0.887]  outside=10.91%  [runs_1111b/runs/heatsdf/sn_lamp_50000]
+  sn_phone   igr             box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/sn_phone_50000]
+  sn_phone   steik           box lo=[-0.992 -0.992 -0.991] hi=[0.99  0.99  0.991]  outside=2.63%  [runs_1111b/runs/steik/sn_phone_50000]
+  sn_phone   nsh             box lo=[-0.992 -0.992 -0.991] hi=[0.99  0.99  0.991]  outside=2.63%  [runs_1111b/runs/nsh/sn_phone_50000]
+  sn_phone   hotspot         box lo=[-1.731 -1.732 -1.73 ] hi=[1.73  1.73  1.731]  outside=0.00%  [runs_1111b/runs/hotspot/sn_phone_50000]
+  sn_phone   neatsdf         box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/sn_phone_50000]
+  sn_phone   heatsdf         box lo=[-1.079 -1.079 -1.078] hi=[1.08  1.08  1.081]  outside=0.00%  [runs_1111b/runs/heatsdf/sn_phone_50000]
+  sn_sofa    igr             box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/sn_sofa_50000]
+  sn_sofa    steik           box lo=[-1.02  -0.952 -0.99 ] hi=[0.968 1.036 0.997]  outside=4.58%  [runs_1111b/runs/steik/sn_sofa_50000]
+  sn_sofa    nsh             box lo=[-1.02  -0.952 -0.99 ] hi=[0.968 1.036 0.997]  outside=4.58%  [runs_1111b/runs/nsh/sn_sofa_50000]
+  sn_sofa    hotspot         box lo=[-1.839 -1.771 -1.809] hi=[1.787 1.855 1.817]  outside=0.00%  [runs_1111b/runs/hotspot/sn_sofa_50000]
+  sn_sofa    neatsdf         box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/sn_sofa_50000]
+  sn_sofa    heatsdf         box lo=[-1.109 -1.041 -1.08 ] hi=[1.05  1.118 1.08 ]  outside=0.00%  [runs_1111b/runs/heatsdf/sn_sofa_50000]
+  sn_table   igr             box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/sn_table_50000]
+  sn_table   steik           box lo=[-0.989 -0.897 -0.99 ] hi=[0.99  1.083 0.99 ]  outside=7.04%  [runs_1111b/runs/steik/sn_table_50000]
+  sn_table   nsh             box lo=[-0.989 -0.897 -0.99 ] hi=[0.99  1.083 0.99 ]  outside=7.04%  [runs_1111b/runs/nsh/sn_table_50000]
+  sn_table   hotspot         box lo=[-1.913 -1.82  -1.913] hi=[1.913 2.006 1.913]  outside=0.00%  [runs_1111b/runs/hotspot/sn_table_50000]
+  sn_table   hotspot_qat4pc  box lo=[-1.913 -1.82  -1.913] hi=[1.913 2.006 1.913]  outside=0.00%  [runs_1111b/runs/hotspot/sn_table_50000_qat4pc]
+  sn_table   neatsdf         box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/sn_table_50000]
+  sn_table   heatsdf         box lo=[-1.079 -0.987 -1.08 ] hi=[1.08  1.173 1.08 ]  outside=0.69%  [runs_1111b/runs/heatsdf/sn_table_50000]
+  sn_table   heatsdf_qat4pc  box lo=[-1.079 -0.987 -1.08 ] hi=[1.08  1.173 1.08 ]  outside=0.69%  [runs_1111b/runs/heatsdf/sn_table_50000_qat4pc]
+  teapot     igr             box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/teapot_50000]
+  teapot     igr_qat4pc      box lo=[-1.8 -1.8 -1.8] hi=[1.8 1.8 1.8]  outside=0.00%  [runs_1111b/runs/igr/teapot_50000_qat4pc]
+  teapot     steik           box lo=[-1.078 -1.102 -1.033] hi=[0.989 0.965 1.034]  outside=2.28%  [runs_1111b/runs/steik/teapot_50000]
+  teapot     steik_qat4pc    box lo=[-1.078 -1.102 -1.033] hi=[0.989 0.965 1.034]  outside=2.28%  [runs_1111b/runs/steik/teapot_50000_qat4pc]
+  teapot     nsh             box lo=[-1.078 -1.102 -1.033] hi=[0.989 0.965 1.034]  outside=2.28%  [runs_1111b/runs/nsh/teapot_50000]
+  teapot     nsh_qat4pc      box lo=[-1.078 -1.102 -1.033] hi=[0.989 0.965 1.034]  outside=2.28%  [runs_1111b/runs/nsh/teapot_50000_qat4pc]
+  teapot     hotspot         box lo=[-1.409 -1.432 -1.364] hi=[1.319 1.295 1.364]  outside=0.00%  [runs_1111b/runs/hotspot/teapot_50000]
+  teapot     hotspot_qat4pc  box lo=[-1.409 -1.432 -1.364] hi=[1.319 1.295 1.364]  outside=0.00%  [runs_1111b/runs/hotspot/teapot_50000_qat4pc]
+  teapot     neatsdf         box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/teapot_50000]
+  teapot     neatsdf_qat4pc  box lo=[-1.08 -1.08 -1.08] hi=[1.08 1.08 1.08]  outside=0.00%  [runs_1111b/runs/neatsdf/teapot_50000_qat4pc]
+  teapot     heatsdf         box lo=[-1.079 -1.103 -1.034] hi=[1.074 1.05  1.119]  outside=0.00%  [runs_1111b/runs/heatsdf/teapot_50000]
+  teapot     heatsdf_qat4pc  box lo=[-1.079 -1.103 -1.034] hi=[1.074 1.05  1.119]  outside=0.00%  [runs_1111b/runs/heatsdf/teapot_50000_qat4pc]
+
+Part 2: volume metrics, all points vs inside the training box (50k points; shapes ['sn_display', 'sn_lamp', 'sn_phone', 'sn_sofa', 'sn_table'])
+  cols: eik_volume_mean | dist_volume_mean x1e3 | dist_volume_over_frac %   (all -> inside; outside-only in brackets)
+  sn_display steik    fp32    out=4.5%  eik 0.049->0.048 [0.073]  dist 21.8->21.9 [18.9]  over 55.1->55.5 [46.7]  (stored eik 0.049; 2s)
+  sn_display steik    ptq4pc  out=4.5%  eik 0.092->0.092 [0.093]  dist 24.5->24.7 [20.2]  over 27.7->28.1 [19.3]  (stored eik 0.092; 1s)
+  sn_display nsh      fp32    out=4.5%  eik 0.791->0.792 [0.761]  dist 352.1->340.4 [603.7]  over 8.1->8.5 [0.0]  (stored eik 0.791; 1s)
+  sn_display nsh      ptq4pc  out=4.5%  eik 0.778->0.779 [0.752]  dist 354.5->342.7 [606.7]  over 7.9->8.3 [0.1]  (stored eik 0.778; 2s)
+  sn_lamp    heatsdf  fp32    out=10.9%  eik 0.231->0.221 [0.318]  dist 322.9->287.7 [609.8]  over 8.2->9.2 [0.0]  (stored eik 0.231; 1s)
+  sn_lamp    heatsdf  ptq4pc  out=10.9%  eik 0.320->0.318 [0.341]  dist 324.7->290.4 [605.5]  over 12.1->13.5 [0.0]  (stored eik 0.32; 2s)
+  sn_phone   steik    fp32    out=2.6%  eik 0.051->0.051 [0.049]  dist 314.4->309.9 [480.9]  over 2.9->3.0 [0.0]  (stored eik 0.051; 2s)
+  sn_phone   steik    ptq4pc  out=2.6%  eik 0.103->0.103 [0.119]  dist 322.7->318.2 [490.7]  over 3.7->3.8 [0.2]  (stored eik 0.103; 2s)
+  sn_phone   nsh      fp32    out=2.6%  eik 0.876->0.876 [0.854]  dist 426.3->420.3 [647.2]  over 6.0->6.2 [0.0]  (stored eik 0.876; 1s)
+  sn_phone   nsh      ptq4pc  out=2.6%  eik 0.864->0.865 [0.844]  dist 429.1->423.1 [650.6]  over 5.7->5.9 [0.0]  (stored eik 0.864; 1s)
+  sn_sofa    steik    fp32    out=4.6%  eik 0.026->0.025 [0.049]  dist 28.2->27.2 [49.3]  over 67.2->66.2 [88.0]  (stored eik 0.026; 2s)
+  sn_sofa    steik    ptq4pc  out=4.6%  eik 0.080->0.080 [0.095]  dist 26.4->25.5 [43.6]  over 55.2->54.3 [73.8]  (stored eik 0.08; 2s)
+  sn_sofa    nsh      fp32    out=4.6%  eik 0.799->0.800 [0.789]  dist 405.5->391.5 [696.3]  over 4.5->4.7 [0.0]  (stored eik 0.799; 2s)
+  sn_sofa    nsh      ptq4pc  out=4.6%  eik 0.791->0.792 [0.778]  dist 408.6->394.6 [699.6]  over 4.1->4.3 [0.0]  (stored eik 0.791; 3s)
+  sn_table   steik    fp32    out=7.0%  eik 0.079->0.072 [0.179]  dist 30.5->28.0 [64.4]  over 62.4->61.6 [72.8]  (stored eik 0.079; 1s)
+  sn_table   steik    ptq4pc  out=7.0%  eik 0.116->0.110 [0.198]  dist 36.8->35.0 [60.0]  over 77.0->77.3 [72.3]  (stored eik 0.116; 1s)
+  sn_table   nsh      fp32    out=7.0%  eik 0.711->0.713 [0.685]  dist 351.1->328.9 [645.5]  over 7.0->7.6 [0.1]  (stored eik 0.711; 1s)
+  sn_table   nsh      ptq4pc  out=7.0%  eik 0.701->0.702 [0.690]  dist 355.3->333.0 [650.4]  over 6.3->6.8 [0.0]  (stored eik 0.701; 1s)
+  sn_table   heatsdf  fp32    out=0.7%  eik 0.212->0.212 [0.258]  dist 182.7->180.2 [551.6]  over 15.8->15.9 [0.0]  (stored eik 0.212; 1s)
+  sn_table   heatsdf  ptq4pc  out=0.7%  eik 0.320->0.319 [0.336]  dist 186.9->184.4 [551.3]  over 19.6->19.7 [0.0]  (stored eik 0.32; 1s)
+  sn_table   heatsdf  qat4pc  out=0.7%  eik 0.302->0.302 [0.362]  dist 225.7->223.0 [609.9]  over 3.0->3.1 [0.0]  (stored eik 0.302; 1s)
+
+Medians over 5 shapes (all -> inside):
+  heatsdf  fp32    eik 0.222->0.216  dist x1e3 252.8->233.9  over% 12.0->12.5
+  heatsdf  ptq4pc  eik 0.320->0.319  dist x1e3 255.8->237.4  over% 15.8->16.6
+  heatsdf  qat4pc  eik 0.302->0.302  dist x1e3 225.7->223.0  over% 3.0->3.1
+  nsh      fp32    eik 0.795->0.796  dist x1e3 378.8->365.9  over% 6.5->6.9
+  nsh      ptq4pc  eik 0.785->0.786  dist x1e3 382.0->368.7  over% 6.0->6.3
+  steik    fp32    eik 0.050->0.049  dist x1e3 29.4->27.6  over% 58.8->58.6
+  steik    ptq4pc  eik 0.098->0.097  dist x1e3 31.6->30.3  over% 41.5->41.2

@@ -1,0 +1,186 @@
+rows: 1152 (360 PTQ, 792 QAT); band points per model 20000 of the 100k B_0.01 points (seeded, the same for every model of a shape)
+check against results_extra diff_band0.01_mean (100k points): 354 rows, median relative difference 0.003, 95th percentile 0.013
+
+=== PTQ, 50k points: 360 models, 312 with a passing FP32 source ===
+offset share |mean d| / (|mean d| + mean|d - mean d|), median [IQR] over passing models; msq = mean(d)^2 / mean(d^2); n
+         method setting  n  share  q25  q75  msq  mean_abs  rho_cd_offset  rho_cd_rest  rho_eik_rest  rho_eik_offset
+IGR w/o normals      8c  6   0.64 0.50 0.73 0.58      0.00           0.71         0.77          0.09            0.09
+IGR w/o normals      6c  6   0.73 0.62 0.80 0.78      0.01           0.60        -0.09         -0.31           -0.49
+IGR w/o normals      4c  6   0.79 0.76 0.83 0.89      0.06           0.54         0.43          0.09           -0.14
+IGR w/o normals      8t  6   0.47 0.37 0.58 0.30      0.00           0.60         0.37         -0.77           -0.60
+IGR w/o normals      6t  6   0.48 0.38 0.58 0.35      0.02           0.77         0.54          0.03            0.14
+IGR w/o normals      4t  6   0.71 0.64 0.78 0.72      0.11          -0.14        -0.09          0.03           -0.37
+          StEik      8c  9   0.74 0.67 0.76 0.81      0.00           0.22        -0.22          0.17            0.78
+          StEik      6c  9   0.69 0.57 0.81 0.74      0.00           0.87         0.62          0.65            0.40
+          StEik      4c  9   0.60 0.54 0.75 0.53      0.01           0.85         0.05          0.83            0.30
+          StEik      8t  9   0.44 0.39 0.49 0.24      0.00           0.75         0.67          0.40            0.67
+          StEik      6t  9   0.40 0.32 0.41 0.11      0.01           0.47         0.40          0.80            0.67
+          StEik      4t  9   0.49 0.34 0.61 0.31      0.02           0.05        -0.45          0.07            0.02
+            NSH      8c  8   0.23 0.11 0.32 0.05      0.00          -0.38         0.14         -0.38           -0.67
+            NSH      6c  8   0.19 0.06 0.24 0.03      0.00           0.86         0.14         -0.74            0.57
+            NSH      4c  8   0.27 0.15 0.37 0.08      0.00           0.60         0.07         -0.88            0.55
+            NSH      8t  8   0.18 0.15 0.21 0.02      0.00           0.10        -0.02         -0.55           -0.38
+            NSH      6t  8   0.12 0.09 0.19 0.01      0.00          -0.24         0.21         -0.48            0.24
+            NSH      4t  8   0.27 0.20 0.36 0.07      0.01           0.02         0.19         -0.88           -0.17
+        HotSpot      8c 10   0.57 0.56 0.71 0.50      0.00           0.39         0.53          0.61            0.41
+        HotSpot      6c 10   0.27 0.13 0.53 0.08      0.00           0.52         0.12          0.27            0.47
+        HotSpot      4c 10   0.68 0.68 0.69 0.71      0.01           0.52         0.64          0.24            0.27
+        HotSpot      8t 10   0.27 0.19 0.32 0.05      0.00           0.66         0.27          0.07           -0.01
+        HotSpot      6t 10   0.47 0.41 0.47 0.21      0.02           0.81         0.65          0.28            0.22
+        HotSpot      4t 10   0.65 0.60 0.68 0.67      0.04           0.37        -0.05          0.36           -0.03
+        NeatSDF      8c  9   0.38 0.31 0.45 0.18      0.00           0.05        -0.10         -0.18            0.03
+        NeatSDF      6c  9   0.36 0.20 0.45 0.16      0.00           0.75        -0.08          0.33            0.15
+        NeatSDF      4c  9   0.41 0.19 0.53 0.22      0.00           0.60         0.20          0.40            0.13
+        NeatSDF      8t  9   0.39 0.34 0.45 0.15      0.00           0.02         0.33          0.17           -0.43
+        NeatSDF      6t  9   0.36 0.21 0.39 0.16      0.00           0.23         0.05          0.57           -0.02
+        NeatSDF      4t  9   0.34 0.30 0.43 0.12      0.00           0.08         0.82          0.60           -0.33
+        HeatSDF      8c 10   0.20 0.17 0.40 0.04      0.00           0.16        -0.13         -0.61            0.19
+        HeatSDF      6c 10   0.39 0.22 0.49 0.19      0.00           0.36        -0.04         -0.60            0.07
+        HeatSDF      4c 10   0.58 0.56 0.60 0.54      0.01           0.37         0.35         -0.77           -0.82
+        HeatSDF      8t 10   0.15 0.06 0.23 0.02      0.00           0.53        -0.04         -0.35           -0.03
+        HeatSDF      6t 10   0.41 0.16 0.49 0.22      0.00           0.71         0.38         -0.41           -0.38
+        HeatSDF      4t 10   0.62 0.61 0.67 0.61      0.04           0.54         0.28         -0.47           -0.66
+
+median offset share per method (all settings) and per setting (all methods):
+  IGR w/o normals 0.64  StEik 0.53  NSH 0.19  HotSpot 0.56  NeatSDF 0.37  HeatSDF 0.43
+  8c 0.49  6c 0.39  4c 0.57  8t 0.30  6t 0.39  4t 0.58
+  all: median share 0.43, msq share 0.23; share > 0.5 in 40% of models
+  msq share mean(d)^2/mean(d^2) per method: IGR w/o normals 0.602  StEik 0.385  NSH 0.026  HotSpot 0.480  NeatSDF 0.163  HeatSDF 0.247; all 0.231
+
+within-cell Spearman with the Chamfer ratio (36 cells with >= 6 models, 6..10 each): median over cells
+  offset part 0.52, remainder 0.20, mean|delta| 0.47, distance-error ratio 0.52, Eikonal ratio 0.07
+  offset > remainder in 27 of 36 cells
+  Eikonal ratio vs remainder 0.07, Eikonal ratio vs offset 0.05
+ method setting  n  offset  rest  total  dist   eik  eik_rest  eik_offset
+    igr      8c  6    0.71  0.77   0.83  0.60  0.37      0.09        0.09
+    igr      6c  6    0.60 -0.09   0.60  0.43 -0.14     -0.31       -0.49
+    igr      4c  6    0.54  0.43   0.54  0.94  0.31      0.09       -0.14
+    igr      8t  6    0.60  0.37   0.54  0.60  0.03     -0.77       -0.60
+    igr      6t  6    0.77  0.54   0.77  0.43  0.26      0.03        0.14
+    igr      4t  6   -0.14 -0.09  -0.14 -0.37  0.09      0.03       -0.37
+  steik      8c  9    0.22 -0.22   0.22  0.98  0.07      0.17        0.78
+  steik      6c  9    0.87  0.62   0.87  0.95  0.18      0.65        0.40
+  steik      4c  9    0.85  0.05   0.85  0.88 -0.02      0.83        0.30
+  steik      8t  9    0.75  0.67   0.65  0.97  0.45      0.40        0.67
+  steik      6t  9    0.47  0.40   0.33  0.50  0.02      0.80        0.67
+  steik      4t  9    0.05 -0.45  -0.28 -0.17 -0.18      0.07        0.02
+    nsh      8c  8   -0.38  0.14   0.07  0.67  0.07     -0.38       -0.67
+    nsh      6c  8    0.86  0.14   0.29  0.14  0.21     -0.74        0.57
+    nsh      4c  8    0.60  0.07   0.07  0.26  0.24     -0.88        0.55
+    nsh      8t  8    0.10 -0.02  -0.02  0.81  0.12     -0.55       -0.38
+    nsh      6t  8   -0.24  0.21   0.21  0.24  0.38     -0.48        0.24
+    nsh      4t  8    0.02  0.19   0.19  0.17  0.05     -0.88       -0.17
+hotspot      8c 10    0.39  0.53   0.36  0.95  0.77      0.61        0.41
+hotspot      6c 10    0.52  0.12   0.53  0.89  0.49      0.27        0.47
+hotspot      4c 10    0.52  0.64   0.58  0.21 -0.10      0.24        0.27
+hotspot      8t 10    0.66  0.27   0.66  0.60 -0.05      0.07       -0.01
+hotspot      6t 10    0.81  0.65   0.72  0.30 -0.26      0.28        0.22
+hotspot      4t 10    0.37 -0.05   0.08  0.01  0.08      0.36       -0.03
+neatsdf      8c  9    0.05 -0.10   0.10 -0.28  0.13     -0.18        0.03
+neatsdf      6c  9    0.75 -0.08   0.53 -0.03 -0.28      0.33        0.15
+neatsdf      4c  9    0.60  0.20   0.63  0.53  0.53      0.40        0.13
+neatsdf      8t  9    0.02  0.33   0.22  0.00 -0.28      0.17       -0.43
+neatsdf      6t  9    0.23  0.05   0.30 -0.13 -0.10      0.57       -0.02
+neatsdf      4t  9    0.08  0.82   0.67  0.87  0.58      0.60       -0.33
+heatsdf      8c 10    0.16 -0.13   0.52  0.76  0.53     -0.61        0.19
+heatsdf      6c 10    0.36 -0.04   0.43  0.77 -0.12     -0.60        0.07
+heatsdf      4c 10    0.37  0.35   0.39  0.62 -0.47     -0.77       -0.82
+heatsdf      8t 10    0.53 -0.04   0.36  0.26 -0.56     -0.35       -0.03
+heatsdf      6t 10    0.71  0.38   0.68  0.41 -0.16     -0.41       -0.38
+heatsdf      4t 10    0.54  0.28   0.50  0.96 -0.10     -0.47       -0.66
+  pooled over all PTQ models: rho(Chamfer, offset) 0.90, rho(Chamfer, remainder) 0.92, rho(Eikonal ratio, remainder) 0.79, rho(Eikonal ratio, offset) 0.78
+  median |mean delta| / Chamfer L1 of the quantized model: 0.34; remainder / Chamfer L1: 0.42
+
+=== QAT, against the source FP32 model: 792 models, 702 with a passing FP32 source ===
+offset share |mean d| / (|mean d| + mean|d - mean d|), median [IQR] over passing models; msq = mean(d)^2 / mean(d^2); n
+         method setting  n  share  q25  q75  msq  mean_abs  rho_cd_offset  rho_cd_rest  rho_eik_rest  rho_eik_offset
+IGR w/o normals      8c 15   0.44 0.25 0.56 0.26      0.00           0.35         0.41          0.25           -0.13
+IGR w/o normals      6c 15   0.48 0.39 0.68 0.32      0.00           0.62         0.39         -0.11           -0.21
+IGR w/o normals      4c 15   0.44 0.19 0.64 0.24      0.00           0.84         0.66         -0.46           -0.11
+IGR w/o normals      8t 15   0.36 0.22 0.49 0.16      0.00           0.69         0.48         -0.02            0.40
+IGR w/o normals      6t 15   0.38 0.25 0.48 0.17      0.00           0.00         0.45          0.02            0.07
+IGR w/o normals      4t 15   0.29 0.26 0.40 0.08      0.01           0.11         0.45          0.21           -0.03
+          StEik      8c 21   0.51 0.42 0.58 0.38      0.00           0.09        -0.43         -0.31            0.30
+          StEik      6c 21   0.37 0.24 0.44 0.17      0.00          -0.16         0.22         -0.33           -0.34
+          StEik      4c 21   0.25 0.12 0.41 0.06      0.00           0.17         0.05          0.34           -0.26
+          StEik      8t 21   0.35 0.24 0.46 0.13      0.00          -0.42         0.04         -0.17           -0.20
+          StEik      6t 21   0.30 0.24 0.41 0.08      0.00          -0.21         0.49          0.23            0.31
+          StEik      4t 21   0.20 0.13 0.29 0.03      0.00           0.25         0.86          0.67            0.26
+            NSH      8c 19   0.33 0.22 0.49 0.09      0.00           0.50         0.26          0.86           -0.07
+            NSH      6c 19   0.33 0.27 0.42 0.09      0.00           0.19         0.02          0.87            0.01
+            NSH      4c 19   0.40 0.28 0.47 0.17      0.00           0.45        -0.01         -0.28           -0.11
+            NSH      8t 19   0.32 0.22 0.42 0.08      0.00           0.33         0.32          0.87            0.22
+            NSH      6t 19   0.33 0.23 0.47 0.10      0.00          -0.33        -0.35          0.80            0.39
+            NSH      4t 19   0.33 0.26 0.46 0.09      0.00           0.26        -0.03         -0.69           -0.20
+        HotSpot      8c 22   0.50 0.37 0.56 0.35      0.00          -0.31         0.05          0.16            0.12
+        HotSpot      6c 22   0.37 0.20 0.43 0.17      0.00          -0.09         0.59          0.31            0.26
+        HotSpot      4c 22   0.21 0.10 0.29 0.04      0.00           0.04         0.74          0.42            0.45
+        HotSpot      8t 22   0.39 0.27 0.48 0.19      0.00          -0.40         0.04          0.14            0.25
+        HotSpot      6t 22   0.21 0.14 0.38 0.04      0.00          -0.15         0.64          0.44            0.42
+        HotSpot      4t 22   0.15 0.11 0.25 0.02      0.00           0.42         0.57          0.74            0.50
+        NeatSDF      8c 18   0.34 0.30 0.41 0.10      0.00           0.43         0.33         -0.49           -0.39
+        NeatSDF      6c 18   0.43 0.25 0.52 0.22      0.00          -0.01         0.36          0.57            0.23
+        NeatSDF      4c 18   0.23 0.18 0.28 0.05      0.00           0.66         0.36          0.66            0.26
+        NeatSDF      8t 18   0.26 0.10 0.35 0.06      0.00           0.05         0.61         -0.16           -0.32
+        NeatSDF      6t 18   0.25 0.18 0.41 0.05      0.00           0.18         0.08          0.62           -0.31
+        NeatSDF      4t 18   0.17 0.04 0.29 0.02      0.00           0.45         0.33          0.56           -0.21
+        HeatSDF      8c 22   0.33 0.19 0.40 0.12      0.00           0.56        -0.27         -0.28           -0.13
+        HeatSDF      6c 22   0.30 0.23 0.40 0.10      0.00           0.66         0.24         -0.00           -0.02
+        HeatSDF      4c 22   0.41 0.25 0.53 0.23      0.01           0.88         0.03          0.06            0.17
+        HeatSDF      8t 22   0.24 0.14 0.35 0.06      0.00           0.41        -0.04         -0.22           -0.24
+        HeatSDF      6t 22   0.32 0.19 0.40 0.12      0.00           0.51        -0.05          0.15            0.07
+        HeatSDF      4t 22   0.35 0.23 0.48 0.15      0.01           0.36         0.33          0.08            0.07
+
+median offset share per method (all settings) and per setting (all methods):
+  IGR w/o normals 0.39  StEik 0.31  NSH 0.33  HotSpot 0.28  NeatSDF 0.27  HeatSDF 0.32
+  8c 0.40  6c 0.37  4c 0.29  8t 0.32  6t 0.28  4t 0.26
+  all: median share 0.31, msq share 0.10; share > 0.5 in 15% of models
+  msq share mean(d)^2/mean(d^2) per method: IGR w/o normals 0.174  StEik 0.101  NSH 0.100  HotSpot 0.082  NeatSDF 0.057  HeatSDF 0.123; all 0.096
+  per shape (median over passing seeds): median msq share 0.097 over 330 units
+  per shape (median over passing seeds): median share 0.304 over 330 shape and setting combinations
+
+within-cell Spearman with the Chamfer ratio (36 cells with >= 5 models, 15..22 each): median over cells
+  offset part 0.25, remainder 0.32, mean|delta| 0.38, distance-error ratio 0.59, Eikonal ratio 0.15
+  offset > remainder in 21 of 36 cells
+  Eikonal ratio vs remainder 0.15, Eikonal ratio vs offset 0.04
+ method setting  n  offset  rest  total  dist   eik  eik_rest  eik_offset
+    igr      8c 15    0.35  0.41   0.56  0.62  0.40      0.25       -0.13
+    igr      6c 15    0.62  0.39   0.60  0.42 -0.21     -0.11       -0.21
+    igr      4c 15    0.84  0.66   0.85  0.77 -0.02     -0.46       -0.11
+    igr      8t 15    0.69  0.48   0.79  0.62  0.40     -0.02        0.40
+    igr      6t 15    0.00  0.45   0.49  0.59  0.32      0.02        0.07
+    igr      4t 15    0.11  0.45   0.53  0.46  0.28      0.21       -0.03
+  steik      8c 21    0.09 -0.43  -0.34  0.85  0.72     -0.31        0.30
+  steik      6c 21   -0.16  0.22   0.08  0.62  0.38     -0.33       -0.34
+  steik      4c 21    0.17  0.05   0.03  0.80  0.27      0.34       -0.26
+  steik      8t 21   -0.42  0.04  -0.20  0.95  0.30     -0.17       -0.20
+  steik      6t 21   -0.21  0.49   0.45  0.85  0.29      0.23        0.31
+  steik      4t 21    0.25  0.86   0.82  0.53  0.67      0.67        0.26
+    nsh      8c 19    0.50  0.26   0.31  0.07 -0.11      0.86       -0.07
+    nsh      6c 19    0.19  0.02  -0.09 -0.05 -0.35      0.87        0.01
+    nsh      4c 19    0.45 -0.01   0.30  0.60  0.15     -0.28       -0.11
+    nsh      8t 19    0.33  0.32   0.37  0.09 -0.01      0.87        0.22
+    nsh      6t 19   -0.33 -0.35  -0.41 -0.04 -0.40      0.80        0.39
+    nsh      4t 19    0.26 -0.03   0.08  0.24 -0.23     -0.69       -0.20
+hotspot      8c 22   -0.31  0.05  -0.13  0.66  0.02      0.16        0.12
+hotspot      6c 22   -0.09  0.59   0.40  0.87  0.44      0.31        0.26
+hotspot      4c 22    0.04  0.74   0.60  0.56  0.18      0.42        0.45
+hotspot      8t 22   -0.40  0.04  -0.13  0.81  0.27      0.14        0.25
+hotspot      6t 22   -0.15  0.64   0.51  0.64  0.24      0.44        0.42
+hotspot      4t 22    0.42  0.57   0.60  0.39  0.70      0.74        0.50
+neatsdf      8c 18    0.43  0.33   0.40 -0.40 -0.54     -0.49       -0.39
+neatsdf      6c 18   -0.01  0.36   0.32 -0.25  0.03      0.57        0.23
+neatsdf      4c 18    0.66  0.36   0.36 -0.38 -0.14      0.66        0.26
+neatsdf      8t 18    0.05  0.61   0.70 -0.39 -0.30     -0.16       -0.32
+neatsdf      6t 18    0.18  0.08   0.25 -0.60 -0.33      0.62       -0.31
+neatsdf      4t 18    0.45  0.33   0.36 -0.48 -0.34      0.56       -0.21
+heatsdf      8c 22    0.56 -0.27   0.08  0.81  0.17     -0.28       -0.13
+heatsdf      6c 22    0.66  0.24   0.75  0.72 -0.05     -0.00       -0.02
+heatsdf      4c 22    0.88  0.03   0.87  0.76  0.19      0.06        0.17
+heatsdf      8t 22    0.41 -0.04   0.19  0.80  0.15     -0.22       -0.24
+heatsdf      6t 22    0.51 -0.05   0.39  0.60 -0.08      0.15        0.07
+heatsdf      4t 22    0.36  0.33   0.57  0.59  0.08      0.08        0.07
+  pooled over all QAT models: rho(Chamfer, offset) 0.42, rho(Chamfer, remainder) 0.75, rho(Eikonal ratio, remainder) 0.61, rho(Eikonal ratio, offset) 0.28
+  median |mean delta| / Chamfer L1 of the quantized model: 0.27; remainder / Chamfer L1: 0.58
+
+QAT against its own latent FP32 weights (rounding alone, without the fine-tuning drift): median offset share 0.37, median mean|delta| 0.0027 vs 0.0017 against the source, over 702 models

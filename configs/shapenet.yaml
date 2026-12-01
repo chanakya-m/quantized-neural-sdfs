@@ -1,0 +1,16 @@
+# ShapeNet shapes (5 from the Neural Splines subset, chosen across a detail score; see
+# data/raw/shapenet/SOURCES.md). Same protocol as the main benchmark, 50k points only.
+# HeatSDF uses a 128^3 inside/outside grid on the three thin shapes: at its default 64^3 the grid finds
+# no interior cells there and the method cannot run. On the bunny (configs/heatsdf_grid.yaml) 64^3 and
+# 128^3 give the same results at FP32, 8 and 6 bits.
+methods: [hotspot, steik, nsh, neatsdf, heatsdf, igr]
+grids:
+  - {shapes: [sn_sofa, sn_display], densities: [50000]}
+  - shapes: [sn_phone, sn_table, sn_lamp]
+    densities: [50000]
+    overrides: {heatsdf: {box_count: 128}}
+runs: runs
+eval:
+  bits: [32, 8, 6, 4]
+  schemes: [per_tensor, per_channel]
+  mc_res: 256

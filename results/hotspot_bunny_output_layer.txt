@@ -1,0 +1,16 @@
+run runs_1123/runs/hotspot/bunny_50000  output layer (quadratic neuron) weights ['net.qua5.lin1.weight', 'net.qua5.lin2.weight', 'net.qua5.lin3.weight']
+  net.qua5.lin1.weight: n 128 min -1.0082 max -0.9987 mean -0.9989 std 0.00083  bias 128.0013
+  net.qua5.lin2.weight: n 128 min -0.0030 max 0.0008 mean -0.0024 std 0.00045  bias 0.9975
+  net.qua5.lin3.weight: n 128 min -0.0118 max 0.0017 mean 0.0014 std 0.00118  bias 0.0014
+  8 per_tensor  lin1 step 0.00395; lin1 weights rounded up 0, down 127, sum of lin1 weight errors -0.1841
+      f_q-f on surface samples: all layers mean -0.00726 std 0.00124 offset share 0.97;  output only mean -0.00723 std 0.00003 offset share 1.00;  lin1 only mean -0.00722 std 0.00003 offset share 1.00
+  8 per_channel lin1 step 0.00395; lin1 weights rounded up 0, down 127, sum of lin1 weight errors -0.1841
+      f_q-f on surface samples: all layers mean -0.00723 std 0.00042 offset share 1.00;  output only mean -0.00723 std 0.00003 offset share 1.00;  lin1 only mean -0.00722 std 0.00003 offset share 1.00
+  6 per_tensor  lin1 step 0.01600; lin1 weights rounded up 127, down 0, sum of lin1 weight errors +0.8440
+      f_q-f on surface samples: all layers mean +0.06039 std 0.04539 offset share 0.64;  output only mean +0.03107 std 0.00011 offset share 1.00;  lin1 only mean +0.03100 std 0.00012 offset share 1.00
+  6 per_channel lin1 step 0.01600; lin1 weights rounded up 127, down 0, sum of lin1 weight errors +0.8440
+      f_q-f on surface samples: all layers mean +0.03136 std 0.00146 offset share 1.00;  output only mean +0.03107 std 0.00011 offset share 1.00;  lin1 only mean +0.03100 std 0.00012 offset share 1.00
+  4 per_tensor  lin1 step 0.06721; lin1 weights rounded up 0, down 127, sum of lin1 weight errors -1.1883
+      f_q-f on surface samples: all layers mean +0.00354 std 0.05696 offset share 0.00;  output only mean -0.04785 std 0.00023 offset share 1.00;  lin1 only mean -0.05035 std 0.00024 offset share 1.00
+  4 per_channel lin1 step 0.06721; lin1 weights rounded up 0, down 127, sum of lin1 weight errors -1.1883
+      f_q-f on surface samples: all layers mean -0.03807 std 0.00955 offset share 0.94;  output only mean -0.04785 std 0.00023 offset share 1.00;  lin1 only mean -0.05035 std 0.00024 offset share 1.00

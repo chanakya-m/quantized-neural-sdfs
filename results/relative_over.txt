@@ -1,0 +1,64 @@
+Relative overestimation. Points with d <= 0.01 are left out of rel_over and ratio quantiles.
+abs_over = share with |f| - d > 0.005 (all points). Medians over passing models (FP32 Chamfer <= 5.0x floor), 50k points, standard + ShapeNet shapes.
+Reproduction check vs stored metrics: max |abs_over diff| 2.00e-05, max |dist_mean diff| 6.48e-08
+
+== 32 none | volume ==
+         abs_over  rel_over_0.02  rel_over_0.05  rel_over_0.1  ratio_q10  ratio_q50  ratio_q90   n
+method                                                                                            
+igr         0.264          0.198          0.035         0.004      0.958      1.001      1.032   6
+steik       0.567          0.541          0.357         0.198      0.907      1.027      1.161   9
+nsh         0.056          0.062          0.058         0.052      0.141      0.242      0.824   8
+hotspot     0.649          0.605          0.455         0.287      0.959      1.040      1.243  10
+neatsdf     0.905          0.943          0.655         0.314      1.026      1.067      1.163   9
+heatsdf     0.136          0.156          0.122         0.082      0.414      0.703      1.074  10
+
+== 32 none | band0.01 ==
+         abs_over  rel_over_0.02  rel_over_0.05  rel_over_0.1  ratio_q10  ratio_q50  ratio_q90   n
+method                                                                                            
+igr         0.003          0.318          0.157         0.051      0.936      0.998      1.069   6
+steik       0.020          0.605          0.517         0.387      0.877      1.056      1.259   9
+nsh         0.134          0.835          0.794         0.719      0.971      1.307      1.928   8
+hotspot     0.008          0.373          0.258         0.133      0.866      0.992      1.125  10
+neatsdf     0.004          0.221          0.105         0.053      0.893      0.993      1.054   9
+heatsdf     0.029          0.328          0.252         0.173      0.678      0.956      1.176  10
+
+== 32 none | band0.05 ==
+         abs_over  rel_over_0.02  rel_over_0.05  rel_over_0.1  ratio_q10  ratio_q50  ratio_q90   n
+method                                                                                            
+igr         0.010          0.280          0.091         0.029      0.961      1.002      1.048   6
+steik       0.182          0.608          0.505         0.336      0.891      1.051      1.238   9
+nsh         0.553          0.842          0.811         0.755      0.955      1.302      1.865   8
+hotspot     0.111          0.379          0.278         0.175      0.819      0.992      1.180  10
+neatsdf     0.100          0.389          0.234         0.119      0.911      1.007      1.108   9
+heatsdf     0.128          0.374          0.292         0.196      0.801      0.978      1.178  10
+
+== 4 per_channel | volume ==
+         abs_over  rel_over_0.02  rel_over_0.05  rel_over_0.1  ratio_q10  ratio_q50  ratio_q90   n
+method                                                                                            
+igr         0.631          0.618          0.565         0.481      0.879      1.090      1.452   6
+steik       0.392          0.348          0.247         0.135      0.818      0.987      1.135   9
+nsh         0.053          0.057          0.054         0.048      0.136      0.233      0.792   8
+hotspot     0.778          0.733          0.556         0.436      0.971      1.069      1.393  10
+neatsdf     0.904          0.921          0.643         0.309      1.024      1.065      1.164   9
+heatsdf     0.172          0.177          0.152         0.118      0.404      0.685      1.137  10
+
+== 4 per_channel | band0.01 ==
+         abs_over  rel_over_0.02  rel_over_0.05  rel_over_0.1  ratio_q10  ratio_q50  ratio_q90   n
+method                                                                                            
+igr         0.964          0.938          0.935         0.931      1.382      3.622      6.329   6
+steik       0.449          0.522          0.516         0.506      0.274      1.130      1.931   9
+nsh         0.210          0.689          0.661         0.614      0.715      1.257      2.080   8
+hotspot     0.626          0.589          0.581         0.570      0.207      1.391      2.773  10
+neatsdf     0.059          0.424          0.369         0.296      0.602      0.979      1.270   9
+heatsdf     0.545          0.524          0.513         0.494      0.204      1.084      2.669  10
+
+== 4 per_channel | band0.05 ==
+         abs_over  rel_over_0.02  rel_over_0.05  rel_over_0.1  ratio_q10  ratio_q50  ratio_q90   n
+method                                                                                            
+igr         0.701          0.661          0.657         0.651      0.261      1.683      4.007   6
+steik       0.449          0.462          0.453         0.416      0.581      0.978      1.586   9
+nsh         0.491          0.720          0.685         0.626      0.828      1.220      1.874   8
+hotspot     0.590          0.623          0.612         0.579      0.362      1.269      2.095  10
+neatsdf     0.154          0.447          0.363         0.233      0.818      1.003      1.203   9
+heatsdf     0.446          0.500          0.478         0.439      0.374      1.021      1.881  10
+

@@ -1,0 +1,10 @@
+# Tiny local rehearsal of configs/qat_control.yaml. Needs configs/test/main.yaml first.
+methods: [hotspot, igr]
+grids:
+  - {shapes: [bunny], densities: [10000]}
+smoke: true
+runs: runs_test
+variants:
+  - tag: ft4pc
+    qat: {bits: 4, scheme: per_channel, steps_frac: 0.1, lr_factor: 0.1, control: true}
+eval: {mc_res: 64, n_recon: 50000}

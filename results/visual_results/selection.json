@@ -1,0 +1,15 @@
+{
+ "surface_shapes": [
+  "armadillo",
+  "cow",
+  "sn_sofa"
+ ],
+ "slice_models": {
+  "igr": "teapot",
+  "steik": "sn_table",
+  "nsh": "armadillo",
+  "hotspot": "sn_display",
+  "neatsdf": "sn_sofa",
+  "heatsdf": "sn_display"
+ }
+}

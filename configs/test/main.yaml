@@ -1,0 +1,7 @@
+# Tiny local rehearsal of configs/main.yaml (every method, a few minutes on a laptop).
+methods: [hotspot, steik, nsh, neatsdf, heatsdf, igr]
+grids:
+  - {shapes: [bunny], densities: [10000]}
+smoke: true
+runs: runs_test
+eval: {bits: [32, 8, 4], schemes: [per_channel], mc_res: 64, n_recon: 50000}

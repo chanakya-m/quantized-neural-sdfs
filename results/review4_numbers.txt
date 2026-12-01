@@ -1,0 +1,59 @@
+1. Detection check on 100 samples (pooled / within-method Spearman); paired difference to Eik/FP, 95% shape bootstrap
+  target rel_cd_l1
+    8 per_tensor  n=52  change100 0.88/0.24  change1e5 0.91/0.41  Eik/FP 0.71/-0.07  Eik added 0.69/-0.13  | change100 - Eik/FP 0.17 [0.03, 0.34]  above 0
+    8 per_channel n=52  change100 0.55/0.30  change1e5 0.57/0.33  Eik/FP 0.46/0.34  Eik added 0.38/0.40  | change100 - Eik/FP 0.09 [-0.17, 0.32]
+    6 per_tensor  n=52  change100 0.93/0.52  change1e5 0.92/0.48  Eik/FP 0.84/-0.01  Eik added 0.86/0.07  | change100 - Eik/FP 0.09 [0.03, 0.16]  above 0
+    6 per_channel n=52  change100 0.83/0.52  change1e5 0.84/0.54  Eik/FP 0.72/0.07  Eik added 0.75/0.13  | change100 - Eik/FP 0.11 [0.02, 0.18]  above 0
+    4 per_tensor  n=52  change100 0.75/0.26  change1e5 0.74/0.20  Eik/FP 0.74/0.08  Eik added 0.80/0.09  | change100 - Eik/FP 0.01 [-0.14, 0.22]
+    4 per_channel n=52  change100 0.89/0.54  change1e5 0.90/0.52  Eik/FP 0.72/0.05  Eik added 0.76/0.12  | change100 - Eik/FP 0.17 [0.01, 0.30]  above 0
+  target rel_st_wrong_frac
+    8 per_tensor  n=52  change100 0.83/0.21  change1e5 0.86/0.36  Eik/FP 0.72/0.08  Eik added 0.69/0.04  | change100 - Eik/FP 0.11 [0.01, 0.24]  above 0
+    8 per_channel n=52  change100 0.52/0.39  change1e5 0.51/0.35  Eik/FP 0.40/0.24  Eik added 0.32/0.28  | change100 - Eik/FP 0.12 [-0.09, 0.31]
+    6 per_tensor  n=52  change100 0.82/0.22  change1e5 0.83/0.22  Eik/FP 0.83/0.09  Eik added 0.77/-0.04  | change100 - Eik/FP -0.01 [-0.07, 0.04]
+    6 per_channel n=52  change100 0.80/0.34  change1e5 0.82/0.41  Eik/FP 0.68/0.17  Eik added 0.69/0.24  | change100 - Eik/FP 0.12 [-0.06, 0.30]
+    4 per_tensor  n=52  change100 0.62/0.15  change1e5 0.62/0.11  Eik/FP 0.87/0.41  Eik added 0.87/0.31  | change100 - Eik/FP -0.25 [-0.33, -0.15]
+    4 per_channel n=52  change100 0.77/0.51  change1e5 0.78/0.51  Eik/FP 0.76/0.18  Eik added 0.71/0.15  | change100 - Eik/FP 0.02 [-0.09, 0.14]
+
+2. Within-cell Spearman of the Chamfer ratio (Fig. 3 cells)
+  PTQ (312 rows)
+    rel_dist_band0.01_mean   cells 36 n 6-10 median 0.52  igr 0.51  steik 0.92  nsh 0.25  hotspot 0.45  neatsdf -0.02  heatsdf 0.69
+    rel_eik_band0.01_mean    cells 36 n 6-10 median 0.07  igr 0.17  steik 0.04  nsh 0.17  hotspot 0.01  neatsdf 0.02  heatsdf -0.14
+    rel_self_band0.01_mean   cells 36 n 6-10 median 0.40  igr 0.40  steik 0.50  nsh 0.18  hotspot 0.57  neatsdf 0.66  heatsdf 0.41
+    add_eik                  cells 36 n 6-10 median 0.13  igr 0.29  steik 0.19  nsh 0.13  hotspot 0.14  neatsdf 0.21  heatsdf -0.20
+    median difference rel_self_band0.01_mean - rel_eik_band0.01_mean: 0.25 [0.000, 0.371]; larger in 27 of 36 cells
+    median difference rel_dist_band0.01_mean - rel_self_band0.01_mean: 0.11 [0.000, 0.269]; larger in 22 of 36 cells
+    median difference rel_dist_band0.01_mean - add_eik: 0.37 [0.113, 0.462]; larger in 27 of 36 cells
+  QAT default seed (312 rows)
+    rel_dist_band0.01_mean   cells 36 n 6-10 median 0.46  igr 0.29  steik 0.84  nsh -0.07  hotspot 0.43  neatsdf -0.17  heatsdf 0.65
+    rel_eik_band0.01_mean    cells 36 n 6-10 median 0.05  igr 0.09  steik 0.31  nsh -0.33  hotspot 0.36  neatsdf -0.16  heatsdf -0.05
+    rel_self_band0.01_mean   cells 36 n 6-10 median 0.23  igr 0.00  steik 0.34  nsh -0.33  hotspot 0.39  neatsdf 0.57  heatsdf 0.21
+    median difference rel_self_band0.01_mean - rel_eik_band0.01_mean: 0.12 [0.000, 0.200]; larger in 26 of 36 cells
+    median difference rel_dist_band0.01_mean - rel_self_band0.01_mean: 0.20 [0.000, 0.253]; larger in 24 of 36 cells
+  QAT configurations (method x shape x setting, seeds by median): 330; distance ratio / Chamfer ratio median 1.04, 95th percentile 1.77; Eikonal ratio < Chamfer ratio in 62%, median Eikonal / Chamfer ratio 0.91
+
+3. 4-bit per-tensor variants, paired per model (variant / baseline Chamfer ratio)
+  per_tensor_lastfp32  igr      median 1.009 range 0.81-1.51 n=6
+  per_tensor_lastfp32  steik    median 0.853 range 0.55-1.03 n=9
+  per_tensor_lastfp32  hotspot  median 0.994 range 0.92-1.07 n=10
+  per_tensor_mse       igr      median 0.083 range 0.08-0.25 n=6
+  per_tensor_mse       steik    median 1.069 range 0.85-1.85 n=9
+  per_tensor_mse       hotspot  median 1.058 range 0.41-2.14 n=10
+
+4. HeatSDF median Chamfer ratio, all shapes against the default-grid shapes
+  4 per_channel: all 7.13 (n=10), default grid 6.93 (n=7); bunny 4.19, armadillo 6.05, teapot 6.09, sn_table 6.58, sn_display 6.93, dragon 7.33, sn_sofa 8.54, cow 8.62, sn_phone 9.50, sn_lamp 22.52
+  4 per_tensor: all 21.87 (n=10), default grid 21.61 (n=7); teapot 12.03, armadillo 15.94, sn_display 18.65, sn_table 19.98, dragon 21.61, bunny 22.13, sn_sofa 22.49, cow 27.53, sn_phone 33.33, sn_lamp 143.94
+  6 per_channel: all 1.55 (n=10), default grid 1.55 (n=7); sn_table 1.14, bunny 1.29, dragon 1.31, armadillo 1.40, cow 1.55, sn_sofa 1.56, teapot 1.66, sn_lamp 1.76, sn_display 1.76, sn_phone 2.25
+
+5. Largest seed-to-seed factor (max/min Chamfer ratio over the passing seeds of a shape)
+  8 per_channel: igr 2.36 (bunny)  steik 1.43 (cow)  nsh 1.09 (cow)  hotspot 2.49 (bunny)  neatsdf 1.09 (teapot)  heatsdf 1.09 (dragon)
+  6 per_channel: igr 3.99 (cow)  steik 3.23 (dragon)  nsh 1.15 (sn_sofa)  hotspot 17.43 (bunny)  neatsdf 1.30 (dragon)  heatsdf 1.32 (sn_sofa)
+  4 per_channel: igr 8.41 (sn_sofa)  steik 3.91 (dragon)  nsh 1.50 (cow)  hotspot 3.63 (bunny)  neatsdf 1.63 (cow)  heatsdf 1.46 (sn_sofa)
+  4 per_tensor: igr 5.22 (sn_sofa)  steik 1.98 (bunny)  nsh 1.79 (cow)  hotspot 3.14 (dragon)  neatsdf 1.78 (sn_sofa)  heatsdf 1.49 (dragon)
+
+6. Own-surface band, median of the per-model ratio own/true, per method and setting
+  igr      8t 0.98  8c 0.99  6t 0.95  6c 0.96  4t 0.92  4c 1.01
+  steik    8t 0.96  8c 0.98  6t 0.61  6c 1.01  4t 1.17  4c 1.17
+  nsh      8t 1.00  8c 1.00  6t 1.00  6c 1.00  4t 1.00  4c 1.01
+  hotspot  8t 0.97  8c 0.99  6t 0.53  6c 0.98  4t 1.05  4c 1.14
+  neatsdf  8t 0.96  8c 0.96  6t 0.97  6c 0.97  4t 0.96  4c 0.98
+  heatsdf  8t 0.99  8c 0.99  6t 0.96  6c 0.97  4t 0.90  4c 0.94

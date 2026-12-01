@@ -1,0 +1,337 @@
+Seed analysis: default seed + seeds 1, 2 at 50k; failed FP32 seeds (> 5.0x floor) dropped
+
+== Chamfer L1 (rel_cd_l1), relative to each model's FP32
+-- 8-bit per_channel
+  IGR w/o normals    1.21 [1.19, 1.41]  shapes=5 models=14  log10 SD seeds-within-shape 0.08, between shapes 0.03  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik       1.12 [1.03, 1.21]  shapes=6 models=17  log10 SD seeds-within-shape 0.07, between shapes 0.03  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         1.01 [0.99, 1.02]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.01  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot     1.15 [1.00, 2.99]  shapes=6 models=18  log10 SD seeds-within-shape 0.05, between shapes 0.24  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     1.02 [1.01, 1.05]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.01  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF     1.03 [1.01, 1.04]  shapes=6 models=18  log10 SD seeds-within-shape 0.01, between shapes 0.01  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       1.04  gm 1.10 [1.00, 1.21]  5/5 shapes  p=0.0546 holm=0.4913  
+    IGR w/o normals/NSH         1.21  gm 1.24 [1.13, 1.36]  5/5 shapes  p=0.0028 holm=0.0417 *
+    IGR w/o normals/HotSpot     1.06  gm 0.77 [0.40, 1.49]  3/5 shapes  p=0.3343 holm=0.8314  
+    IGR w/o normals/NeatSDF     1.19  gm 1.22 [1.10, 1.35]  5/5 shapes  p=0.0052 holm=0.0679  
+    IGR w/o normals/HeatSDF     1.17  gm 1.21 [1.11, 1.32]  5/5 shapes  p=0.0039 holm=0.0552  
+    StEik   /NSH         1.12  gm 1.11 [1.02, 1.21]  6/6 shapes  p=0.0227 holm=0.2498  
+    StEik   /HotSpot     0.98  gm 0.75 [0.45, 1.24]  3/6 shapes  p=0.1994 holm=0.8314  
+    StEik   /NeatSDF     1.10  gm 1.09 [0.99, 1.19]  5/6 shapes  p=0.0754 holm=0.6029  
+    StEik   /HeatSDF     1.09  gm 1.08 [1.00, 1.17]  5/6 shapes  p=0.0420 holm=0.4204  
+    NSH     /HotSpot     0.88  gm 0.67 [0.38, 1.20]  1/6 shapes  p=0.1386 holm=0.8314  
+    NSH     /NeatSDF     0.98  gm 0.98 [0.95, 1.00]  1/6 shapes  p=0.0754 holm=0.6029  
+    NSH     /HeatSDF     0.98  gm 0.98 [0.96, 0.99]  0/6 shapes  p=0.0067 holm=0.0800  
+    HotSpot /NeatSDF     1.12  gm 1.45 [0.81, 2.60]  4/6 shapes  p=0.1614 holm=0.8314  
+    HotSpot /HeatSDF     1.11  gm 1.45 [0.82, 2.56]  4/6 shapes  p=0.1531 holm=0.8314  
+    NeatSDF /HeatSDF     0.99  gm 1.00 [0.97, 1.03]  2/6 shapes  p=0.9120 holm=0.9120  
+  pairs with Holm p < 0.05: 1 of 15
+-- 8-bit per_tensor
+  IGR w/o normals    2.77 [1.83, 3.26]  shapes=5 models=14  log10 SD seeds-within-shape 0.09, between shapes 0.10  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik       1.27 [1.22, 1.44]  shapes=6 models=17  log10 SD seeds-within-shape 0.08, between shapes 0.04  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         1.02 [1.00, 1.05]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.01  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot     1.23 [1.13, 2.86]  shapes=6 models=18  log10 SD seeds-within-shape 0.04, between shapes 0.21  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     1.05 [1.02, 1.07]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.01  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF     1.08 [1.05, 1.11]  shapes=6 models=18  log10 SD seeds-within-shape 0.01, between shapes 0.01  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       2.16  gm 1.97 [1.31, 2.95]  5/5 shapes  p=0.0096 holm=0.0772  
+    IGR w/o normals/NSH         2.72  gm 2.54 [1.87, 3.46]  5/5 shapes  p=0.0011 holm=0.0152 *
+    IGR w/o normals/HotSpot     2.20  gm 1.57 [0.94, 2.62]  4/5 shapes  p=0.0719 holm=0.4316  
+    IGR w/o normals/NeatSDF     2.65  gm 2.51 [1.86, 3.37]  5/5 shapes  p=0.0010 holm=0.0152 *
+    IGR w/o normals/HeatSDF     2.59  gm 2.43 [1.80, 3.28]  5/5 shapes  p=0.0012 holm=0.0155 *
+    StEik   /NSH         1.24  gm 1.28 [1.16, 1.40]  6/6 shapes  p=0.0012 holm=0.0155 *
+    StEik   /HotSpot     1.03  gm 0.84 [0.50, 1.41]  4/6 shapes  p=0.4230 holm=0.4326  
+    StEik   /NeatSDF     1.20  gm 1.25 [1.12, 1.39]  6/6 shapes  p=0.0035 holm=0.0386 *
+    StEik   /HeatSDF     1.17  gm 1.21 [1.09, 1.34]  6/6 shapes  p=0.0045 holm=0.0452 *
+    NSH     /HotSpot     0.83  gm 0.66 [0.39, 1.09]  0/6 shapes  p=0.0865 holm=0.4326  
+    NSH     /NeatSDF     0.97  gm 0.98 [0.94, 1.01]  1/6 shapes  p=0.1234 holm=0.4326  
+    NSH     /HeatSDF     0.94  gm 0.95 [0.92, 0.98]  0/6 shapes  p=0.0052 holm=0.0464 *
+    HotSpot /NeatSDF     1.16  gm 1.49 [0.88, 2.50]  6/6 shapes  p=0.1069 holm=0.4326  
+    HotSpot /HeatSDF     1.14  gm 1.44 [0.87, 2.40]  6/6 shapes  p=0.1220 holm=0.4326  
+    NeatSDF /HeatSDF     0.98  gm 0.97 [0.95, 1.00]  1/6 shapes  p=0.0323 holm=0.2263  
+  pairs with Holm p < 0.05: 7 of 15
+-- 6-bit per_channel
+  IGR w/o normals    3.94 [3.42, 4.83]  shapes=5 models=14  log10 SD seeds-within-shape 0.27, between shapes 0.06  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik       1.89 [1.44, 2.42]  shapes=6 models=17  log10 SD seeds-within-shape 0.13, between shapes 0.11  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         1.10 [1.08, 1.17]  shapes=6 models=15  log10 SD seeds-within-shape 0.02, between shapes 0.02  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot     1.32 [1.27, 5.19]  shapes=6 models=18  log10 SD seeds-within-shape 0.02, between shapes 0.31  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     1.18 [1.14, 1.29]  shapes=6 models=15  log10 SD seeds-within-shape 0.02, between shapes 0.03  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF     1.47 [1.33, 1.64]  shapes=6 models=18  log10 SD seeds-within-shape 0.04, between shapes 0.04  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       1.86  gm 2.05 [1.27, 3.30]  5/5 shapes  p=0.0138 holm=0.1243  
+    IGR w/o normals/NSH         3.55  gm 3.59 [2.97, 4.33]  5/5 shapes  p=0.0000 holm=0.0006 *
+    IGR w/o normals/HotSpot     2.97  gm 1.82 [0.78, 4.24]  4/5 shapes  p=0.1198 holm=0.5950  
+    IGR w/o normals/NeatSDF     3.42  gm 3.40 [3.01, 3.83]  5/5 shapes  p=0.0000 holm=0.0001 *
+    IGR w/o normals/HeatSDF     2.80  gm 2.81 [2.23, 3.53]  5/5 shapes  p=0.0002 holm=0.0030 *
+    StEik   /NSH         1.72  gm 1.68 [1.30, 2.17]  6/6 shapes  p=0.0036 holm=0.0394 *
+    StEik   /HotSpot     1.44  gm 0.93 [0.42, 2.09]  4/6 shapes  p=0.8341 holm=0.8341  
+    StEik   /NeatSDF     1.60  gm 1.56 [1.13, 2.14]  6/6 shapes  p=0.0158 holm=0.1267  
+    StEik   /HeatSDF     1.29  gm 1.27 [0.92, 1.76]  4/6 shapes  p=0.1190 holm=0.5950  
+    NSH     /HotSpot     0.84  gm 0.56 [0.27, 1.16]  0/6 shapes  p=0.0968 holm=0.5807  
+    NSH     /NeatSDF     0.93  gm 0.93 [0.86, 1.00]  1/6 shapes  p=0.0477 holm=0.3336  
+    NSH     /HeatSDF     0.75  gm 0.76 [0.67, 0.85]  0/6 shapes  p=0.0019 holm=0.0230 *
+    HotSpot /NeatSDF     1.11  gm 1.67 [0.80, 3.50]  5/6 shapes  p=0.1355 holm=0.5950  
+    HotSpot /HeatSDF     0.89  gm 1.36 [0.59, 3.15]  2/6 shapes  p=0.3868 holm=0.7736  
+    NeatSDF /HeatSDF     0.80  gm 0.82 [0.74, 0.91]  0/6 shapes  p=0.0041 holm=0.0411 *
+  pairs with Holm p < 0.05: 6 of 15
+-- 6-bit per_tensor
+  IGR w/o normals    8.76 [5.72, 13.33]  shapes=5 models=14  log10 SD seeds-within-shape 0.16, between shapes 0.13  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik       5.46 [3.46, 7.13]  shapes=6 models=17  log10 SD seeds-within-shape 0.18, between shapes 0.19  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         1.28 [1.23, 1.36]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.02  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot     9.65 [6.16, 14.35]  shapes=6 models=18  log10 SD seeds-within-shape 0.18, between shapes 0.18  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     1.46 [1.23, 1.60]  shapes=6 models=15  log10 SD seeds-within-shape 0.06, between shapes 0.06  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF     2.22 [1.91, 2.52]  shapes=6 models=18  log10 SD seeds-within-shape 0.03, between shapes 0.06  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       1.72  gm 1.90 [1.36, 2.64]  5/5 shapes  p=0.0058 holm=0.0232 *
+    IGR w/o normals/NSH         6.61  gm 6.59 [4.30, 10.08]  5/5 shapes  p=0.0003 holm=0.0025 *
+    IGR w/o normals/HotSpot     0.74  gm 0.86 [0.55, 1.34]  3/5 shapes  p=0.4010 holm=0.4010  
+    IGR w/o normals/NeatSDF     6.33  gm 6.13 [4.77, 7.88]  5/5 shapes  p=0.0000 holm=0.0005 *
+    IGR w/o normals/HeatSDF     4.39  gm 3.99 [3.05, 5.21]  5/5 shapes  p=0.0001 holm=0.0015 *
+    StEik   /NSH         4.27  gm 3.86 [2.36, 6.32]  6/6 shapes  p=0.0009 holm=0.0053 *
+    StEik   /HotSpot     0.57  gm 0.53 [0.32, 0.89]  1/6 shapes  p=0.0253 holm=0.0760  
+    StEik   /NeatSDF     3.75  gm 3.51 [2.37, 5.19]  6/6 shapes  p=0.0004 holm=0.0038 *
+    StEik   /HeatSDF     2.46  gm 2.27 [1.51, 3.40]  6/6 shapes  p=0.0035 holm=0.0174 *
+    NSH     /HotSpot     0.13  gm 0.14 [0.09, 0.22]  0/6 shapes  p=0.0001 holm=0.0014 *
+    NSH     /NeatSDF     0.88  gm 0.91 [0.77, 1.07]  2/6 shapes  p=0.1940 holm=0.3879  
+    NSH     /HeatSDF     0.58  gm 0.59 [0.49, 0.70]  0/6 shapes  p=0.0006 holm=0.0045 *
+    HotSpot /NeatSDF     6.63  gm 6.58 [4.21, 10.30]  6/6 shapes  p=0.0001 holm=0.0014 *
+    HotSpot /HeatSDF     4.36  gm 4.25 [2.61, 6.93]  6/6 shapes  p=0.0006 holm=0.0045 *
+    NeatSDF /HeatSDF     0.66  gm 0.65 [0.61, 0.68]  0/6 shapes  p=0.0000 holm=0.0000 *
+  pairs with Holm p < 0.05: 12 of 15
+-- 4-bit per_channel
+  IGR w/o normals   41.58 [21.66, 73.48]  shapes=5 models=14  log10 SD seeds-within-shape 0.28, between shapes 0.20  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik       8.99 [3.97, 11.47]  shapes=6 models=17  log10 SD seeds-within-shape 0.19, between shapes 0.22  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         2.44 [2.15, 2.81]  shapes=6 models=15  log10 SD seeds-within-shape 0.02, between shapes 0.05  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot    12.87 [7.28, 20.50]  shapes=6 models=18  log10 SD seeds-within-shape 0.08, between shapes 0.25  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     2.24 [2.10, 2.56]  shapes=6 models=15  log10 SD seeds-within-shape 0.09, between shapes 0.04  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF     5.99 [4.63, 7.33]  shapes=6 models=18  log10 SD seeds-within-shape 0.06, between shapes 0.10  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       5.14  gm 5.40 [1.63, 17.92]  5/5 shapes  p=0.0175 holm=0.1048  
+    IGR w/o normals/NSH        16.96  gm 15.32 [7.83, 29.98]  5/5 shapes  p=0.0004 holm=0.0046 *
+    IGR w/o normals/HotSpot     4.02  gm 3.29 [0.97, 11.12]  5/5 shapes  p=0.0533 holm=0.2120  
+    IGR w/o normals/NeatSDF    18.40  gm 16.20 [8.51, 30.85]  5/5 shapes  p=0.0003 holm=0.0039 *
+    IGR w/o normals/HeatSDF     7.00  gm 6.49 [2.89, 14.56]  5/5 shapes  p=0.0030 holm=0.0211 *
+    StEik   /NSH         3.68  gm 3.01 [1.92, 4.73]  6/6 shapes  p=0.0015 holm=0.0135 *
+    StEik   /HotSpot     0.70  gm 0.61 [0.37, 1.01]  1/6 shapes  p=0.0530 holm=0.2120  
+    StEik   /NeatSDF     4.02  gm 3.23 [1.98, 5.27]  6/6 shapes  p=0.0017 holm=0.0135 *
+    StEik   /HeatSDF     1.50  gm 1.27 [0.77, 2.08]  3/6 shapes  p=0.2788 holm=0.3937  
+    NSH     /HotSpot     0.19  gm 0.20 [0.12, 0.35]  0/6 shapes  p=0.0006 holm=0.0068 *
+    NSH     /NeatSDF     1.09  gm 1.07 [0.95, 1.21]  4/6 shapes  p=0.1968 holm=0.3937  
+    NSH     /HeatSDF     0.41  gm 0.42 [0.34, 0.52]  0/6 shapes  p=0.0001 holm=0.0019 *
+    HotSpot /NeatSDF     5.76  gm 5.26 [2.98, 9.28]  6/6 shapes  p=0.0007 holm=0.0068 *
+    HotSpot /HeatSDF     2.15  gm 2.06 [1.16, 3.66]  5/6 shapes  p=0.0233 holm=0.1164  
+    NeatSDF /HeatSDF     0.37  gm 0.39 [0.29, 0.53]  0/6 shapes  p=0.0004 holm=0.0052 *
+  pairs with Holm p < 0.05: 9 of 15
+-- 4-bit per_tensor
+  IGR w/o normals  180.57 [105.80, 265.38]  shapes=5 models=14  log10 SD seeds-within-shape 0.18, between shapes 0.16  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik      84.77 [75.42, 109.72]  shapes=6 models=17  log10 SD seeds-within-shape 0.10, between shapes 0.08  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         4.18 [3.82, 11.17]  shapes=6 models=15  log10 SD seeds-within-shape 0.04, between shapes 0.26  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot   121.45 [95.98, 173.30]  shapes=6 models=18  log10 SD seeds-within-shape 0.07, between shapes 0.12  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     3.57 [2.47, 4.18]  shapes=6 models=15  log10 SD seeds-within-shape 0.08, between shapes 0.11  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF    19.50 [13.99, 22.43]  shapes=6 models=18  log10 SD seeds-within-shape 0.04, between shapes 0.11  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       2.19  gm 2.03 [1.18, 3.48]  5/5 shapes  p=0.0220 holm=0.0659  
+    IGR w/o normals/NSH        42.81  gm 32.58 [17.52, 60.59]  5/5 shapes  p=0.0001 holm=0.0008 *
+    IGR w/o normals/HotSpot     1.40  gm 1.33 [0.73, 2.43]  4/5 shapes  p=0.2513 holm=0.4159  
+    IGR w/o normals/NeatSDF    48.81  gm 51.22 [25.91, 101.26]  5/5 shapes  p=0.0001 holm=0.0008 *
+    IGR w/o normals/HeatSDF     8.45  gm 9.86 [5.06, 19.21]  5/5 shapes  p=0.0007 holm=0.0041 *
+    StEik   /NSH        20.29  gm 16.87 [8.24, 34.54]  6/6 shapes  p=0.0002 holm=0.0011 *
+    StEik   /HotSpot     0.70  gm 0.70 [0.58, 0.85]  0/6 shapes  p=0.0049 holm=0.0243 *
+    StEik   /NeatSDF    23.73  gm 26.66 [20.24, 35.12]  6/6 shapes  p=0.0000 holm=0.0000 *
+    StEik   /HeatSDF     4.35  gm 4.87 [3.82, 6.22]  6/6 shapes  p=0.0000 holm=0.0002 *
+    NSH     /HotSpot     0.03  gm 0.04 [0.02, 0.08]  0/6 shapes  p=0.0001 holm=0.0008 *
+    NSH     /NeatSDF     1.17  gm 1.58 [0.70, 3.57]  4/6 shapes  p=0.2079 holm=0.4159  
+    NSH     /HeatSDF     0.21  gm 0.29 [0.12, 0.68]  1/6 shapes  p=0.0134 holm=0.0537  
+    HotSpot /NeatSDF    34.00  gm 37.94 [28.52, 50.47]  6/6 shapes  p=0.0000 holm=0.0000 *
+    HotSpot /HeatSDF     6.23  gm 6.94 [5.05, 9.53]  6/6 shapes  p=0.0000 holm=0.0002 *
+    NeatSDF /HeatSDF     0.18  gm 0.18 [0.14, 0.23]  0/6 shapes  p=0.0000 holm=0.0001 *
+  pairs with Holm p < 0.05: 11 of 15
+
+== distance error near the surface (rel_dist_band0.01_mean), relative to each model's FP32
+-- 8-bit per_channel
+  IGR w/o normals    1.68 [1.41, 2.24]  shapes=5 models=14  log10 SD seeds-within-shape 0.12, between shapes 0.09  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik       1.17 [1.01, 1.37]  shapes=6 models=17  log10 SD seeds-within-shape 0.09, between shapes 0.06  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         1.00 [0.99, 1.01]  shapes=6 models=15  log10 SD seeds-within-shape 0.00, between shapes 0.00  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot     1.20 [0.98, 4.40]  shapes=6 models=18  log10 SD seeds-within-shape 0.09, between shapes 0.32  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     1.01 [1.00, 1.10]  shapes=6 models=15  log10 SD seeds-within-shape 0.00, between shapes 0.02  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF     1.04 [1.01, 1.06]  shapes=6 models=18  log10 SD seeds-within-shape 0.00, between shapes 0.01  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       1.38  gm 1.47 [1.19, 1.81]  5/5 shapes  p=0.0070 holm=0.0841  
+    IGR w/o normals/NSH         1.68  gm 1.77 [1.35, 2.32]  5/5 shapes  p=0.0043 holm=0.0621  
+    IGR w/o normals/HotSpot     1.39  gm 0.94 [0.37, 2.35]  3/5 shapes  p=0.8556 holm=1.0000  
+    IGR w/o normals/NeatSDF     1.66  gm 1.70 [1.33, 2.19]  5/5 shapes  p=0.0041 holm=0.0621  
+    IGR w/o normals/HeatSDF     1.61  gm 1.70 [1.32, 2.18]  5/5 shapes  p=0.0042 holm=0.0621  
+    StEik   /NSH         1.16  gm 1.17 [1.01, 1.36]  6/6 shapes  p=0.0390 holm=0.3900  
+    StEik   /HotSpot     0.97  gm 0.69 [0.36, 1.33]  3/6 shapes  p=0.2070 holm=0.9898  
+    StEik   /NeatSDF     1.16  gm 1.13 [1.00, 1.29]  6/6 shapes  p=0.0540 holm=0.4861  
+    StEik   /HeatSDF     1.12  gm 1.13 [0.99, 1.29]  5/6 shapes  p=0.0673 holm=0.5384  
+    NSH     /HotSpot     0.84  gm 0.59 [0.27, 1.28]  2/6 shapes  p=0.1414 holm=0.9898  
+    NSH     /NeatSDF     0.99  gm 0.97 [0.92, 1.02]  2/6 shapes  p=0.1782 holm=0.9898  
+    NSH     /HeatSDF     0.96  gm 0.96 [0.94, 0.99]  0/6 shapes  p=0.0088 holm=0.0969  
+    HotSpot /NeatSDF     1.19  gm 1.64 [0.77, 3.49]  4/6 shapes  p=0.1555 holm=0.9898  
+    HotSpot /HeatSDF     1.15  gm 1.63 [0.76, 3.48]  4/6 shapes  p=0.1605 holm=0.9898  
+    NeatSDF /HeatSDF     0.97  gm 0.99 [0.94, 1.05]  3/6 shapes  p=0.7706 holm=1.0000  
+  pairs with Holm p < 0.05: 0 of 15
+-- 8-bit per_tensor
+  IGR w/o normals    5.17 [3.07, 5.62]  shapes=5 models=14  log10 SD seeds-within-shape 0.09, between shapes 0.11  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik       1.49 [1.36, 1.80]  shapes=6 models=17  log10 SD seeds-within-shape 0.10, between shapes 0.07  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         1.01 [1.00, 1.02]  shapes=6 models=15  log10 SD seeds-within-shape 0.00, between shapes 0.00  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot     1.49 [1.17, 4.45]  shapes=6 models=18  log10 SD seeds-within-shape 0.05, between shapes 0.28  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     1.02 [1.00, 1.15]  shapes=6 models=15  log10 SD seeds-within-shape 0.00, between shapes 0.03  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF     1.09 [1.04, 1.14]  shapes=6 models=18  log10 SD seeds-within-shape 0.01, between shapes 0.02  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       3.40  gm 2.98 [2.13, 4.17]  5/5 shapes  p=0.0008 holm=0.0091 *
+    IGR w/o normals/NSH         5.13  gm 4.68 [3.42, 6.39]  5/5 shapes  p=0.0002 holm=0.0021 *
+    IGR w/o normals/HotSpot     3.45  gm 2.23 [1.07, 4.65]  4/5 shapes  p=0.0384 holm=0.2686  
+    IGR w/o normals/NeatSDF     5.06  gm 4.43 [3.32, 5.91]  5/5 shapes  p=0.0001 holm=0.0019 *
+    IGR w/o normals/HeatSDF     4.70  gm 4.30 [3.31, 5.59]  5/5 shapes  p=0.0001 holm=0.0015 *
+    StEik   /NSH         1.48  gm 1.52 [1.28, 1.79]  6/6 shapes  p=0.0014 holm=0.0135 *
+    StEik   /HotSpot     1.00  gm 0.80 [0.39, 1.65]  3/6 shapes  p=0.4671 holm=0.5319  
+    StEik   /NeatSDF     1.46  gm 1.45 [1.28, 1.64]  6/6 shapes  p=0.0005 holm=0.0064 *
+    StEik   /HeatSDF     1.36  gm 1.40 [1.21, 1.63]  6/6 shapes  p=0.0022 holm=0.0195 *
+    NSH     /HotSpot     0.67  gm 0.53 [0.27, 1.05]  0/6 shapes  p=0.0632 holm=0.3792  
+    NSH     /NeatSDF     0.99  gm 0.96 [0.89, 1.03]  3/6 shapes  p=0.1764 holm=0.5291  
+    NSH     /HeatSDF     0.92  gm 0.93 [0.88, 0.97]  0/6 shapes  p=0.0083 holm=0.0662  
+    HotSpot /NeatSDF     1.46  gm 1.81 [0.93, 3.50]  6/6 shapes  p=0.0692 holm=0.3792  
+    HotSpot /HeatSDF     1.37  gm 1.75 [0.90, 3.41]  6/6 shapes  p=0.0830 holm=0.3792  
+    NeatSDF /HeatSDF     0.94  gm 0.97 [0.91, 1.03]  2/6 shapes  p=0.2659 holm=0.5319  
+  pairs with Holm p < 0.05: 7 of 15
+-- 6-bit per_channel
+  IGR w/o normals    6.98 [4.48, 18.96]  shapes=5 models=14  log10 SD seeds-within-shape 0.25, between shapes 0.23  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik       2.44 [1.54, 2.97]  shapes=6 models=17  log10 SD seeds-within-shape 0.14, between shapes 0.13  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         1.04 [1.03, 1.09]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.01  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot     1.51 [1.44, 7.30]  shapes=6 models=18  log10 SD seeds-within-shape 0.03, between shapes 0.36  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     1.17 [1.02, 1.53]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.09  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF     1.40 [1.32, 1.60]  shapes=6 models=18  log10 SD seeds-within-shape 0.02, between shapes 0.04  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       2.74  gm 3.41 [1.54, 7.59]  5/5 shapes  p=0.0130 holm=0.1166  
+    IGR w/o normals/NSH         6.71  gm 7.81 [3.89, 15.67]  5/5 shapes  p=0.0012 holm=0.0165 *
+    IGR w/o normals/HotSpot     4.49  gm 2.95 [0.82, 10.58]  4/5 shapes  p=0.0779 holm=0.3374  
+    IGR w/o normals/NeatSDF     5.43  gm 6.45 [3.65, 11.40]  5/5 shapes  p=0.0008 holm=0.0121 *
+    IGR w/o normals/HeatSDF     4.93  gm 5.58 [3.09, 10.07]  5/5 shapes  p=0.0013 holm=0.0165 *
+    StEik   /NSH         2.34  gm 2.12 [1.54, 2.91]  6/6 shapes  p=0.0018 holm=0.0195 *
+    StEik   /HotSpot     1.61  gm 0.90 [0.39, 2.09]  3/6 shapes  p=0.7630 holm=0.7630  
+    StEik   /NeatSDF     2.09  gm 1.83 [1.39, 2.42]  6/6 shapes  p=0.0025 holm=0.0251 *
+    StEik   /HeatSDF     1.74  gm 1.55 [1.14, 2.11]  6/6 shapes  p=0.0140 holm=0.1166  
+    NSH     /HotSpot     0.69  gm 0.43 [0.18, 1.03]  0/6 shapes  p=0.0554 holm=0.3374  
+    NSH     /NeatSDF     0.89  gm 0.86 [0.69, 1.09]  3/6 shapes  p=0.1610 holm=0.4393  
+    NSH     /HeatSDF     0.74  gm 0.73 [0.65, 0.83]  0/6 shapes  p=0.0012 holm=0.0165 *
+    HotSpot /NeatSDF     1.30  gm 2.03 [0.93, 4.44]  5/6 shapes  p=0.0671 holm=0.3374  
+    HotSpot /HeatSDF     1.08  gm 1.72 [0.76, 3.89]  5/6 shapes  p=0.1464 holm=0.4393  
+    NeatSDF /HeatSDF     0.83  gm 0.85 [0.72, 1.00]  1/6 shapes  p=0.0482 holm=0.3374  
+  pairs with Holm p < 0.05: 6 of 15
+-- 6-bit per_tensor
+  IGR w/o normals   17.45 [10.36, 34.00]  shapes=5 models=14  log10 SD seeds-within-shape 0.11, between shapes 0.19  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik       8.25 [4.74, 11.74]  shapes=6 models=17  log10 SD seeds-within-shape 0.14, between shapes 0.20  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         1.11 [1.06, 1.30]  shapes=6 models=15  log10 SD seeds-within-shape 0.02, between shapes 0.04  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot    17.91 [9.73, 38.33]  shapes=6 models=18  log10 SD seeds-within-shape 0.24, between shapes 0.28  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     1.30 [1.06, 2.41]  shapes=6 models=15  log10 SD seeds-within-shape 0.02, between shapes 0.17  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF     2.14 [1.76, 2.40]  shapes=6 models=18  log10 SD seeds-within-shape 0.02, between shapes 0.06  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       2.00  gm 2.33 [0.84, 6.49]  4/5 shapes  p=0.0840 holm=0.2520  
+    IGR w/o normals/NSH        15.82  gm 15.57 [8.18, 29.64]  5/5 shapes  p=0.0003 holm=0.0032 *
+    IGR w/o normals/HotSpot     0.91  gm 0.88 [0.25, 3.08]  2/5 shapes  p=0.7868 holm=0.7868  
+    IGR w/o normals/NeatSDF    12.33  gm 10.88 [7.03, 16.84]  5/5 shapes  p=0.0001 holm=0.0015 *
+    IGR w/o normals/HeatSDF     7.67  gm 8.20 [5.23, 12.85]  5/5 shapes  p=0.0002 holm=0.0024 *
+    StEik   /NSH         7.40  gm 6.62 [4.34, 10.09]  6/6 shapes  p=0.0001 holm=0.0013 *
+    StEik   /HotSpot     0.46  gm 0.41 [0.22, 0.76]  0/6 shapes  p=0.0140 holm=0.0702  
+    StEik   /NeatSDF     6.34  gm 5.11 [2.63, 9.92]  6/6 shapes  p=0.0015 holm=0.0117 *
+    StEik   /HeatSDF     3.84  gm 3.66 [2.02, 6.61]  6/6 shapes  p=0.0025 holm=0.0148 *
+    NSH     /HotSpot     0.06  gm 0.06 [0.03, 0.12]  0/6 shapes  p=0.0001 holm=0.0018 *
+    NSH     /NeatSDF     0.86  gm 0.77 [0.48, 1.25]  2/6 shapes  p=0.2276 holm=0.4552  
+    NSH     /HeatSDF     0.52  gm 0.55 [0.43, 0.71]  0/6 shapes  p=0.0017 holm=0.0121 *
+    HotSpot /NeatSDF    13.77  gm 12.35 [5.66, 26.93]  6/6 shapes  p=0.0004 holm=0.0042 *
+    HotSpot /HeatSDF     8.35  gm 8.84 [4.43, 17.62]  6/6 shapes  p=0.0005 holm=0.0042 *
+    NeatSDF /HeatSDF     0.61  gm 0.72 [0.52, 0.98]  2/6 shapes  p=0.0419 holm=0.1675  
+  pairs with Holm p < 0.05: 10 of 15
+-- 4-bit per_channel
+  IGR w/o normals   84.68 [34.37, 142.47]  shapes=5 models=14  log10 SD seeds-within-shape 0.20, between shapes 0.26  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik       7.90 [4.73, 11.35]  shapes=6 models=17  log10 SD seeds-within-shape 0.15, between shapes 0.19  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         1.67 [1.14, 2.15]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.13  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot    10.32 [8.34, 11.77]  shapes=6 models=18  log10 SD seeds-within-shape 0.03, between shapes 0.08  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     2.47 [1.21, 4.65]  shapes=6 models=15  log10 SD seeds-within-shape 0.09, between shapes 0.29  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF     4.91 [4.54, 6.52]  shapes=6 models=18  log10 SD seeds-within-shape 0.04, between shapes 0.08  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik      11.03  gm 10.01 [2.96, 33.86]  5/5 shapes  p=0.0063 holm=0.0385 *
+    IGR w/o normals/NSH        52.19  gm 48.51 [18.07, 130.24]  5/5 shapes  p=0.0004 holm=0.0052 *
+    IGR w/o normals/HotSpot     8.09  gm 7.23 [3.22, 16.20]  5/5 shapes  p=0.0024 holm=0.0219 *
+    IGR w/o normals/NeatSDF    30.04  gm 25.30 [17.94, 35.68]  5/5 shapes  p=0.0000 holm=0.0002 *
+    IGR w/o normals/HeatSDF    16.69  gm 13.57 [6.08, 30.30]  5/5 shapes  p=0.0008 holm=0.0092 *
+    StEik   /NSH         4.73  gm 4.64 [2.82, 7.63]  6/6 shapes  p=0.0005 holm=0.0061 *
+    StEik   /HotSpot     0.77  gm 0.74 [0.49, 1.13]  1/6 shapes  p=0.1274 holm=0.3822  
+    StEik   /NeatSDF     3.20  gm 3.15 [1.24, 8.02]  5/6 shapes  p=0.0253 holm=0.1266  
+    StEik   /HeatSDF     1.61  gm 1.41 [0.85, 2.34]  4/6 shapes  p=0.1373 holm=0.3822  
+    NSH     /HotSpot     0.16  gm 0.16 [0.12, 0.21]  0/6 shapes  p=0.0000 holm=0.0002 *
+    NSH     /NeatSDF     0.68  gm 0.68 [0.27, 1.70]  3/6 shapes  p=0.3264 holm=0.3822  
+    NSH     /HeatSDF     0.34  gm 0.30 [0.19, 0.48]  0/6 shapes  p=0.0011 holm=0.0106 *
+    HotSpot /NeatSDF     4.18  gm 4.24 [2.16, 8.35]  6/6 shapes  p=0.0027 holm=0.0220 *
+    HotSpot /HeatSDF     2.10  gm 1.91 [1.34, 2.72]  6/6 shapes  p=0.0055 holm=0.0385 *
+    NeatSDF /HeatSDF     0.50  gm 0.45 [0.22, 0.92]  1/6 shapes  p=0.0348 holm=0.1391  
+  pairs with Holm p < 0.05: 10 of 15
+-- 4-bit per_tensor
+  IGR w/o normals  101.76 [49.07, 250.90]  shapes=5 models=14  log10 SD seeds-within-shape 0.32, between shapes 0.26  (armadillo, bunny, cow, sn_sofa, teapot)
+  StEik      18.62 [13.50, 45.29]  shapes=6 models=17  log10 SD seeds-within-shape 0.10, between shapes 0.25  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NSH         2.22 [1.46, 3.38]  shapes=6 models=15  log10 SD seeds-within-shape 0.03, between shapes 0.16  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HotSpot    41.01 [25.66, 54.40]  shapes=6 models=18  log10 SD seeds-within-shape 0.07, between shapes 0.15  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  NeatSDF     3.44 [1.69, 7.42]  shapes=6 models=15  log10 SD seeds-within-shape 0.09, between shapes 0.33  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  HeatSDF    18.22 [15.92, 21.19]  shapes=6 models=18  log10 SD seeds-within-shape 0.04, between shapes 0.06  (armadillo, bunny, cow, dragon, sn_sofa, teapot)
+  pairs (row/col over shared shapes: ratio of nested medians; geometric mean of per-shape ratios with 95% t interval; shapes where row > col; paired t p; Holm p over the pairs; * = Holm p < 0.05):
+    IGR w/o normals/StEik       4.80  gm 4.25 [1.13, 15.97]  4/5 shapes  p=0.0388 holm=0.1938  
+    IGR w/o normals/NSH        47.79  gm 51.43 [19.92, 132.76]  5/5 shapes  p=0.0003 holm=0.0039 *
+    IGR w/o normals/HotSpot     2.68  gm 2.83 [0.91, 8.74]  4/5 shapes  p=0.0630 holm=0.2522  
+    IGR w/o normals/NeatSDF    29.00  gm 24.32 [13.90, 42.54]  5/5 shapes  p=0.0001 holm=0.0013 *
+    IGR w/o normals/HeatSDF     5.11  gm 5.62 [2.97, 10.65]  5/5 shapes  p=0.0017 holm=0.0153 *
+    StEik   /NSH         8.38  gm 9.92 [4.08, 24.13]  6/6 shapes  p=0.0012 holm=0.0129 *
+    StEik   /HotSpot     0.45  gm 0.57 [0.30, 1.08]  1/6 shapes  p=0.0720 holm=0.2522  
+    StEik   /NeatSDF     5.42  gm 6.50 [2.87, 14.72]  6/6 shapes  p=0.0020 holm=0.0159 *
+    StEik   /HeatSDF     1.02  gm 1.21 [0.64, 2.26]  2/6 shapes  p=0.4802 holm=0.7174  
+    NSH     /HotSpot     0.05  gm 0.06 [0.04, 0.09]  0/6 shapes  p=0.0000 holm=0.0001 *
+    NSH     /NeatSDF     0.65  gm 0.66 [0.22, 1.92]  2/6 shapes  p=0.3587 holm=0.7174  
+    NSH     /HeatSDF     0.12  gm 0.12 [0.07, 0.20]  0/6 shapes  p=0.0001 holm=0.0013 *
+    HotSpot /NeatSDF    11.94  gm 11.36 [4.33, 29.79]  6/6 shapes  p=0.0013 holm=0.0131 *
+    HotSpot /HeatSDF     2.25  gm 2.11 [1.28, 3.47]  6/6 shapes  p=0.0122 holm=0.0735  
+    NeatSDF /HeatSDF     0.19  gm 0.19 [0.09, 0.39]  0/6 shapes  p=0.0020 holm=0.0159 *
+  pairs with Holm p < 0.05: 9 of 15
+
+== QAT: Chamfer L1 ratio to the source FP32, each model at its own setting (sources failing at FP32 dropped)
+-- 8-bit per_channel
+  IGR w/o normals    1.49 [1.23, 2.02]  shapes=5 models=14  log10 SD seeds-within-shape 0.06, between shapes 0.08
+  StEik       0.87 [0.80, 0.97]  shapes=6 models=17  log10 SD seeds-within-shape 0.04, between shapes 0.04
+  NSH         0.89 [0.87, 0.91]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.01
+  HotSpot     0.89 [0.78, 0.91]  shapes=6 models=18  log10 SD seeds-within-shape 0.02, between shapes 0.04
+  NeatSDF     1.04 [1.02, 1.17]  shapes=6 models=15  log10 SD seeds-within-shape 0.02, between shapes 0.04
+  HeatSDF     1.15 [1.10, 1.34]  shapes=6 models=18  log10 SD seeds-within-shape 0.02, between shapes 0.04
+-- 8-bit per_tensor
+  IGR w/o normals    1.91 [1.59, 2.05]  shapes=5 models=14  log10 SD seeds-within-shape 0.08, between shapes 0.05
+  StEik       0.93 [0.84, 1.05]  shapes=6 models=17  log10 SD seeds-within-shape 0.04, between shapes 0.04
+  NSH         0.89 [0.86, 0.95]  shapes=6 models=15  log10 SD seeds-within-shape 0.03, between shapes 0.02
+  HotSpot     0.94 [0.82, 0.97]  shapes=6 models=18  log10 SD seeds-within-shape 0.01, between shapes 0.05
+  NeatSDF     1.03 [1.01, 1.18]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.04
+  HeatSDF     1.21 [1.17, 1.43]  shapes=6 models=18  log10 SD seeds-within-shape 0.02, between shapes 0.04
+-- 6-bit per_channel
+  IGR w/o normals    1.66 [1.54, 2.79]  shapes=5 models=14  log10 SD seeds-within-shape 0.12, between shapes 0.11
+  StEik       1.02 [0.85, 1.10]  shapes=6 models=17  log10 SD seeds-within-shape 0.02, between shapes 0.06
+  NSH         0.93 [0.89, 1.00]  shapes=6 models=15  log10 SD seeds-within-shape 0.02, between shapes 0.03
+  HotSpot     0.99 [0.83, 1.02]  shapes=6 models=18  log10 SD seeds-within-shape 0.01, between shapes 0.05
+  NeatSDF     1.25 [1.12, 1.40]  shapes=6 models=15  log10 SD seeds-within-shape 0.03, between shapes 0.04
+  HeatSDF     1.61 [1.43, 1.97]  shapes=6 models=18  log10 SD seeds-within-shape 0.02, between shapes 0.07
+-- 6-bit per_tensor
+  IGR w/o normals    2.14 [2.03, 2.98]  shapes=5 models=14  log10 SD seeds-within-shape 0.08, between shapes 0.08
+  StEik       1.28 [1.08, 1.45]  shapes=6 models=17  log10 SD seeds-within-shape 0.06, between shapes 0.07
+  NSH         0.99 [0.94, 1.02]  shapes=6 models=15  log10 SD seeds-within-shape 0.01, between shapes 0.02
+  HotSpot     1.33 [1.10, 1.35]  shapes=6 models=18  log10 SD seeds-within-shape 0.02, between shapes 0.07
+  NeatSDF     1.32 [1.18, 1.73]  shapes=6 models=15  log10 SD seeds-within-shape 0.06, between shapes 0.09
+  HeatSDF     2.20 [1.75, 2.27]  shapes=6 models=18  log10 SD seeds-within-shape 0.04, between shapes 0.06
+-- 4-bit per_channel
+  IGR w/o normals    2.32 [1.94, 4.50]  shapes=5 models=14  log10 SD seeds-within-shape 0.18, between shapes 0.15
+  StEik       1.49 [1.35, 1.68]  shapes=6 models=17  log10 SD seeds-within-shape 0.06, between shapes 0.05
+  NSH         1.50 [1.38, 1.55]  shapes=6 models=15  log10 SD seeds-within-shape 0.04, between shapes 0.03
+  HotSpot     1.47 [1.27, 1.52]  shapes=6 models=18  log10 SD seeds-within-shape 0.04, between shapes 0.05
+  NeatSDF     1.99 [1.66, 2.71]  shapes=6 models=15  log10 SD seeds-within-shape 0.05, between shapes 0.11
+  HeatSDF     3.58 [2.88, 4.53]  shapes=6 models=18  log10 SD seeds-within-shape 0.09, between shapes 0.10
+-- 4-bit per_tensor
+  IGR w/o normals    5.10 [3.25, 11.51]  shapes=5 models=14  log10 SD seeds-within-shape 0.27, between shapes 0.22
+  StEik      11.33 [6.10, 16.91]  shapes=6 models=17  log10 SD seeds-within-shape 0.14, between shapes 0.22
+  NSH         1.78 [1.62, 2.94]  shapes=6 models=15  log10 SD seeds-within-shape 0.03, between shapes 0.15
+  HotSpot    11.81 [3.82, 16.36]  shapes=6 models=18  log10 SD seeds-within-shape 0.05, between shapes 0.32
+  NeatSDF     2.50 [1.90, 3.29]  shapes=6 models=15  log10 SD seeds-within-shape 0.10, between shapes 0.11
+  HeatSDF     4.53 [3.87, 5.51]  shapes=6 models=18  log10 SD seeds-within-shape 0.06, between shapes 0.07

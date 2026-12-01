@@ -1,0 +1,18 @@
+# Two more seeds on the remaining standard shapes at 50k (bunny already has seeds 1 and 2 in configs/seeds.yaml),
+# so every method has three seeds on all five standard shapes, the same set as QAT and the ablation.
+# 48 jobs; HotSpot's 8 already exist from configs/ablation_seeds.yaml (same settings, so the sweep
+# skips them in the shared runs folder): 40 new jobs, ~42 GPU hours.
+# Analysis: scripts/analyze_seeds.py.
+methods: [hotspot, steik, nsh, neatsdf, heatsdf, igr]
+grids:
+  - {shapes: [armadillo, cow, dragon, teapot], densities: [50000]}
+runs: runs
+variants:
+  - tag: seed1
+    overrides: {hotspot: {seed: 1}, steik: {seed: 1}, nsh: {seed: 1}, neatsdf: {seed: 1}, heatsdf: {seed: 1}, igr: {seed: 1}}
+  - tag: seed2
+    overrides: {hotspot: {seed: 2}, steik: {seed: 2}, nsh: {seed: 2}, neatsdf: {seed: 2}, heatsdf: {seed: 2}, igr: {seed: 2}}
+eval:
+  bits: [32, 8, 6, 4]
+  schemes: [per_tensor, per_channel]
+  mc_res: 256

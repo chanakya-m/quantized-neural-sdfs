@@ -1,0 +1,56 @@
+Tunnelling split (% of rays with a crossing of the field), step cap 256; per model, then medians.
+
+ method      shape  bits      scheme  cap  tunnel_frac  overshoot_frac  exited_frac  cap_frac  early_frac  steps_p99_own
+    nsh  armadillo    32        none  256        19.89           19.87         0.02      0.00        0.13          45.00
+    nsh  armadillo     4 per_channel  256        13.83           13.82         0.01      0.00        0.08          46.00
+    nsh        cow    32        none  256        15.43           15.40         0.02      0.02        0.06          48.00
+    nsh        cow     4 per_channel  256        12.95           12.89         0.06      0.00        0.10          49.00
+    nsh     dragon    32        none  256        11.38           10.96         0.41      0.00        0.31          48.00
+    nsh     dragon     4 per_channel  256         9.73            9.68         0.05      0.00        0.14          52.00
+    nsh sn_display    32        none  256        62.95           62.75         0.21      0.00        0.03          34.00
+    nsh sn_display     4 per_channel  256        62.29           62.14         0.15      0.00        0.00          36.00
+    nsh    sn_lamp    32        none  256        12.53           12.40         0.14      0.00        0.23          37.31
+    nsh    sn_lamp     4 per_channel  256         7.28            7.04         0.24      0.00        0.29          43.00
+    nsh   sn_phone    32        none  256        66.89           66.70         0.20      0.00        0.00          30.00
+    nsh   sn_phone     4 per_channel  256        62.91           62.63         0.27      0.00        0.01          36.00
+    nsh    sn_sofa    32        none  256        36.69           36.39         0.30      0.00        0.02          46.00
+    nsh    sn_sofa     4 per_channel  256        32.29           32.22         0.07      0.00        0.02          48.00
+    nsh   sn_table    32        none  256        32.35           31.82         0.54      0.00        0.22          50.00
+    nsh   sn_table     4 per_channel  256        29.10           28.62         0.49      0.00        0.07          52.00
+heatsdf  armadillo    32        none  256         1.18            1.13         0.05      0.00        0.04          47.14
+hotspot  armadillo    32        none  256         8.84            8.51         0.33      0.00        0.08          42.00
+    igr  armadillo    32        none  256         0.01            0.01         0.00      0.00        0.06          44.00
+neatsdf  armadillo    32        none  256         4.69            4.52         0.18      0.00        0.30          59.97
+  steik  armadillo    32        none  256         6.02            5.67         0.34      0.00        0.05          41.00
+heatsdf      bunny    32        none  256         1.45            1.45         0.01      0.00        0.01          48.00
+hotspot      bunny    32        none  256         6.76            5.97         0.79      0.00        0.01          44.20
+    igr      bunny    32        none  256         0.00            0.00         0.00      0.00        0.03          46.00
+neatsdf      bunny    32        none  256         4.76            4.75         0.01      0.00        0.01          44.00
+  steik      bunny    32        none  256         4.85            4.71         0.14      0.01        0.02          46.00
+heatsdf        cow    32        none  256         1.38            1.28         0.10      0.00        0.07          58.00
+hotspot        cow    32        none  256         7.12            6.28         0.82      0.02        0.10          44.00
+    igr        cow    32        none  256         0.03            0.03         0.00      0.00        0.08          48.00
+neatsdf        cow    32        none  256         3.64            3.58         0.06      0.00        0.29          61.00
+  steik        cow    32        none  256         1.72            1.41         0.31      0.00        0.06          48.80
+heatsdf     dragon    32        none  256         1.66            1.47         0.16      0.02        0.14          72.00
+hotspot     dragon    32        none  256        10.77            9.08         1.69      0.00        0.18          46.32
+    igr    sn_lamp    32        none  256         0.00            0.00         0.00      0.00        0.28          31.00
+neatsdf     dragon    32        none  256         8.65            7.89         0.67      0.08        3.02         121.38
+  steik     dragon    32        none  256         6.75            5.70         1.05      0.00        0.24          47.00
+heatsdf sn_display    32        none  256         1.30            1.18         0.11      0.00        0.02          45.00
+hotspot sn_display    32        none  256         7.46            7.15         0.30      0.00        0.05          39.00
+    igr    sn_sofa    32        none  256         0.26            0.26         0.00      0.00        0.00          46.00
+neatsdf sn_display    32        none  256         2.72            2.70         0.02      0.00        0.00          37.00
+  steik sn_display    32        none  256         1.33            1.04         0.30      0.00        0.01          38.00
+
+                          tunnel_frac  overshoot_frac  exited_frac  cap_frac  early_frac  steps_p99_own  n
+method  bits scheme                                                                                       
+heatsdf 32   none                1.38            1.28         0.10       0.0        0.04          48.00  5
+hotspot 32   none                7.46            7.15         0.79       0.0        0.08          44.00  5
+igr     32   none                0.01            0.01         0.00       0.0        0.06          46.00  5
+neatsdf 32   none                4.69            4.52         0.06       0.0        0.29          59.97  5
+nsh     4    per_channel        21.47           21.22         0.11       0.0        0.07          47.00  8
+        32   none               26.12           25.84         0.20       0.0        0.10          45.50  8
+steik   32   none                4.85            4.71         0.31       0.0        0.05          46.00  5
+
+max cap fraction over all rows: 0.0840%; max exited fraction: 1.685%

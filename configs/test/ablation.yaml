@@ -1,0 +1,12 @@
+# Tiny local rehearsal of configs/ablation.yaml.
+methods: [hotspot]
+grids:
+  - {shapes: [bunny], densities: [10000]}
+smoke: true
+runs: runs_test
+variants:
+  - tag: eik0
+    overrides: {hotspot: {w_eikonal_init: 0.0, eikonal_decay_params: [0.0, 0.2, 0.0, 0.0]}}
+  - tag: eik10
+    overrides: {hotspot: {eikonal_decay_params: [10.0, 0.2, 10.0, 10.0]}}
+eval: {bits: [32, 8, 4], schemes: [per_channel], mc_res: 64, n_recon: 50000}

@@ -1,0 +1,40 @@
+# Tier 2 (2026-11-11): QAT from the seed-1 and seed-2 models at every PTQ setting (8/6/4 bits, per-channel and per-tensor), each with
+# its control. Sources: configs/seeds.yaml (bunny, sn_sofa), configs/seeds_more.yaml (other four standard
+# shapes), configs/ablation_seeds.yaml (HotSpot). Jobs whose source is not trained yet report WAITING and
+# are skipped; run this step again after seeds_more has finished.
+methods: [igr, steik, nsh, hotspot, neatsdf, heatsdf]
+grids:
+  - {shapes: [armadillo, bunny, cow, dragon, teapot, sn_sofa], densities: [50000]}
+runs: runs
+variants:
+  - tag: seed1_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed1_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed1_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed1_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed1_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed1_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed1_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "seed1", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: seed2_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed2_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed2_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed2_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed2_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed2_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: seed2_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "seed2", steps_frac: 0.1, lr_factor: 0.1, control: true}
+eval:
+  mc_res: 256
+  extra: true   # field checks right after training (scripts/sweep.py)

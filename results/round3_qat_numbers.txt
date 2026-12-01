@@ -1,0 +1,29 @@
+QAT population: 702 models (default weight, 50k, passing sources)
+
+Own-surface band B_0.01 against the true-surface band, median own/true (n models with the check: 702)
+  setting   IGR w/o no      StEik        NSH    HotSpot    NeatSDF    HeatSDF      all
+  8c              1.00       0.98       1.00       0.98       0.97       0.99     0.99  n=117
+  6c              1.00       0.99       1.00       0.98       0.99       1.00     0.99  n=117
+  4c              1.00       0.99       1.01       0.99       0.99       0.96     0.99  n=117
+  8t              1.01       0.98       1.00       0.98       0.97       1.00     0.99  n=117
+  6t              1.01       0.98       1.00       0.98       0.98       0.98     0.99  n=117
+  4t              1.08       1.12       1.03       1.01       0.98       0.93     1.00  n=117
+  range of the method medians over all settings: 0.93 to 1.12
+
+Gaussian noise with the rounding variance against rounding, median Chamfer(noise)/Chamfer(rounding) (median over three noise seeds per model; n models: 702)
+  setting   IGR w/o no      StEik        NSH    HotSpot    NeatSDF    HeatSDF      all
+  8c              1.10       1.12       1.02       1.37       1.00       0.94     1.02  n=117
+  6c              2.01       2.14       1.24       2.75       1.07       1.03     1.29  n=117
+  4c              5.88      14.09       2.07      14.75       1.83       2.15     2.57  n=117
+  8t              1.89       1.42       1.05       1.60       1.04       0.91     1.07  n=117
+  6t              4.29       5.56       1.43       8.13       1.28       1.23     1.58  n=117
+  4t             30.78      48.97       3.06      48.82       2.38       4.02     4.07  n=117
+
+Marching cubes 512^3 against 256^3 (n models with the check: 312; with a 512^3 source row: 108)
+  setting  median Chamfer 512/256 of the QAT model | median degradation 256, 512 | max |512-256| of the per-method median degradation
+  8c  0.99 (n=52) | 0.96, 0.95 (n=18) | 0.019
+  6c  0.99 (n=52) | 1.10, 1.11 (n=18) | 0.023
+  4c  1.00 (n=52) | 1.84, 1.86 (n=18) | 0.086
+  8t  0.99 (n=52) | 0.99, 1.00 (n=18) | 0.018
+  6t  1.00 (n=52) | 1.33, 1.32 (n=18) | 0.045
+  4t  1.00 (n=52) | 4.57, 4.68 (n=18) | 0.144

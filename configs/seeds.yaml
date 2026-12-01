@@ -1,0 +1,16 @@
+# Run-to-run spread: every method on two shapes with two more random seeds (the seed sets the initial
+# weights and the training samples). The default-seed runs are in configs/main.yaml and shapenet.yaml.
+# Used to report how much of a difference between results is training noise.
+methods: [hotspot, steik, nsh, neatsdf, heatsdf, igr]
+grids:
+  - {shapes: [bunny, sn_sofa], densities: [50000]}
+runs: runs
+variants:
+  - tag: seed1
+    overrides: {hotspot: {seed: 1}, steik: {seed: 1}, nsh: {seed: 1}, neatsdf: {seed: 1}, heatsdf: {seed: 1}, igr: {seed: 1}}
+  - tag: seed2
+    overrides: {hotspot: {seed: 2}, steik: {seed: 2}, nsh: {seed: 2}, neatsdf: {seed: 2}, heatsdf: {seed: 2}, igr: {seed: 2}}
+eval:
+  bits: [32, 8, 6, 4]
+  schemes: [per_tensor, per_channel]
+  mc_res: 256

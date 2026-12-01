@@ -1,0 +1,194 @@
+# Tier 2 (2026-11-11): QAT for the HotSpot Eikonal-weight ablation at every PTQ setting (8/6/4 bits, per-channel and per-tensor),
+# every trained weight and seed (configs/ablation.yaml, configs/ablation_seeds.yaml), each with its control.
+# The default weight (3) is covered by configs/qat_all.yaml / qat_settings.yaml (seed 0) and
+# configs/qat_seeds.yaml (seeds 1, 2).
+methods: [hotspot]
+grids:
+  - {shapes: [armadillo, bunny, cow, dragon, teapot], densities: [50000]}
+runs: runs
+variants:
+  - tag: eik0_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik0", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik0", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik0", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik0", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik0", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik0", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik0", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik0.3_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik0.3", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik0.3", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik0.3", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik0.3", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik0.3", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik0.3", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik0.3", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik1_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik1", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik10_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik10", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik10", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik10", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik10", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik10", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik10", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik10", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik30_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik30", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik30", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik30", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik30", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik30", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik30", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik30", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik0.3_seed1_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik0.3_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed1_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik0.3_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed1_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik0.3_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed1_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik0.3_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed1_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik0.3_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed1_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik0.3_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed1_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik0.3_seed1", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik0.3_seed2_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik0.3_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed2_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik0.3_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed2_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik0.3_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed2_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik0.3_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed2_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik0.3_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed2_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik0.3_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik0.3_seed2_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik0.3_seed2", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik1_seed1_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik1_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed1_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik1_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed1_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik1_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed1_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik1_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed1_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik1_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed1_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik1_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed1_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik1_seed1", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik1_seed2_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik1_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed2_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik1_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed2_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik1_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed2_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik1_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed2_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik1_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed2_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik1_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik1_seed2_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik1_seed2", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik10_seed1_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik10_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed1_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik10_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed1_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik10_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed1_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik10_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed1_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik10_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed1_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik10_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed1_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik10_seed1", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik10_seed2_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik10_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed2_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik10_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed2_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik10_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed2_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik10_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed2_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik10_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed2_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik10_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik10_seed2_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik10_seed2", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik30_seed1_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik30_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed1_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik30_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed1_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik30_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed1_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik30_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed1_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik30_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed1_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik30_seed1", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed1_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik30_seed1", steps_frac: 0.1, lr_factor: 0.1, control: true}
+  - tag: eik30_seed2_qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "eik30_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed2_qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "eik30_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed2_qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "eik30_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed2_qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "eik30_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed2_qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik30_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed2_qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "eik30_seed2", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: eik30_seed2_ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "eik30_seed2", steps_frac: 0.1, lr_factor: 0.1, control: true}
+eval:
+  mc_res: 256
+  extra: true   # field checks right after training (scripts/sweep.py)

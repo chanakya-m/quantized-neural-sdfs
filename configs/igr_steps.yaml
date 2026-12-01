@@ -1,0 +1,15 @@
+# Does IGR need 100k steps? One 100k-step run per shape, saving the model at 20k and 30k steps
+# (same training path; the official LR schedule halves every 2k steps and does not depend on the
+# total). All three are evaluated with the full PTQ protocol; compare with
+#   python scripts/compare_igr_steps.py
+# These runs are also the main IGR runs for these shapes (same run folders as main/shapenet).
+methods: [igr]
+grids:
+  - {shapes: [bunny, dragon, cow], densities: [50000]}   # sn_lamp swapped for cow 2026-10-23: IGR without normals fails on thin/detailed shapes at FP32 (dragon), so a step comparison needs shapes where it works
+overrides:
+  igr: {snapshots: [20000, 30000]}
+runs: runs
+eval:
+  bits: [32, 8, 6, 4]
+  schemes: [per_tensor, per_channel]
+  mc_res: 256

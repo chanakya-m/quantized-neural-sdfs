@@ -1,0 +1,5 @@
+rel_dist_band0.01_mean vs CD ratio: median 0.52 36
+add_dist_band0.01_mean vs CD ratio: median 0.59 36
+add_eik_band0.01_mean vs CD ratio: median 0.13 36
+add CD vs add dist median 0.71 36
+diff add dist - add eik 0.4 (np.float64(0.15583191318485437), np.float64(0.555754333486731)) 30 36

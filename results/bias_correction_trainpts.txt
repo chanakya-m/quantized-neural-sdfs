@@ -1,0 +1,13 @@
+Bias correction at 100 training points, 4 bits per_channel, n=52 models (modes {'bias': 33, 'wrapper': 19}).
+Chamfer ratios to FP32, medians. BC band = offset from 100 B_0.01 samples (bias_correction.csv), BC train = offset from 100 training points. recov = median of (log PTQ - log BC)/(log PTQ - log QAT) where QAT gains >5%.
+  method     n     PTQ  BCband  BCtrain     QAT   recB   recT
+  igr        6   39.57    8.92     8.79    4.04   0.56   0.56
+  steik      9    5.94    3.10     3.17    1.54   0.53   0.54
+  nsh        8    2.29    2.32     2.20    1.42   0.04   0.03
+  hotspot   10   12.12    5.21     5.26    1.47   0.35   0.34
+  neatsdf    9    2.34    2.01     2.06    1.82   0.42   0.34
+  heatsdf   10    7.13    4.81     4.83    3.65   0.63   0.65
+  all       52    6.07    3.39     3.39    1.57   0.41   0.41
+offsets: rank corr train vs band 0.992, median ratio 1.024, median |c_train - c_band| 8.99e-04, median |c_band| 8.13e-03
+BC train lowers Chamfer below PTQ on 48 of 52; beats QAT on 3; BC band beats QAT on 3
+BC train vs BC band, per-model Chamfer ratio: median 1.001, range 0.876 to 1.112

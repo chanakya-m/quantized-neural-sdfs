@@ -1,0 +1,15 @@
+# QAT extended to the other four methods (decided 2026-11-10), same protocol and shapes as configs/qat.yaml
+# and configs/qat_control.yaml: 10% more steps of the last stage, constant lr = 0.1 x initial, 4-bit
+# per-channel. qat4pc = with the quantizer, ft4pc = the same fine-tuning without it (then PTQ).
+methods: [steik, nsh, neatsdf, heatsdf]
+grids:
+  - {shapes: [armadillo, bunny, cow, dragon, teapot], densities: [50000]}
+runs: runs
+variants:
+  - tag: qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "", steps_frac: 0.1, lr_factor: 0.1, control: true}
+eval:
+  mc_res: 256
+  extra: true   # field checks right after training (scripts/sweep.py)

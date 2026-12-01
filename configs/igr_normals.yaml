@@ -1,0 +1,15 @@
+# IGR with normals (its published configuration when normals are available; loss term weight 1), on the
+# same 15 shape-density pairs as the main benchmark. The main benchmark trains IGR without normals.
+methods: [igr]
+grids:
+  - {shapes: [armadillo, bunny, cow, dragon, teapot], densities: [10000, 50000]}
+  - {shapes: [sn_sofa, sn_display, sn_phone, sn_table, sn_lamp], densities: [50000]}
+runs: runs
+variants:
+  - tag: normals
+    overrides: {igr: {use_normals: true}}
+eval:
+  bits: [32, 8, 6, 4]
+  schemes: [per_tensor, per_channel]
+  mc_res: 256
+  extra: true   # field checks right after training, like the main models (2026-11-13: back on the list)

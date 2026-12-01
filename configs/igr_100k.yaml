@@ -1,0 +1,14 @@
+# IGR at its official training length (100k steps) on the three shapes on which every method passes at
+# full precision, to show whether the 30k schedule of the main benchmark changes robustness to quantization.
+# Review item of 2026-11-10. Three jobs, about 6-7 h each on a T4.
+methods: [igr]
+grids:
+  - {shapes: [armadillo, cow, sn_sofa], densities: [50000]}
+runs: runs
+variants:
+  - tag: steps100k
+    overrides: {igr: {steps: 100000}}
+eval:
+  bits: [32, 8, 6, 4]
+  schemes: [per_tensor, per_channel]
+  mc_res: 256

@@ -1,0 +1,26 @@
+# Tier 1 (2026-11-11): QAT on the five ShapeNet shapes at every PTQ setting, all six methods, plus the
+# control (same fine-tuning without the quantizer, then evaluated at every PTQ setting). Same protocol as
+# configs/qat_all.yaml. The fine-tune takes its config from the trained run, so HeatSDF's finer occupancy
+# grid on the thin shapes (configs/shapenet.yaml) carries over; no grid overrides here.
+methods: [igr, steik, nsh, hotspot, neatsdf, heatsdf]
+grids:
+  - {shapes: [sn_sofa, sn_display, sn_phone, sn_table, sn_lamp], densities: [50000]}
+runs: runs
+variants:
+  - tag: qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: qat4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "", steps_frac: 0.1, lr_factor: 0.1, control: true}
+eval:
+  mc_res: 256
+  extra: true   # field checks right after training (scripts/sweep.py)

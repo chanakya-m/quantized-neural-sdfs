@@ -1,0 +1,76 @@
+roots ['runs_1109/runs', 'runs_dupfix/runs', 'runs_1123/runs', 'runs_1111b/runs', 'runs_1113/runs', 'runs_b1/runs', 'runs_b2/runs', 'runs_b3/runs', 'runs_b4/runs', 'runs_b5/runs', 'runs_b6/runs', 'runs_b7/runs']
+
+FP32 Chamfer / floor per pair (without | with normals), * = fails (> 5x floor); near-surface Eikonal residual and distance error at FP32
+  armadillo   10000   13.67* eik 0.062 dist 1.51e-03  |    1.56  eik 0.052 dist 1.17e-03
+  armadillo   50000    1.53  eik 0.036 dist 1.08e-03  |    1.18  eik 0.049 dist 6.25e-04
+  bunny       10000    1.40  eik 0.049 dist 1.07e-03  |    1.18  eik 0.022 dist 6.19e-04
+  bunny       50000    1.26  eik 0.029 dist 8.01e-04  |    1.04  eik 0.015 dist 2.52e-04
+  cow         10000    7.96* eik 0.043 dist 8.59e-04  |    1.37  eik 0.036 dist 6.51e-04
+  cow         50000    1.43  eik 0.027 dist 6.83e-04  |    1.14  eik 0.031 dist 3.13e-04
+  dragon      10000   94.84* eik 0.101 dist 2.88e-03  |    2.10  eik 0.107 dist 1.50e-03
+  dragon      50000   64.70* eik 0.071 dist 4.03e-03  |    1.40  eik 0.094 dist 8.11e-04
+  teapot      10000    1.56  eik 0.035 dist 5.12e-04  |    1.50  eik 0.028 dist 4.83e-04
+  teapot      50000    1.46  eik 0.026 dist 6.96e-04  |    1.49  eik 0.020 dist 2.73e-04
+  sn_sofa     50000    3.04  eik 0.019 dist 3.79e-04  |    1.11  eik 0.019 dist 3.25e-04
+  sn_display  50000   51.67* eik 0.030 dist 1.41e-03  |    1.09  eik 0.022 dist 3.39e-04
+  sn_phone    50000   73.37* eik 0.016 dist 1.09e-03  |    1.04  eik 0.008 dist 1.92e-04
+  sn_table    50000   12.95* eik 0.027 dist 5.14e-04  |    1.13  eik 0.029 dist 4.13e-04
+  sn_lamp     50000    1.53  eik 0.025 dist 4.55e-04  |    1.35  eik 0.051 dist 3.98e-04
+  without normals: 15 models, 7 fail; passing medians: Chamfer/floor 1.49, eik near 0.028, eik volume 0.030, dist near 6.90e-04
+  with normals: 15 models, 0 fail; passing medians: Chamfer/floor 1.18, eik near 0.029, eik volume 0.047, dist near 4.13e-04
+
+== Chamfer (rel_cd_l1), relative to each model's FP32: median without | with normals (n passing); paired ratio with/without over pairs where both pass [95% CI]
+  8 per_channel     1.48 ( 8) |     1.25 (15)   paired   0.84 [0.67, 1.10] over 8
+      per shape (n=6): median 0.90, range [0.58, 1.21] (96.9% order-statistic interval), above 1 on 2 of 6, sign test p=0.688
+  6 per_channel     5.25 ( 8) |     3.29 (15)   paired   0.66 [0.34, 1.69] over 8
+      per shape (n=6): median 0.66, range [0.32, 2.12] (96.9% order-statistic interval), above 1 on 2 of 6, sign test p=0.688
+  4 per_channel    39.57 ( 8) |    21.45 (15)   paired   0.72 [0.33, 1.97] over 8
+      per shape (n=6): median 0.77, range [0.32, 8.13] (96.9% order-statistic interval), above 1 on 3 of 6, sign test p=1.000
+  8 per_tensor      2.76 ( 8) |     3.11 (15)   paired   1.30 [1.00, 1.49] over 8
+      per shape (n=6): median 1.35, range [1.01, 1.49] (96.9% order-statistic interval), above 1 on 6 of 6, sign test p=0.031
+  6 per_tensor     10.73 ( 8) |    11.42 (15)   paired   1.13 [0.87, 1.99] over 8
+      per shape (n=6): median 1.26, range [0.78, 2.91] (96.9% order-statistic interval), above 1 on 4 of 6, sign test p=0.688
+  4 per_tensor    204.08 ( 8) |   228.29 (15)   paired   1.40 [1.05, 1.91] over 8
+      per shape (n=6): median 1.32, range [1.05, 2.16] (96.9% order-statistic interval), above 1 on 6 of 6, sign test p=0.031
+
+== dist err near (rel_dist_band0.01_mean), relative to each model's FP32: median without | with normals (n passing); paired ratio with/without over pairs where both pass [95% CI]
+  8 per_channel     2.23 ( 8) |     1.99 (15)   paired   1.02 [0.76, 1.40] over 8
+      per shape (n=6): median 1.00, range [0.76, 1.65] (96.9% order-statistic interval), above 1 on 3 of 6, sign test p=1.000
+  6 per_channel     9.70 ( 8) |     6.59 (15)   paired   1.00 [0.57, 1.98] over 8
+      per shape (n=6): median 0.84, range [0.33, 3.51] (96.9% order-statistic interval), above 1 on 3 of 6, sign test p=1.000
+  4 per_channel    69.35 ( 8) |    41.10 (15)   paired   1.09 [0.56, 3.35] over 8
+      per shape (n=6): median 1.09, range [0.48, 4.77] (96.9% order-statistic interval), above 1 on 3 of 6, sign test p=1.000
+  8 per_tensor      4.45 ( 8) |     6.25 (15)   paired   1.86 [1.44, 2.30] over 8
+      per shape (n=6): median 1.66, range [1.04, 2.32] (96.9% order-statistic interval), above 1 on 6 of 6, sign test p=0.031
+  6 per_tensor     17.46 ( 8) |    26.23 (15)   paired   1.79 [1.20, 3.67] over 8
+      per shape (n=6): median 2.02, range [0.85, 2.55] (96.9% order-statistic interval), above 1 on 5 of 6, sign test p=0.219
+  4 per_tensor    116.11 ( 8) |   213.51 (15)   paired   5.97 [1.65, 9.14] over 8
+      per shape (n=6): median 3.14, range [0.84, 18.76] (96.9% order-statistic interval), above 1 on 5 of 6, sign test p=0.219
+
+== Eikonal near (rel_eik_band0.01_mean), relative to each model's FP32: median without | with normals (n passing); paired ratio with/without over pairs where both pass [95% CI]
+  8 per_channel     1.06 ( 8) |     1.07 (15)   paired   1.04 [1.01, 1.06] over 8
+      per shape (n=6): median 1.03, range [0.94, 1.07] (96.9% order-statistic interval), above 1 on 5 of 6, sign test p=0.219
+  6 per_channel     1.87 ( 8) |     1.82 (15)   paired   1.11 [0.99, 1.22] over 8
+      per shape (n=6): median 1.10, range [0.73, 1.18] (96.9% order-statistic interval), above 1 on 4 of 6, sign test p=0.688
+  4 per_channel     7.19 ( 8) |     7.87 (15)   paired   1.30 [1.10, 1.39] over 8
+      per shape (n=6): median 1.27, range [0.70, 1.74] (96.9% order-statistic interval), above 1 on 5 of 6, sign test p=0.219
+  8 per_tensor      1.61 ( 8) |     1.70 (15)   paired   1.12 [0.88, 1.39] over 8
+      per shape (n=6): median 1.09, range [0.71, 1.44] (96.9% order-statistic interval), above 1 on 4 of 6, sign test p=0.688
+  6 per_tensor      4.64 ( 8) |     5.87 (15)   paired   1.54 [0.90, 1.71] over 8
+      per shape (n=6): median 1.25, range [0.83, 1.81] (96.9% order-statistic interval), above 1 on 3 of 6, sign test p=1.000
+  4 per_tensor     28.70 ( 8) |    25.97 (15)   paired   1.07 [0.79, 2.13] over 8
+      per shape (n=6): median 1.06, range [0.67, 2.13] (96.9% order-statistic interval), above 1 on 3 of 6, sign test p=1.000
+
+== dist err volume (rel_dist_volume_mean), relative to each model's FP32: median without | with normals (n passing); paired ratio with/without over pairs where both pass [95% CI]
+  8 per_channel     1.09 ( 8) |     1.03 (15)   paired   0.95 [0.76, 0.99] over 8
+      per shape (n=6): median 0.95, range [0.74, 1.01] (96.9% order-statistic interval), above 1 on 1 of 6, sign test p=0.219
+  6 per_channel     2.23 ( 8) |     1.43 (15)   paired   0.67 [0.26, 1.22] over 8
+      per shape (n=6): median 0.80, range [0.26, 1.22] (96.9% order-statistic interval), above 1 on 2 of 6, sign test p=0.688
+  4 per_channel    16.92 ( 8) |     6.38 (15)   paired   0.53 [0.36, 0.60] over 8
+      per shape (n=6): median 0.55, range [0.27, 1.79] (96.9% order-statistic interval), above 1 on 1 of 6, sign test p=0.219
+  8 per_tensor      2.30 ( 8) |     1.61 (15)   paired   0.73 [0.62, 0.92] over 8
+      per shape (n=6): median 0.79, range [0.53, 1.12] (96.9% order-statistic interval), above 1 on 1 of 6, sign test p=0.219
+  6 per_tensor      6.95 ( 8) |     5.09 (15)   paired   0.66 [0.47, 0.73] over 8
+      per shape (n=6): median 0.70, range [0.47, 1.06] (96.9% order-statistic interval), above 1 on 1 of 6, sign test p=0.219
+  4 per_tensor     41.27 ( 8) |    27.85 (15)   paired   0.65 [0.46, 0.70] over 8
+      per shape (n=6): median 0.65, range [0.46, 0.90] (96.9% order-statistic interval), above 1 on 0 of 6, sign test p=0.031

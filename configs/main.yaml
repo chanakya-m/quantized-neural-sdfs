@@ -1,0 +1,11 @@
+# Main benchmark: six methods, trained in full precision, then quantized (PTQ) and evaluated.
+# Every shape at 50k points; the five original shapes also at 10k (density comparison).
+methods: [hotspot, steik, nsh, neatsdf, heatsdf, igr]   # cheapest first, so results arrive early
+grids:
+  - {shapes: [armadillo, bunny, cow, dragon, teapot], densities: [10000, 50000]}
+  # - {shapes: [<new shapes>], densities: [50000]}       # added after shape selection
+runs: runs
+eval:
+  bits: [32, 8, 6, 4]
+  schemes: [per_tensor, per_channel]
+  mc_res: 256

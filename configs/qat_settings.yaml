@@ -1,0 +1,25 @@
+# QAT at every PTQ setting not covered by configs/qat_all.yaml (8/6 bits x per-channel/per-tensor, 4-bit
+# per-tensor), all six methods
+# (decided 2026-11-11: QAT becomes the main experiment). Same protocol as configs/qat.yaml and configs/qat_all.yaml: 10% more steps of the last
+# stage, constant lr = 0.1 x initial. 6-bit per-channel is where PTQ starts to separate the methods,
+# 4-bit per-tensor is where PTQ collapses, 8 bits shows whether QAT also removes the small 8-bit offsets
+# (e.g. HotSpot's output layer). No new controls: the ft4pc runs (fine-tuning without the quantizer) are evaluated at
+# every PTQ setting, so they are the control for these settings too.
+methods: [igr, steik, nsh, hotspot, neatsdf, heatsdf]
+grids:
+  - {shapes: [armadillo, bunny, cow, dragon, teapot], densities: [50000]}
+runs: runs
+variants:
+  - tag: qat8pc
+    qat: {bits: 8, scheme: per_channel, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: qat8pt
+    qat: {bits: 8, scheme: per_tensor, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: qat6pc
+    qat: {bits: 6, scheme: per_channel, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: qat6pt
+    qat: {bits: 6, scheme: per_tensor, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+  - tag: qat4pt
+    qat: {bits: 4, scheme: per_tensor, from_tag: "", steps_frac: 0.1, lr_factor: 0.1}
+eval:
+  mc_res: 256
+  extra: true   # field checks right after training (scripts/sweep.py)

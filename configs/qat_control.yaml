@@ -1,0 +1,13 @@
+# Control for configs/qat.yaml: the same fine-tuning (10% more steps of the last stage, constant
+# lr = 0.1 x initial) but WITHOUT the quantizer. The result is then quantized post-training at
+# 4-bit per-channel. QAT minus this control = what quantization-awareness adds beyond extra training.
+methods: [hotspot, igr]
+grids:
+  - {shapes: [armadillo, bunny, cow, dragon, teapot], densities: [50000]}
+runs: runs
+variants:
+  - tag: ft4pc
+    qat: {bits: 4, scheme: per_channel, from_tag: "", steps_frac: 0.1, lr_factor: 0.1, control: true}
+eval:
+  mc_res: 256
+  extra: true   # field checks right after training (scripts/sweep.py)

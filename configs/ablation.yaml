@@ -1,0 +1,25 @@
+# Controlled ablation: HotSpot with only its Eikonal weight changed (0, 1, 10).
+# The default weight (3) is the untagged HotSpot run from configs/main.yaml.
+# Same network, sampling, data, seed and schedule. Weights 0..10 stay inside the authors'
+# own range: their repo ships a no-Eikonal loss (igr_wo_eik_w_heat) and other configs ramp
+# the weight to 10. The first step uses weight 1 for every non-zero setting, as upstream does.
+methods: [hotspot]
+grids:
+  - {shapes: [armadillo, bunny, cow, dragon, teapot], densities: [50000]}
+runs: runs
+variants:
+  - tag: eik0
+    overrides: {hotspot: {w_eikonal_init: 0.0, eikonal_decay_params: [0.0, 0.2, 0.0, 0.0]}}
+  - tag: eik1
+    overrides: {hotspot: {eikonal_decay_params: [1.0, 0.2, 1.0, 1.0]}}
+  - tag: eik10
+    overrides: {hotspot: {eikonal_decay_params: [10.0, 0.2, 10.0, 10.0]}}
+  # Extra seeds (undecided; ~21 GPU-hours for two more seeds of every weight incl. the default):
+  # - tag: eik3_s1
+  #   overrides: {hotspot: {seed: 1}}
+  # - tag: eik0_s1
+  #   overrides: {hotspot: {seed: 1, w_eikonal_init: 0.0, eikonal_decay_params: [0.0, 0.2, 0.0, 0.0]}}
+eval:
+  bits: [32, 8, 6, 4]
+  schemes: [per_tensor, per_channel]
+  mc_res: 256
